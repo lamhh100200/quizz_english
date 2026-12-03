@@ -7,364 +7,709 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>🇬🇧 English Grammar Quiz – Units 1–4</title>
+<!-- UI/UX Pro Max · Typography Pair #6: Playful Creative (Fredoka + Nunito) -->
+<!-- Color: Trivia & Quiz Game #121 (#2563EB primary, #7C3AED secondary, #F59E0B gold) -->
+<!-- Style: Glassmorphism + Vibrant dark-first per skill data -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --primary:#4f46e5; --primary-dark:#3730a3; --success:#16a34a;
-    --danger:#dc2626; --warning:#d97706; --bg:#0f172a;
-    --surface:#1e293b; --surface2:#334155; --text:#f1f5f9;
-    --muted:#94a3b8; --radius:12px;
-  }
-  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
-  html{scroll-behavior:smooth;}
-  body{
-    font-family:'Segoe UI',system-ui,-apple-system,sans-serif;
-    background:var(--bg);color:var(--text);
-    min-height:100vh;min-height:-webkit-fill-available;
-    overflow-x:hidden;
-    -webkit-font-smoothing:antialiased;
-  }
+/* ── DESIGN TOKENS (UI/UX Pro Max — Trivia & Quiz Game palette) ── */
+:root {
+  /* Core palette #121 */
+  --primary:       #2563EB;
+  --primary-light: #3B82F6;
+  --primary-dark:  #1D4ED8;
+  --secondary:     #7C3AED;
+  --secondary-light:#8B5CF6;
+  --gold:          #F59E0B;
+  --gold-dark:     #D97706;
+  /* Language Learning green accents #78 */
+  --success:       #16A34A;
+  --success-light: #22C55E;
+  --danger:        #DC2626;
+  --warning:       #F59E0B;
+  /* Background layers — dark-first glassmorphism */
+  --bg:            #0A0E1A;
+  --bg-mid:        #0F1629;
+  --surface:       rgba(255,255,255,0.07);
+  --surface-hover: rgba(255,255,255,0.11);
+  --surface-solid: #141B2D;
+  --surface2:      rgba(255,255,255,0.12);
+  --glass-border:  rgba(255,255,255,0.14);
+  --glass-blur:    15px;
+  /* Typography */
+  --font-heading:  'Fredoka', 'Segoe UI', sans-serif;
+  --font-body:     'Nunito', 'Segoe UI', sans-serif;
+  --text:          #F1F5F9;
+  --text-muted:    #94A3B8;
+  --text-dim:      #64748B;
+  /* Radius scale */
+  --radius-sm:     8px;
+  --radius:        14px;
+  --radius-lg:     20px;
+  --radius-xl:     28px;
+  /* Shadows */
+  --shadow-card:   0 8px 32px rgba(0,0,0,0.4);
+  --shadow-glow:   0 0 24px rgba(37,99,235,0.35);
+  --shadow-gold:   0 0 20px rgba(245,158,11,0.4);
+}
 
-  /* ── SCREENS ── */
-  .screen{display:none;}
+/* ── RESET ── */
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+html{scroll-behavior:smooth;}
+
+/* ── BODY & BACKGROUND ── */
+body{
+  font-family:var(--font-body);
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  min-height:-webkit-fill-available;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* Animated gradient mesh background */
+body::before{
+  content:'';
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse 80% 60% at 15% 10%, rgba(37,99,235,0.18) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 85% 80%, rgba(124,58,237,0.16) 0%, transparent 55%),
+    radial-gradient(ellipse 50% 40% at 50% 50%, rgba(245,158,11,0.06) 0%, transparent 65%);
+  animation: bgDrift 20s ease-in-out infinite alternate;
+}
+@keyframes bgDrift{
+  0%  {opacity:1;transform:scale(1) translate(0,0);}
+  100%{opacity:.85;transform:scale(1.04) translate(-1%,-1%);}
+}
+
+/* ── SCREENS ── */
+.screen{display:none;position:relative;z-index:1;}
+.screen.active{
+  display:flex;flex-direction:column;align-items:center;
+  justify-content:flex-start;
+  min-height:100vh;min-height:-webkit-fill-available;
+  padding:16px;
+  padding-bottom:env(safe-area-inset-bottom,20px);
+  overflow-y:auto;
+}
+#lobby.active{ justify-content:center; gap:14px; padding-top:24px; }
+#results-screen.active{ justify-content:flex-start; padding-top:24px; gap:14px; }
+#vocab-result-screen.active{ justify-content:flex-start; padding-top:24px; gap:14px; }
+
+/* ── TYPOGRAPHY ── */
+.logo{
+  font-family:var(--font-heading);
+  font-size:3rem;
+  filter:drop-shadow(0 0 16px rgba(245,158,11,0.5));
+  animation: logoPulse 3s ease-in-out infinite alternate;
+}
+@keyframes logoPulse{
+  0%{filter:drop-shadow(0 0 12px rgba(245,158,11,0.4));}
+  100%{filter:drop-shadow(0 0 24px rgba(245,158,11,0.7));}
+}
+h1{
+  font-family:var(--font-heading);
+  font-size:1.6rem;
+  text-align:center;
+  line-height:1.3;
+  font-weight:700;
+  letter-spacing:0.01em;
+}
+h1 span{
+  background:linear-gradient(135deg,var(--primary-light),var(--secondary-light));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.subtitle{
+  color:var(--text-muted);text-align:center;
+  max-width:460px;line-height:1.65;font-size:.92rem;
+}
+
+/* ── GLASS CARD ── */
+.card{
+  background:var(--surface);
+  backdrop-filter:blur(var(--glass-blur));
+  -webkit-backdrop-filter:blur(var(--glass-blur));
+  border:1px solid var(--glass-border);
+  border-radius:var(--radius-lg);
+  padding:20px;
+  width:100%;max-width:500px;
+  box-shadow:var(--shadow-card);
+  transition:border-color .2s;
+}
+.card:hover{border-color:rgba(255,255,255,0.2);}
+
+/* ── SECTION LABEL ── */
+.sec-label{
+  font-size:.74rem;font-weight:700;
+  color:var(--text-muted);
+  text-transform:uppercase;letter-spacing:.08em;
+  margin-bottom:7px;margin-top:4px;
+}
+
+/* ── INPUTS ── */
+input[type=text]{
+  width:100%;padding:12px 16px;
+  border-radius:var(--radius);
+  border:1.5px solid rgba(255,255,255,0.12);
+  background:rgba(255,255,255,0.06);
+  color:var(--text);font-size:16px;
+  font-family:var(--font-body);font-weight:500;
+  outline:none;
+  transition:border-color .2s,background .2s,box-shadow .2s;
+  -webkit-appearance:none;
+}
+input[type=text]:focus{
+  border-color:var(--primary-light);
+  background:rgba(37,99,235,0.08);
+  box-shadow:0 0 0 3px rgba(37,99,235,0.18);
+}
+input[type=text]::placeholder{color:var(--text-dim);}
+
+/* ── BUTTONS ── */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:13px 20px;border-radius:var(--radius);border:none;
+  font-size:1rem;font-weight:700;cursor:pointer;font-family:var(--font-body);
+  transition:transform .12s,opacity .18s,box-shadow .2s;
+  touch-action:manipulation;min-height:48px;
+  letter-spacing:0.01em;
+}
+.btn:active{transform:scale(.95);opacity:.85;}
+.btn-primary{
+  background:linear-gradient(135deg,var(--primary),var(--primary-dark));
+  color:#fff;
+  box-shadow:0 4px 16px rgba(37,99,235,0.4);
+}
+.btn-primary:hover{box-shadow:0 6px 24px rgba(37,99,235,0.55);transform:translateY(-1px);}
+.btn-success{
+  background:linear-gradient(135deg,var(--success),#15803D);
+  color:#fff;
+  box-shadow:0 4px 14px rgba(22,163,74,0.35);
+}
+.btn-block{width:100%;margin-top:12px;}
+.btn-glass{
+  background:rgba(255,255,255,0.08);
+  border:1.5px solid var(--glass-border);
+  color:var(--text);backdrop-filter:blur(8px);
+}
+.btn-glass:hover{background:rgba(255,255,255,0.13);}
+
+/* ── MODE CARDS ── */
+.mode-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:4px;}
+.mode-card{
+  background:rgba(255,255,255,0.05);
+  border:1.5px solid rgba(255,255,255,0.1);
+  border-radius:var(--radius);padding:14px 10px;text-align:center;
+  cursor:pointer;
+  transition:border-color .15s,background .15s,transform .12s,box-shadow .15s;
+  touch-action:manipulation;
+}
+.mode-card:active{transform:scale(.96);}
+.mode-card.selected{
+  border-color:var(--primary-light);
+  background:rgba(37,99,235,0.15);
+  box-shadow:0 0 16px rgba(37,99,235,0.25);
+}
+.mode-card:hover:not(.selected){background:rgba(255,255,255,0.08);}
+.mode-card .mode-icon{font-size:1.5rem;margin-bottom:5px;}
+.mode-card .mode-name{font-weight:700;font-size:.9rem;font-family:var(--font-heading);}
+.mode-card .mode-desc{font-size:.73rem;color:var(--text-muted);margin-top:3px;}
+
+/* ── PLAYERS ── */
+.player-list{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px;}
+.player-chip{
+  background:rgba(255,255,255,0.08);
+  border:1px solid var(--glass-border);
+  border-radius:999px;padding:5px 13px;
+  font-size:.84rem;display:flex;align-items:center;gap:6px;
+}
+.player-chip .dot{width:8px;height:8px;border-radius:50%;background:#22c55e;flex-shrink:0;box-shadow:0 0 6px #22c55e;}
+.player-chip.host .dot{background:#f59e0b;box-shadow:0 0 6px #f59e0b;}
+.host-badge{font-size:.67rem;background:var(--gold);color:#000;border-radius:4px;padding:1px 5px;margin-left:3px;font-weight:700;}
+.room-code-big{font-size:1.6rem;font-weight:800;letter-spacing:.15em;font-family:var(--font-heading);color:var(--gold);}
+
+/* ── QUIZ SCREEN ── */
+#quiz-screen.active{padding:0;justify-content:flex-start;}
+.quiz-wrapper{width:100%;max-width:740px;padding:14px 16px 28px;margin:0 auto;}
+
+.quiz-header{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:14px;flex-wrap:wrap;gap:6px;
+  position:sticky;top:0;z-index:10;
+  background:rgba(10,14,26,0.85);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  padding:10px 0 8px;
+  border-bottom:1px solid rgba(255,255,255,0.06);
+}
+.q-counter{
+  font-size:.88rem;color:var(--text-muted);
+  font-family:var(--font-heading);font-weight:600;
+}
+.q-tags{display:flex;gap:5px;flex-wrap:wrap;}
+.q-tag{
+  background:rgba(255,255,255,0.08);
+  border:1px solid rgba(255,255,255,0.1);
+  border-radius:6px;padding:3px 9px;font-size:.74rem;font-weight:600;
+}
+.q-tag.unit{color:#93C5FD;}
+.q-tag.type-vocab{color:#6EE7B7;}
+.q-tag.type-theory{color:#FCA5A5;}
+.q-tag.type-apply{color:#F9A8D4;}
+.q-tag.type-hard{color:#FCA5A5;background:rgba(239,68,68,0.12);}
+
+/* ── TIMER ── */
+.timer-wrap{margin-bottom:14px;}
+.timer-bar-bg{
+  background:rgba(255,255,255,0.08);
+  border-radius:999px;height:7px;overflow:hidden;
+}
+.timer-bar{
+  height:7px;border-radius:999px;
+  background:linear-gradient(90deg,var(--primary-light),var(--secondary-light));
+  transition:width .25s linear,background .3s;
+  box-shadow:0 0 8px rgba(59,130,246,0.5);
+}
+.timer-bar.warning{background:linear-gradient(90deg,var(--warning),#EA580C);box-shadow:0 0 8px rgba(245,158,11,0.5);}
+.timer-bar.danger{background:linear-gradient(90deg,var(--danger),#B91C1C);box-shadow:0 0 8px rgba(220,38,38,0.5);}
+.timer-text{font-size:.78rem;color:var(--text-muted);margin-top:4px;text-align:right;font-weight:600;}
+
+/* ── QUESTION BOX ── */
+.question-box{
+  background:var(--surface);
+  backdrop-filter:blur(var(--glass-blur));
+  -webkit-backdrop-filter:blur(var(--glass-blur));
+  border:1px solid var(--glass-border);
+  border-radius:var(--radius-lg);
+  padding:20px 18px;margin-bottom:14px;
+  font-size:1.02rem;line-height:1.7;
+  min-height:76px;display:flex;align-items:center;
+  word-break:break-word;
+  box-shadow:var(--shadow-card);
+  font-weight:500;
+}
+
+/* ── OPTIONS GRID ── */
+.options-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:14px;}
+@media(max-width:480px){.options-grid{grid-template-columns:1fr;}}
+
+.option-btn{
+  background:var(--surface);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  border:1.5px solid rgba(255,255,255,0.1);
+  border-radius:var(--radius);padding:14px 15px;
+  text-align:left;color:var(--text);font-size:.93rem;font-family:var(--font-body);
+  cursor:pointer;touch-action:manipulation;
+  transition:border-color .15s,background .15s,transform .1s,box-shadow .15s;
+  display:flex;align-items:flex-start;gap:10px;
+  line-height:1.5;width:100%;min-height:48px;
+  word-break:break-word;font-weight:500;
+}
+.option-btn:hover:not(:disabled){
+  border-color:rgba(99,102,241,0.5);
+  background:rgba(99,102,241,0.1);
+  transform:translateY(-1px);
+  box-shadow:0 4px 16px rgba(99,102,241,0.2);
+}
+.option-btn:active:not(:disabled){transform:scale(.97);}
+.option-btn .label{
+  background:rgba(255,255,255,0.1);
+  border-radius:6px;padding:2px 8px;
+  font-size:.74rem;font-weight:800;
+  flex-shrink:0;margin-top:2px;
+  font-family:var(--font-heading);
+  min-width:26px;text-align:center;
+}
+.option-btn.correct{
+  border-color:var(--success-light);
+  background:rgba(22,163,74,0.18);
+  box-shadow:0 0 16px rgba(34,197,94,0.25);
+}
+.option-btn.correct .label{background:var(--success);color:#fff;}
+.option-btn.wrong{
+  border-color:var(--danger);
+  background:rgba(220,38,38,0.15);
+}
+.option-btn.wrong .label{background:var(--danger);color:#fff;}
+.option-btn.selected{
+  border-color:var(--secondary-light);
+  background:rgba(124,58,237,0.15);
+}
+.option-btn:disabled{cursor:default;}
+
+/* ── EXPLANATION BOX ── */
+.explanation-box{
+  background:rgba(99,102,241,0.08);
+  border:1px solid rgba(129,140,248,0.25);
+  border-radius:var(--radius);padding:14px 16px;font-size:.88rem;
+  line-height:1.7;display:none;margin-bottom:12px;word-break:break-word;
+  backdrop-filter:blur(8px);
+}
+.explanation-box.show{display:block;animation:slideDown .25s ease-out;}
+@keyframes slideDown{from{opacity:0;transform:translateY(-6px);}to{opacity:1;transform:translateY(0);}}
+.explanation-box strong{color:#A5B4FC;}
+
+/* ── SCORE FLASH ── */
+.score-flash{
+  text-align:center;font-size:1rem;height:30px;
+  font-family:var(--font-heading);font-weight:600;
+}
+.score-flash .pts{font-weight:800;color:#4ade80;}
+
+/* ── SCOREBOARD MINI ── */
+.scoreboard-mini{
+  background:var(--surface);
+  backdrop-filter:blur(10px);
+  border:1px solid var(--glass-border);
+  border-radius:var(--radius);padding:14px;margin-bottom:14px;
+  box-shadow:var(--shadow-card);
+}
+.scoreboard-mini h4{
+  font-size:.74rem;color:var(--text-muted);margin-bottom:9px;
+  text-transform:uppercase;letter-spacing:.07em;
+  font-family:var(--font-heading);
+}
+.sb-row{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:5px 0;border-bottom:1px solid rgba(255,255,255,0.06);font-size:.86rem;
+}
+.sb-row:last-child{border-bottom:none;}
+.sb-rank{width:22px;color:var(--text-muted);font-weight:700;}
+.sb-name{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500;}
+.sb-score{font-weight:800;color:#A5B4FC;margin-left:8px;font-family:var(--font-heading);}
+
+#next-btn{display:none !important;}
+#next-btn.visible{display:flex !important;}
+
+/* ── RESULTS ── */
+.podium{display:flex;align-items:flex-end;justify-content:center;gap:10px;margin:8px 0;}
+.podium-item{text-align:center;display:flex;flex-direction:column;align-items:center;}
+.podium-box{
+  width:84px;display:flex;align-items:center;justify-content:center;
+  border-radius:12px 12px 0 0;font-size:1.5rem;font-weight:800;
+  font-family:var(--font-heading);
+}
+.p1 .podium-box{height:94px;background:linear-gradient(135deg,#F59E0B,#D97706);box-shadow:var(--shadow-gold);}
+.p2 .podium-box{height:68px;background:linear-gradient(135deg,#94A3B8,#64748B);}
+.p3 .podium-box{height:52px;background:linear-gradient(135deg,#B45309,#92400E);}
+.podium-name{margin-top:5px;font-size:.8rem;max-width:84px;word-break:break-all;font-weight:600;}
+.podium-pts{font-size:.74rem;color:var(--text-muted);}
+
+.result-table{width:100%;max-width:540px;border-collapse:collapse;}
+.result-table th,.result-table td{
+  padding:10px 12px;text-align:left;
+  border-bottom:1px solid rgba(255,255,255,0.06);font-size:.88rem;
+}
+.result-table th{color:var(--text-muted);font-size:.74rem;text-transform:uppercase;letter-spacing:.05em;}
+.result-table tr:last-child td{border-bottom:none;}
+.me-row td{color:#818CF8;font-weight:700;}
+
+/* ── STAT BOXES ── */
+.stat-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
+.stat-box{
+  background:var(--surface);
+  backdrop-filter:blur(10px);
+  border:1px solid var(--glass-border);
+  border-radius:var(--radius);padding:14px 18px;text-align:center;min-width:82px;
+  box-shadow:var(--shadow-card);
+}
+.stat-box .s-val{
+  font-size:1.5rem;font-weight:800;
+  background:linear-gradient(135deg,#A5B4FC,#818CF8);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  font-family:var(--font-heading);
+}
+.stat-box .s-lbl{font-size:.72rem;color:var(--text-muted);margin-top:3px;}
+
+/* ── VOCAB BTN ── */
+.vocab-btn{
+  background:linear-gradient(135deg,rgba(14,165,233,0.8),rgba(99,102,241,0.8));
+  border:1px solid rgba(99,102,241,0.4);
+  color:#fff;border-radius:var(--radius);padding:14px 18px;width:100%;
+  margin-top:12px;font-size:.97rem;font-weight:700;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  transition:opacity .2s,transform .12s,box-shadow .2s;
+  touch-action:manipulation;min-height:48px;
+  font-family:var(--font-body);
+  box-shadow:0 4px 20px rgba(99,102,241,0.3);
+  backdrop-filter:blur(8px);
+}
+.vocab-btn:hover{box-shadow:0 6px 28px rgba(99,102,241,0.45);transform:translateY(-1px);}
+.vocab-btn:active{opacity:.82;transform:scale(.97);}
+
+/* ── WAITING ── */
+.waiting-label{font-size:.86rem;color:var(--text-muted);text-align:center;margin-top:8px;}
+.dots::after{content:'';animation:dots 1.2s steps(4,end) infinite;}
+@keyframes dots{0%,20%{content:'·'}40%{content:'··'}60%,80%{content:'···'}100%{content:'';}}
+
+/* ── FLASHCARD SCREEN ── */
+#vocab-screen.active{padding:0;justify-content:flex-start;}
+.vocab-wrapper{width:100%;max-width:680px;padding:14px 16px 28px;margin:0 auto;}
+.vocab-top{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:14px;flex-wrap:wrap;gap:7px;
+  position:sticky;top:0;z-index:10;
+  background:rgba(10,14,26,0.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  padding:10px 0 8px;border-bottom:1px solid rgba(255,255,255,0.06);
+}
+.vocab-progress{font-size:.84rem;color:var(--text-muted);font-weight:600;}
+
+.unit-filter{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;}
+.uf-btn{
+  background:rgba(255,255,255,0.06);
+  border:1.5px solid rgba(255,255,255,0.1);
+  border-radius:var(--radius-sm);padding:5px 13px;font-size:.78rem;
+  color:var(--text-muted);cursor:pointer;touch-action:manipulation;
+  min-height:36px;font-family:var(--font-body);font-weight:600;
+  transition:border-color .15s,background .15s,color .15s;
+}
+.uf-btn:active{opacity:.7;}
+.uf-btn.active{
+  border-color:var(--primary-light);
+  color:#93C5FD;
+  background:rgba(37,99,235,0.12);
+}
+
+/* ── FLASHCARD ── */
+.flashcard{
+  background:var(--surface);
+  backdrop-filter:blur(var(--glass-blur));
+  -webkit-backdrop-filter:blur(var(--glass-blur));
+  border:1px solid var(--glass-border);
+  border-radius:var(--radius-xl);
+  padding:32px 22px;min-height:200px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:10px;cursor:pointer;user-select:none;position:relative;
+  transition:transform .15s,box-shadow .2s;
+  margin-bottom:14px;touch-action:manipulation;
+  box-shadow:var(--shadow-card);
+  overflow:hidden;
+}
+.flashcard::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 60% 40% at 50% 0%, rgba(37,99,235,0.1) 0%, transparent 70%);
+  pointer-events:none;
+}
+.flashcard:active{transform:scale(.985);}
+.flashcard.flipped{box-shadow:0 8px 32px rgba(99,102,241,0.3),0 0 0 1px rgba(129,140,248,0.2);}
+
+.fc-unit{
+  font-size:.72rem;color:var(--text-muted);
+  position:absolute;top:14px;left:16px;font-weight:700;
+  background:rgba(255,255,255,0.08);border-radius:5px;padding:2px 7px;
+}
+.fc-word{
+  font-size:2rem;font-weight:800;color:#F1F5F9;text-align:center;
+  word-break:break-word;font-family:var(--font-heading);letter-spacing:0.01em;
+}
+.fc-ipa{font-size:.95rem;color:#94A3B8;margin-top:2px;text-align:center;font-weight:400;}
+.fc-vi{
+  font-size:1.1rem;color:#A5B4FC;display:none;margin-top:6px;
+  text-align:center;word-break:break-word;font-weight:700;
+}
+.fc-example{
+  font-size:.86rem;color:var(--text-muted);display:none;margin-top:4px;
+  font-style:italic;text-align:center;word-break:break-word;
+  background:rgba(255,255,255,0.05);border-radius:8px;padding:8px 12px;width:100%;
+}
+.fc-hint{font-size:.74rem;color:var(--text-dim);margin-top:8px;}
+.flashcard.flipped .fc-vi{display:block;animation:fadeIn .2s ease-out;}
+.flashcard.flipped .fc-example{display:block;animation:fadeIn .25s ease-out .05s both;}
+.flashcard.flipped .fc-hint{display:none;}
+.flashcard.flipped .fc-word{color:#818CF8;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:translateY(0);}}
+
+.fc-nav{display:flex;gap:8px;justify-content:center;margin-bottom:12px;}
+.fc-nav button{
+  background:rgba(255,255,255,0.08);
+  border:1.5px solid var(--glass-border);
+  border-radius:var(--radius);
+  padding:10px 18px;color:var(--text);font-size:.9rem;
+  cursor:pointer;font-weight:700;touch-action:manipulation;min-height:48px;
+  flex:1;max-width:150px;font-family:var(--font-body);
+  transition:background .15s,transform .1s;
+}
+.fc-nav button:active{opacity:.7;transform:scale(.96);}
+.fc-nav button:hover{background:rgba(255,255,255,0.13);}
+.fc-known{
+  background:rgba(22,163,74,.1);border:1px solid rgba(34,197,94,.3);
+  border-radius:var(--radius);padding:9px 14px;font-size:.84rem;text-align:center;color:#4ade80;font-weight:600;
+}
+
+/* ── VOCAB TEST SCREEN ── */
+#vocab-test-screen.active{padding:0;justify-content:flex-start;}
+.vt-wrapper{width:100%;max-width:680px;padding:14px 16px 28px;margin:0 auto;}
+.vt-header{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:14px;flex-wrap:wrap;gap:7px;
+  position:sticky;top:0;z-index:10;
+  background:rgba(10,14,26,0.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  padding:10px 0 8px;border-bottom:1px solid rgba(255,255,255,0.06);
+}
+.vt-score-box{
+  background:linear-gradient(135deg,rgba(124,58,237,0.3),rgba(37,99,235,0.3));
+  border:1px solid rgba(129,140,248,0.3);
+  border-radius:var(--radius-sm);padding:5px 14px;
+  font-size:.88rem;font-weight:800;color:#A5B4FC;font-family:var(--font-heading);
+}
+.vt-question-box{
+  background:var(--surface);
+  backdrop-filter:blur(var(--glass-blur));
+  -webkit-backdrop-filter:blur(var(--glass-blur));
+  border:1px solid var(--glass-border);
+  border-radius:var(--radius-lg);
+  padding:20px 16px;margin-bottom:14px;font-size:.98rem;
+  line-height:1.65;min-height:74px;display:flex;align-items:center;
+  word-break:break-word;box-shadow:var(--shadow-card);font-weight:500;
+}
+.vt-opts{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:12px;}
+@media(max-width:480px){.vt-opts{grid-template-columns:1fr;}}
+
+.vt-opt{
+  background:var(--surface);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  border:1.5px solid rgba(255,255,255,0.1);
+  border-radius:var(--radius);padding:13px 15px;text-align:left;
+  color:var(--text);font-size:.91rem;cursor:pointer;
+  touch-action:manipulation;
+  transition:border-color .12s,background .12s,transform .1s,box-shadow .15s;
+  display:flex;align-items:center;gap:10px;
+  width:100%;min-height:48px;word-break:break-word;
+  font-family:var(--font-body);font-weight:500;
+}
+.vt-opt:hover:not(:disabled){
+  border-color:rgba(99,102,241,0.5);
+  background:rgba(99,102,241,0.1);
+  transform:translateY(-1px);
+}
+.vt-opt:active:not(:disabled){transform:scale(.97);}
+.vt-opt .ol{
+  background:rgba(255,255,255,0.1);border-radius:5px;
+  padding:1px 7px;font-size:.74rem;font-weight:800;flex-shrink:0;
+  font-family:var(--font-heading);min-width:26px;text-align:center;
+}
+.vt-opt.correct{border-color:var(--success-light);background:rgba(22,163,74,.15);box-shadow:0 0 14px rgba(34,197,94,.2);}
+.vt-opt.correct .ol{background:var(--success);color:#fff;}
+.vt-opt.wrong{border-color:var(--danger);background:rgba(220,38,38,.15);}
+.vt-opt.wrong .ol{background:var(--danger);color:#fff;}
+.vt-opt:disabled{cursor:default;}
+.vt-exp{
+  background:rgba(99,102,241,.08);border:1px solid rgba(99,102,241,.25);
+  border-radius:var(--radius);padding:13px 15px;font-size:.87rem;
+  line-height:1.65;display:none;margin-bottom:10px;word-break:break-word;
+}
+.vt-exp.show{display:block;animation:slideDown .22s ease-out;}
+.vt-exp strong{color:#A5B4FC;}
+.vt-flash{text-align:center;font-size:1rem;height:30px;margin-bottom:4px;font-weight:700;font-family:var(--font-heading);}
+#vt-next{display:none !important;} #vt-next.visible{display:flex !important;}
+
+/* ── SOUND TOGGLE ── */
+.sound-toggle{
+  position:fixed;bottom:20px;right:16px;z-index:999;
+  background:rgba(255,255,255,0.1);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  border:1px solid var(--glass-border);
+  border-radius:50%;width:48px;height:48px;font-size:1.2rem;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 16px rgba(0,0,0,0.5);
+  transition:background .2s,transform .1s,box-shadow .2s;
+  touch-action:manipulation;
+}
+.sound-toggle:active{transform:scale(.88);}
+.sound-toggle:hover{background:rgba(37,99,235,0.3);box-shadow:0 4px 20px rgba(37,99,235,0.4);}
+
+/* ── PROGRESS BAR TOP ── */
+.progress-track{height:3px;background:rgba(255,255,255,0.07);border-radius:999px;overflow:hidden;margin-bottom:4px;}
+.progress-fill{height:3px;border-radius:999px;background:linear-gradient(90deg,var(--primary-light),var(--secondary-light));transition:width .3s ease;}
+
+/* ── DIVIDER ── */
+.divider{border:none;border-top:1px solid rgba(255,255,255,0.08);margin:14px 0;}
+
+/* ── BADGES ── */
+.badge{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:4px 10px;border-radius:999px;font-size:.74rem;font-weight:700;
+}
+.badge-blue{background:rgba(37,99,235,0.2);color:#93C5FD;border:1px solid rgba(37,99,235,0.3);}
+.badge-purple{background:rgba(124,58,237,0.2);color:#C4B5FD;border:1px solid rgba(124,58,237,0.3);}
+.badge-gold{background:rgba(245,158,11,0.2);color:#FCD34D;border:1px solid rgba(245,158,11,0.3);}
+
+/* ── MOBILE ── */
+@media(max-width:480px){
+  h1{font-size:1.4rem;}
+  .card{padding:16px;}
+  .quiz-wrapper,.vocab-wrapper,.vt-wrapper{padding:12px 12px 22px;}
+  .question-box,.vt-question-box{font-size:.95rem;padding:16px 14px;}
+  .option-btn{font-size:.88rem;padding:12px 13px;}
+  .fc-word{font-size:1.6rem;}
+  .mode-card .mode-name{font-size:.85rem;}
+  .podium-box{width:72px;}
+  .p1 .podium-box{height:84px;}
+  .p2 .podium-box{height:62px;}
+  .p3 .podium-box{height:46px;}
+  .stat-box{padding:11px 14px;min-width:74px;}
+  .stat-box .s-val{font-size:1.3rem;}
+  .fc-nav button{padding:10px 14px;font-size:.86rem;}
+  .logo{font-size:2.5rem;}
+}
+
+/* ── SAFE AREA ── */
+@supports(padding:max(0px)){
   .screen.active{
-    display:flex;flex-direction:column;align-items:center;
-    justify-content:flex-start;
-    min-height:100vh;min-height:-webkit-fill-available;
-    padding:16px;padding-bottom:env(safe-area-inset-bottom,16px);
-    overflow-y:auto;
+    padding-left:max(14px, env(safe-area-inset-left));
+    padding-right:max(14px, env(safe-area-inset-right));
+    padding-bottom:max(20px, env(safe-area-inset-bottom));
   }
-  /* Lobby center on tall screens */
-  #lobby.active{ justify-content:center; gap:16px; }
-  /* Results center */
-  #results-screen.active{ justify-content:flex-start; padding-top:24px; gap:16px; }
-  #vocab-result-screen.active{ justify-content:flex-start; padding-top:24px; gap:16px; }
+}
 
-  /* ── TYPOGRAPHY ── */
-  .logo{font-size:2.4rem;}
-  h1{font-size:1.5rem;text-align:center;line-height:1.3;}
-  h1 span{color:#818cf8;}
-  .subtitle{color:var(--muted);text-align:center;max-width:460px;line-height:1.6;font-size:.9rem;}
+/* ── ENTRANCE ANIMATION ── */
+.card, .stat-box, .flashcard{
+  animation:cardIn .35s cubic-bezier(0.16,1,0.3,1) both;
+}
+@keyframes cardIn{
+  from{opacity:0;transform:translateY(12px) scale(0.98);}
+  to{opacity:1;transform:translateY(0) scale(1);}
+}
+.option-btn, .vt-opt{
+  animation:optIn .3s cubic-bezier(0.16,1,0.3,1) both;
+}
+.option-btn:nth-child(1),.vt-opt:nth-child(1){animation-delay:.03s;}
+.option-btn:nth-child(2),.vt-opt:nth-child(2){animation-delay:.06s;}
+.option-btn:nth-child(3),.vt-opt:nth-child(3){animation-delay:.09s;}
+.option-btn:nth-child(4),.vt-opt:nth-child(4){animation-delay:.12s;}
+@keyframes optIn{
+  from{opacity:0;transform:translateY(8px);}
+  to{opacity:1;transform:translateY(0);}
+}
 
-  /* ── CARD ── */
-  .card{
-    background:var(--surface);border-radius:var(--radius);
-    padding:18px;width:100%;max-width:480px;
-  }
-
-  /* ── INPUTS ── */
-  label{display:block;margin-bottom:6px;font-size:.85rem;color:var(--muted);}
-  input[type=text]{
-    width:100%;padding:12px 14px;border-radius:8px;
-    border:2px solid var(--surface2);background:var(--bg);
-    color:var(--text);font-size:16px; /* 16px prevents iOS zoom */
-    outline:none;transition:border-color .2s;
-    -webkit-appearance:none;
-  }
-  input[type=text]:focus{border-color:var(--primary);}
-
-  /* ── BUTTONS ── */
-  .btn{
-    display:inline-flex;align-items:center;justify-content:center;gap:8px;
-    padding:13px 20px;border-radius:8px;border:none;
-    font-size:1rem;font-weight:600;cursor:pointer;
-    transition:transform .1s,opacity .2s;
-    touch-action:manipulation; /* faster tap on mobile */
-    min-height:44px; /* iOS touch target */
-  }
-  .btn:active{transform:scale(.96);opacity:.85;}
-  .btn-primary{background:var(--primary);color:#fff;}
-  .btn-primary:hover{background:var(--primary-dark);}
-  .btn-success{background:var(--success);color:#fff;}
-  .btn-block{width:100%;margin-top:12px;}
-
-  /* ── MODE CARDS ── */
-  .mode-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:4px;}
-  .mode-card{
-    background:var(--bg);border:2px solid var(--surface2);
-    border-radius:10px;padding:12px 8px;text-align:center;
-    cursor:pointer;transition:border-color .15s,background .15s;
-    touch-action:manipulation;
-  }
-  .mode-card:active{background:rgba(79,70,229,.12);}
-  .mode-card.selected{border-color:var(--primary);background:rgba(79,70,229,.18);}
-  .mode-card .mode-icon{font-size:1.4rem;margin-bottom:3px;}
-  .mode-card .mode-name{font-weight:700;font-size:.88rem;}
-  .mode-card .mode-desc{font-size:.72rem;color:var(--muted);margin-top:2px;}
-
-  /* ── PLAYERS ── */
-  .player-list{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px;}
-  .player-chip{background:var(--surface2);border-radius:999px;padding:5px 13px;font-size:.84rem;display:flex;align-items:center;gap:5px;}
-  .player-chip .dot{width:7px;height:7px;border-radius:50%;background:#22c55e;flex-shrink:0;}
-  .player-chip.host .dot{background:#f59e0b;}
-  .host-badge{font-size:.68rem;background:#f59e0b;color:#000;border-radius:4px;padding:1px 5px;margin-left:3px;}
-
-  /* ── QUIZ ── */
-  #quiz-screen.active{padding:0;justify-content:flex-start;}
-  .quiz-wrapper{width:100%;max-width:720px;padding:14px 14px 24px;margin:0 auto;}
-
-  .quiz-header{
-    display:flex;align-items:center;justify-content:space-between;
-    margin-bottom:12px;flex-wrap:wrap;gap:6px;
-    position:sticky;top:0;z-index:10;
-    background:var(--bg);padding:8px 0 6px;
-  }
-  .q-counter{font-size:.84rem;color:var(--muted);}
-  .q-tags{display:flex;gap:5px;flex-wrap:wrap;}
-  .q-tag{background:var(--surface2);border-radius:6px;padding:3px 8px;font-size:.74rem;}
-  .q-tag.unit{color:#a5b4fc;}
-  .q-tag.type-vocab{color:#34d399;}
-  .q-tag.type-theory{color:#fb923c;}
-  .q-tag.type-apply{color:#f472b6;}
-  .q-tag.type-hard{color:#ef4444;}
-
-  .timer-wrap{margin-bottom:12px;}
-  .timer-bar-bg{background:var(--surface2);border-radius:999px;height:8px;overflow:hidden;}
-  .timer-bar{height:8px;border-radius:999px;background:var(--primary);transition:width .2s linear,background .3s;}
-  .timer-bar.warning{background:var(--warning);}
-  .timer-bar.danger{background:var(--danger);}
-  .timer-text{font-size:.78rem;color:var(--muted);margin-top:3px;text-align:right;}
-
-  .question-box{
-    background:var(--surface);border-radius:var(--radius);
-    padding:18px 16px;margin-bottom:12px;
-    font-size:1rem;line-height:1.65;
-    min-height:72px;display:flex;align-items:center;
-    word-break:break-word;
-  }
-
-  /* Options: 2 col on tablet+, 1 col on phone */
-  .options-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;}
-  @media(max-width:480px){.options-grid{grid-template-columns:1fr;}}
-
-  .option-btn{
-    background:var(--surface);border:2px solid var(--surface2);
-    border-radius:var(--radius);padding:13px 14px;
-    text-align:left;color:var(--text);font-size:.93rem;
-    cursor:pointer;touch-action:manipulation;
-    transition:border-color .12s,background .12s;
-    display:flex;align-items:flex-start;gap:9px;
-    line-height:1.5;width:100%;min-height:44px;
-    word-break:break-word;
-  }
-  .option-btn:active:not(:disabled){border-color:var(--primary);background:rgba(79,70,229,.15);}
-  .option-btn .label{
-    background:var(--surface2);border-radius:5px;
-    padding:1px 7px;font-size:.74rem;font-weight:700;
-    flex-shrink:0;margin-top:3px;
-  }
-  .option-btn.correct{border-color:var(--success);background:rgba(22,163,74,.18);}
-  .option-btn.wrong{border-color:var(--danger);background:rgba(220,38,38,.18);}
-  .option-btn.selected{border-color:#818cf8;background:rgba(129,140,248,.18);}
-  .option-btn:disabled{cursor:default;}
-
-  .explanation-box{
-    background:rgba(99,102,241,.1);border:1px solid rgba(99,102,241,.3);
-    border-radius:var(--radius);padding:14px 15px;font-size:.88rem;
-    line-height:1.65;display:none;margin-bottom:10px;word-break:break-word;
-  }
-  .explanation-box.show{display:block;}
-  .explanation-box strong{color:#a5b4fc;}
-
-  .score-flash{text-align:center;font-size:1rem;height:28px;}
-  .score-flash .pts{font-weight:700;color:#4ade80;}
-  .score-flash .fast{color:#fbbf24;font-size:.8rem;margin-left:4px;}
-
-  .scoreboard-mini{background:var(--surface);border-radius:var(--radius);padding:12px;margin-bottom:12px;}
-  .scoreboard-mini h4{font-size:.78rem;color:var(--muted);margin-bottom:7px;text-transform:uppercase;letter-spacing:.05em;}
-  .sb-row{display:flex;align-items:center;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--surface2);font-size:.85rem;}
-  .sb-row:last-child{border-bottom:none;}
-  .sb-rank{width:20px;color:var(--muted);}
-  .sb-name{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
-  .sb-score{font-weight:700;color:#a5b4fc;margin-left:8px;}
-
-  #next-btn{display:none !important;}
-  #next-btn.visible{display:flex !important;}
-
-  /* ── RESULTS ── */
-  .podium{display:flex;align-items:flex-end;justify-content:center;gap:8px;margin:8px 0;}
-  .podium-item{text-align:center;display:flex;flex-direction:column;align-items:center;}
-  .podium-box{width:80px;display:flex;align-items:center;justify-content:center;border-radius:10px 10px 0 0;font-size:1.3rem;font-weight:700;}
-  .p1 .podium-box{height:90px;background:linear-gradient(135deg,#f59e0b,#d97706);}
-  .p2 .podium-box{height:66px;background:linear-gradient(135deg,#94a3b8,#64748b);}
-  .p3 .podium-box{height:50px;background:linear-gradient(135deg,#b45309,#92400e);}
-  .podium-name{margin-top:5px;font-size:.78rem;max-width:80px;word-break:break-all;}
-  .podium-pts{font-size:.74rem;color:var(--muted);}
-  .result-table{width:100%;max-width:520px;border-collapse:collapse;}
-  .result-table th,.result-table td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--surface2);font-size:.88rem;}
-  .result-table th{color:var(--muted);font-size:.74rem;text-transform:uppercase;letter-spacing:.04em;}
-  .result-table tr:last-child td{border-bottom:none;}
-  .me-row td{color:#818cf8;font-weight:600;}
-
-  .waiting-label{font-size:.85rem;color:var(--muted);text-align:center;margin-top:8px;}
-  .dots::after{content:'';animation:dots 1.2s steps(4,end) infinite;}
-  @keyframes dots{0%,20%{content:'.'}40%{content:'..'}60%,80%{content:'...'}100%{content:'';}}
-
-  .stat-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
-  .stat-box{background:var(--surface);border-radius:10px;padding:12px 16px;text-align:center;min-width:80px;}
-  .stat-box .s-val{font-size:1.4rem;font-weight:800;color:#818cf8;}
-  .stat-box .s-lbl{font-size:.72rem;color:var(--muted);margin-top:2px;}
-
-  /* ── VOCAB BTN ── */
-  .vocab-btn{
-    background:linear-gradient(135deg,#0ea5e9,#6366f1);color:#fff;
-    border:none;border-radius:10px;padding:14px 18px;width:100%;
-    margin-top:12px;font-size:.97rem;font-weight:700;cursor:pointer;
-    display:flex;align-items:center;justify-content:center;gap:8px;
-    transition:opacity .2s;touch-action:manipulation;min-height:44px;
-  }
-  .vocab-btn:active{opacity:.82;}
-
-  /* ── FLASHCARD ── */
-  #vocab-screen.active{padding:0;justify-content:flex-start;}
-  .vocab-wrapper{width:100%;max-width:660px;padding:14px 14px 24px;margin:0 auto;}
-  .vocab-top{
-    display:flex;align-items:center;justify-content:space-between;
-    margin-bottom:12px;flex-wrap:wrap;gap:7px;
-    position:sticky;top:0;z-index:10;
-    background:var(--bg);padding:8px 0 6px;
-  }
-  .vocab-progress{font-size:.82rem;color:var(--muted);}
-  .unit-filter{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:12px;}
-  .uf-btn{
-    background:var(--surface2);border:2px solid transparent;
-    border-radius:6px;padding:5px 11px;font-size:.78rem;color:var(--muted);
-    cursor:pointer;touch-action:manipulation;min-height:34px;
-  }
-  .uf-btn:active{opacity:.7;}
-  .uf-btn.active{border-color:var(--primary);color:#a5b4fc;}
-
-  .flashcard{
-    background:var(--surface);border-radius:16px;
-    padding:28px 20px;min-height:190px;
-    display:flex;flex-direction:column;align-items:center;justify-content:center;
-    gap:10px;cursor:pointer;user-select:none;position:relative;
-    transition:transform .12s;margin-bottom:14px;
-    touch-action:manipulation;
-  }
-  .flashcard:active{transform:scale(.98);}
-  .fc-unit{font-size:.72rem;color:var(--muted);position:absolute;top:12px;left:14px;}
-  .fc-word{font-size:1.8rem;font-weight:800;color:#f1f5f9;text-align:center;word-break:break-word;}
-  .fc-ipa{font-size:.95rem;color:#94a3b8;margin-top:2px;text-align:center;}
-  .fc-vi{font-size:1.05rem;color:#a5b4fc;display:none;margin-top:6px;text-align:center;word-break:break-word;}
-  .fc-example{font-size:.84rem;color:var(--muted);display:none;margin-top:4px;font-style:italic;text-align:center;word-break:break-word;}
-  .fc-hint{font-size:.74rem;color:var(--surface2);margin-top:6px;}
-  .flashcard.flipped .fc-vi{display:block;}
-  .flashcard.flipped .fc-example{display:block;}
-  .flashcard.flipped .fc-hint{display:none;}
-  .flashcard.flipped .fc-word{color:#818cf8;}
-
-  .fc-nav{display:flex;gap:8px;justify-content:center;margin-bottom:12px;}
-  .fc-nav button{
-    background:var(--surface2);border:none;border-radius:8px;
-    padding:10px 16px;color:var(--text);font-size:.9rem;
-    cursor:pointer;font-weight:600;touch-action:manipulation;min-height:44px;flex:1;max-width:140px;
-  }
-  .fc-nav button:active{opacity:.7;}
-  .fc-known{
-    background:rgba(22,163,74,.15);border:1px solid rgba(22,163,74,.4);
-    border-radius:8px;padding:8px 12px;font-size:.82rem;text-align:center;color:#4ade80;
-  }
-
-  /* ── VOCAB TEST ── */
-  #vocab-test-screen.active{padding:0;justify-content:flex-start;}
-  .vt-wrapper{width:100%;max-width:660px;padding:14px 14px 24px;margin:0 auto;}
-  .vt-header{
-    display:flex;align-items:center;justify-content:space-between;
-    margin-bottom:12px;flex-wrap:wrap;gap:7px;
-    position:sticky;top:0;z-index:10;
-    background:var(--bg);padding:8px 0 6px;
-  }
-  .vt-score-box{background:var(--surface2);border-radius:8px;padding:5px 13px;font-size:.85rem;font-weight:700;color:#a5b4fc;}
-  .vt-question-box{
-    background:var(--surface);border-radius:var(--radius);
-    padding:18px 15px;margin-bottom:12px;font-size:1rem;
-    line-height:1.6;min-height:70px;display:flex;align-items:center;
-    word-break:break-word;
-  }
-  .vt-opts{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:12px;}
-  @media(max-width:480px){.vt-opts{grid-template-columns:1fr;}}
-
-  .vt-opt{
-    background:var(--surface);border:2px solid var(--surface2);
-    border-radius:var(--radius);padding:12px 14px;text-align:left;
-    color:var(--text);font-size:.9rem;cursor:pointer;
-    touch-action:manipulation;
-    transition:border-color .12s,background .12s;
-    display:flex;align-items:center;gap:9px;
-    width:100%;min-height:44px;word-break:break-word;
-  }
-  .vt-opt:active:not(:disabled){border-color:var(--primary);background:rgba(79,70,229,.12);}
-  .vt-opt .ol{background:var(--surface2);border-radius:5px;padding:1px 6px;font-size:.74rem;font-weight:700;flex-shrink:0;}
-  .vt-opt.correct{border-color:var(--success);background:rgba(22,163,74,.15);}
-  .vt-opt.wrong{border-color:var(--danger);background:rgba(220,38,38,.15);}
-  .vt-opt:disabled{cursor:default;}
-  .vt-exp{
-    background:rgba(99,102,241,.1);border:1px solid rgba(99,102,241,.3);
-    border-radius:var(--radius);padding:13px 14px;font-size:.87rem;
-    line-height:1.6;display:none;margin-bottom:10px;word-break:break-word;
-  }
-  .vt-exp.show{display:block;}
-  .vt-exp strong{color:#a5b4fc;}
-  .vt-flash{text-align:center;font-size:.97rem;height:28px;margin-bottom:4px;}
-  #vt-next{display:none !important;} #vt-next.visible{display:flex !important;}
-
-  /* Vocab results */
-  #vocab-result-screen{gap:16px;}
-
-  /* ── SOUND TOGGLE ── */
-  .sound-toggle{
-    position:fixed;bottom:16px;right:16px;z-index:999;
-    background:var(--surface2);border:none;border-radius:50%;
-    width:44px;height:44px;font-size:1.2rem;cursor:pointer;
-    display:flex;align-items:center;justify-content:center;
-    box-shadow:0 2px 8px rgba(0,0,0,.4);transition:background .2s,transform .1s;
-    touch-action:manipulation;
-  }
-  .sound-toggle:active{transform:scale(.92);}
-  .sound-toggle:hover{background:var(--primary);}
-
-  /* ── MOBILE OVERRIDES (<=480px) ── */
-  @media(max-width:480px){
-    h1{font-size:1.3rem;}
-    .card{padding:16px;}
-    .quiz-wrapper,.vocab-wrapper,.vt-wrapper{padding:12px 12px 20px;}
-    .question-box,.vt-question-box{font-size:.95rem;padding:14px 13px;}
-    .option-btn{font-size:.88rem;padding:12px 12px;}
-    .fc-word{font-size:1.5rem;}
-    .mode-card .mode-name{font-size:.82rem;}
-    .podium-box{width:70px;}
-    .p1 .podium-box{height:80px;}
-    .p2 .podium-box{height:58px;}
-    .p3 .podium-box{height:44px;}
-    .stat-box{padding:10px 12px;min-width:70px;}
-    .stat-box .s-val{font-size:1.2rem;}
-    .fc-nav button{padding:10px 12px;font-size:.85rem;}
-  }
-
-  /* ── SAFE AREA (iPhone notch/home bar) ── */
-  @supports(padding:max(0px)){
-    .screen.active{
-      padding-left:max(14px, env(safe-area-inset-left));
-      padding-right:max(14px, env(safe-area-inset-right));
-      padding-bottom:max(16px, env(safe-area-inset-bottom));
-    }
-  }
-</style>
+/* ── CUSTOM SCROLLBAR ── */
+::-webkit-scrollbar{width:5px;height:5px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.15);border-radius:999px;}
+::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,0.25);}
 </style>
 </head>
 <body>
 
-<!-- ══════════ LOBBY ══════════ -->
+<!-- ══════════════════════════════════════════════════════════
+     LOBBY
+══════════════════════════════════════════════════════════ -->
 <div id="lobby" class="screen active">
   <div class="logo">🇬🇧</div>
   <h1>English Grammar Quiz<br><span>Units 1 – 4</span></h1>
   <p class="subtitle">Luyện từ vựng · Ngữ pháp · Vận dụng · 30s/câu · Càng nhanh càng nhiều điểm</p>
 
   <div class="card">
-    <label>Tên của bạn</label>
+    <div class="sec-label">Tên của bạn</div>
     <input id="nameInput" type="text" placeholder="Nhập tên..." maxlength="20" autocomplete="off"/>
 
-    <label style="margin-top:14px;">Chế độ chơi</label>
+    <div class="sec-label" style="margin-top:16px;">Chế độ chơi</div>
     <div class="mode-grid" id="modeGrid">
       <div class="mode-card selected" onclick="selectMode(30,this)">
         <div class="mode-icon">🌱</div>
@@ -388,32 +733,34 @@
       </div>
     </div>
 
-    <button class="btn btn-block" onclick="playSolo()" style="background:var(--primary);color:#fff;margin-top:14px;">🎮 Chơi một mình</button>
+    <button class="btn btn-primary btn-block" onclick="playSolo()">🎮 Chơi một mình</button>
     <button class="vocab-btn" onclick="showVocabMode()">📚 Luyện từ vựng (Flashcard + Test)</button>
 
-    <div style="margin-top:16px;padding-top:16px;border-top:1px solid var(--surface2);">
-      <label>Mã phòng (để trống = tạo phòng mới)</label>
-      <input id="roomInput" type="text" placeholder="Nhập mã để tham gia..." maxlength="8" autocomplete="off" style="text-transform:uppercase;"/>
-      <button class="btn btn-block" onclick="joinRoom()" style="background:var(--surface2);color:var(--text);">👥 Chơi Multiplayer</button>
-    </div>
+    <hr class="divider">
+
+    <div class="sec-label">Chơi nhiều người</div>
+    <input id="roomInput" type="text" placeholder="Nhập mã phòng để tham gia..." maxlength="8" autocomplete="off" style="text-transform:uppercase;"/>
+    <button class="btn btn-block btn-glass" onclick="joinRoom()">👥 Chơi Multiplayer</button>
   </div>
 
   <div class="card" id="room-card" style="display:none;">
-    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
       <div>
-        <div style="font-size:.78rem;color:var(--muted);">MÃ PHÒNG</div>
-        <div style="font-size:1.5rem;font-weight:800;letter-spacing:.12em;" id="room-code-display"></div>
+        <div class="sec-label">Mã phòng</div>
+        <div class="room-code-big" id="room-code-display"></div>
       </div>
-      <button class="btn btn-primary" onclick="copyCode()" style="padding:7px 13px;font-size:.83rem;">📋 Copy</button>
+      <button class="btn btn-glass" onclick="copyCode()" style="padding:9px 14px;font-size:.84rem;">📋 Copy</button>
     </div>
-    <div style="font-size:.83rem;color:var(--muted);margin-bottom:8px;">Người chơi đã tham gia:</div>
+    <div class="sec-label">Người chơi đã tham gia</div>
     <div class="player-list" id="player-list"></div>
     <div class="waiting-label dots" id="wait-label">Đang chờ người chơi</div>
     <button class="btn btn-success btn-block" id="start-btn" onclick="startQuiz()" style="display:none;">▶ Bắt đầu Quiz</button>
   </div>
 </div>
 
-<!-- ══════════ QUIZ ══════════ -->
+<!-- ══════════════════════════════════════════════════════════
+     QUIZ
+══════════════════════════════════════════════════════════ -->
 <div id="quiz-screen" class="screen">
   <div class="quiz-wrapper">
     <div class="quiz-header">
@@ -431,7 +778,7 @@
     <div class="options-grid" id="options-grid"></div>
     <div class="explanation-box" id="explanation-box"></div>
     <div class="score-flash" id="score-flash"></div>
-    <div id="waiting-indicator" style="text-align:center;font-size:.85rem;color:var(--muted);min-height:22px;margin-bottom:4px;"></div>
+    <div id="waiting-indicator" style="text-align:center;font-size:.85rem;color:var(--text-muted);min-height:22px;margin-bottom:4px;"></div>
     <button class="btn btn-primary btn-block" id="next-btn" onclick="nextQuestion()">Câu tiếp theo →</button>
     <div class="scoreboard-mini" style="margin-top:16px;">
       <h4>🏆 Bảng điểm</h4>
@@ -440,7 +787,9 @@
   </div>
 </div>
 
-<!-- ══════════ RESULTS ══════════ -->
+<!-- ══════════════════════════════════════════════════════════
+     RESULTS
+══════════════════════════════════════════════════════════ -->
 <div id="results-screen" class="screen">
   <h1>🎉 Kết quả</h1>
   <div class="podium" id="podium"></div>
@@ -449,20 +798,22 @@
     <thead><tr><th>#</th><th>Tên</th><th>Điểm</th><th>Đúng</th></tr></thead>
     <tbody id="result-tbody"></tbody>
   </table>
-  <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;justify-content:center;">
+  <div style="display:flex;gap:10px;margin-top:18px;flex-wrap:wrap;justify-content:center;">
     <button class="btn btn-primary" onclick="restartQuiz()">🔄 Chơi lại</button>
-    <button class="btn" onclick="showScreen('lobby')" style="background:var(--surface2);color:var(--text);">🏠 Về trang chủ</button>
+    <button class="btn btn-glass" onclick="showScreen('lobby')">🏠 Về trang chủ</button>
   </div>
 </div>
 
-<!-- ══════════ FLASHCARD ══════════ -->
+<!-- ══════════════════════════════════════════════════════════
+     FLASHCARD
+══════════════════════════════════════════════════════════ -->
 <div id="vocab-screen" class="screen">
   <div class="vocab-wrapper">
     <div class="vocab-top">
       <div class="vocab-progress" id="fc-progress">1 / 120</div>
       <div style="display:flex;gap:8px;">
-        <button class="btn" onclick="startVocabTest()" style="background:var(--success);color:#fff;padding:8px 16px;font-size:.88rem;">📝 Test từ vựng</button>
-        <button class="btn" onclick="showScreen('lobby')" style="background:var(--surface2);color:var(--text);padding:8px 14px;font-size:.88rem;">← Quay lại</button>
+        <button class="btn btn-success" onclick="startVocabTest()" style="padding:9px 16px;font-size:.88rem;">📝 Test từ vựng</button>
+        <button class="btn btn-glass" onclick="showScreen('lobby')" style="padding:9px 14px;font-size:.88rem;">← Quay lại</button>
       </div>
     </div>
     <div class="unit-filter" id="fc-filter">
@@ -483,21 +834,23 @@
     </div>
     <div class="fc-nav">
       <button onclick="fcMove(-1)">← Trước</button>
-      <button onclick="fcMarkKnown()" style="background:rgba(22,163,74,.2);color:#4ade80;">✓ Thuộc rồi</button>
+      <button onclick="fcMarkKnown()" style="background:rgba(22,163,74,.15);border-color:rgba(34,197,94,.3);color:#4ade80;">✓ Thuộc rồi</button>
       <button onclick="fcMove(1)">Tiếp →</button>
     </div>
     <div class="fc-known" id="fc-known-count">Đã thuộc: 0 từ</div>
-    <div style="font-size:.8rem;color:var(--muted);text-align:center;margin-top:8px;">Dùng ← → để chuyển · Nhấn thẻ để lật · Space = lật thẻ</div>
+    <div style="font-size:.8rem;color:var(--text-muted);text-align:center;margin-top:8px;">Dùng ← → để chuyển · Nhấn thẻ để lật · Space = lật thẻ</div>
   </div>
 </div>
 
-<!-- ══════════ VOCAB TEST ══════════ -->
+<!-- ══════════════════════════════════════════════════════════
+     VOCAB TEST
+══════════════════════════════════════════════════════════ -->
 <div id="vocab-test-screen" class="screen">
   <div class="vt-wrapper">
     <div class="vt-header">
       <div>
-        <div style="font-size:.82rem;color:var(--muted);" id="vt-counter">Câu 1 / 40</div>
-        <div class="q-tags" style="margin-top:4px;"><span class="q-tag" id="vt-type-tag" style="font-size:.78rem;"></span></div>
+        <div style="font-size:.82rem;color:var(--text-muted);font-weight:600;" id="vt-counter">Câu 1 / 40</div>
+        <div class="q-tags" style="margin-top:5px;"><span class="q-tag" id="vt-type-tag" style="font-size:.76rem;"></span></div>
       </div>
       <div class="vt-score-box" id="vt-score-display">0 điểm</div>
     </div>
@@ -513,20 +866,23 @@
   </div>
 </div>
 
-<!-- ══════════ VOCAB RESULT ══════════ -->
+<!-- ══════════════════════════════════════════════════════════
+     VOCAB RESULT
+══════════════════════════════════════════════════════════ -->
 <div id="vocab-result-screen" class="screen">
   <h1>📚 Kết quả Từ vựng</h1>
   <div class="stat-row" id="vr-stats" style="margin-top:4px;"></div>
-  <div style="margin-top:16px;width:100%;max-width:500px;">
-    <div style="font-size:.82rem;color:var(--muted);margin-bottom:8px;text-transform:uppercase;letter-spacing:.04em;">📌 Từ cần ôn lại</div>
-    <div id="vr-wrong-list" style="display:flex;flex-direction:column;gap:7px;max-height:280px;overflow-y:auto;padding-right:4px;"></div>
+  <div style="margin-top:16px;width:100%;max-width:520px;">
+    <div class="sec-label">📌 Từ cần ôn lại</div>
+    <div id="vr-wrong-list" style="display:flex;flex-direction:column;gap:7px;max-height:290px;overflow-y:auto;padding-right:4px;"></div>
   </div>
   <div style="display:flex;gap:10px;margin-top:20px;flex-wrap:wrap;justify-content:center;">
     <button class="btn btn-primary" onclick="startVocabTest()">🔄 Test lại</button>
-    <button class="btn" onclick="showScreen('vocab-screen')" style="background:var(--surface2);color:var(--text);">📖 Ôn Flashcard</button>
-    <button class="btn" onclick="showScreen('lobby')" style="background:var(--surface2);color:var(--text);">🏠 Trang chủ</button>
+    <button class="btn btn-glass" onclick="showScreen('vocab-screen')">📖 Ôn Flashcard</button>
+    <button class="btn btn-glass" onclick="showScreen('lobby')">🏠 Trang chủ</button>
   </div>
 </div>
+
 
 <script>
 // ═══════════════════════════════════════════════════════════════
@@ -570,8 +926,7 @@ const VOCAB_BANK = [
 {w:"small",ipa:"/smɔːl/",vi:"nhỏ",unit:"Unit 1",ex:"The cat is small."},
 {w:"happy",ipa:"/ˈhæpi/",vi:"vui vẻ / hạnh phúc",unit:"Unit 1",ex:"I am happy."},
 {w:"sad",ipa:"/sæd/",vi:"buồn",unit:"Unit 1",ex:"She is sad today."},
-
-// ── Unit 2: Family, Jobs, Adjectives ──
+// ── Unit 2 ──
 {w:"uncle",ipa:"/ˈʌŋkl/",vi:"chú / bác",unit:"Unit 2",ex:"My uncle is a doctor."},
 {w:"aunt",ipa:"/ɑːnt/",vi:"dì / cô",unit:"Unit 2",ex:"Her aunt is kind."},
 {w:"parent",ipa:"/ˈpeərənt/",vi:"bố / mẹ",unit:"Unit 2",ex:"His parents are teachers."},
@@ -592,8 +947,7 @@ const VOCAB_BANK = [
 {w:"late",ipa:"/leɪt/",vi:"muộn",unit:"Unit 2",ex:"Am I late?"},
 {w:"new",ipa:"/njuː/",vi:"mới",unit:"Unit 2",ex:"His room is new."},
 {w:"old",ipa:"/əʊld/",vi:"cũ / già",unit:"Unit 2",ex:"The kitchen is old."},
-
-// ── Unit 3: Family ext, Objects, Clothes, Food ──
+// ── Unit 3 ──
 {w:"grandfather",ipa:"/ˈɡrænfɑːðə(r)/",vi:"ông",unit:"Unit 3",ex:"My grandfather is kind."},
 {w:"grandmother",ipa:"/ˈɡrænmʌðə(r)/",vi:"bà",unit:"Unit 3",ex:"Her grandmother is lovely."},
 {w:"cousin",ipa:"/ˈkʌzn/",vi:"anh / chị / em họ",unit:"Unit 3",ex:"He is my cousin."},
@@ -608,12 +962,11 @@ const VOCAB_BANK = [
 {w:"jeans",ipa:"/dʒiːnz/",vi:"quần bò",unit:"Unit 3",ex:"My jeans are on the floor."},
 {w:"pillow",ipa:"/ˈpɪləʊ/",vi:"cái gối",unit:"Unit 3",ex:"The pillow is on the sofa."},
 {w:"sock",ipa:"/sɒk/",vi:"cái tất",unit:"Unit 3",ex:"His socks are on the floor."},
-
-// ── Unit 4: Places, Time, Prepositions ──
+// ── Unit 4 ──
 {w:"park",ipa:"/pɑːk/",vi:"công viên",unit:"Unit 4",ex:"They are in the park."},
 {w:"garden",ipa:"/ˈɡɑːdn/",vi:"vườn",unit:"Unit 4",ex:"She is in the garden."},
 {w:"wardrobe",ipa:"/ˈwɔːdrəʊb/",vi:"tủ quần áo",unit:"Unit 4",ex:"My jeans are in the wardrobe."},
-{w:"table",ipa:"/ˈteɪbl/",vi:"cái bàn (ăn/phòng khách)",unit:"Unit 4",ex:"The book is on the table."},
+{w:"table",ipa:"/ˈteɪbl/",vi:"cái bàn",unit:"Unit 4",ex:"The book is on the table."},
 {w:"wall",ipa:"/wɔːl/",vi:"tường",unit:"Unit 4",ex:"The clock is on the wall."},
 {w:"floor",ipa:"/flɔː(r)/",vi:"sàn nhà",unit:"Unit 4",ex:"His socks are on the floor."},
 {w:"sofa",ipa:"/ˈsəʊfə/",vi:"ghế sô pha",unit:"Unit 4",ex:"The cat is on the sofa."},
@@ -642,8 +995,7 @@ const VOCAB_BANK = [
 {w:"Friday",ipa:"/ˈfraɪdeɪ/",vi:"thứ Sáu",unit:"Unit 4",ex:"Her birthday is on Friday."},
 {w:"Saturday",ipa:"/ˈsætədeɪ/",vi:"thứ Bảy",unit:"Unit 4",ex:"We are free on Saturday."},
 {w:"Sunday",ipa:"/ˈsʌndeɪ/",vi:"Chủ Nhật",unit:"Unit 4",ex:"The park is busy on Sunday."},
-
-// ── Extra: liên quan các chủ đề ──
+// ── Extra ──
 {w:"nurse",ipa:"/nɜːs/",vi:"y tá",unit:"Extra",ex:"She is a nurse at the hospital."},
 {w:"engineer",ipa:"/ˌendʒɪˈnɪə(r)/",vi:"kỹ sư",unit:"Extra",ex:"He is an engineer."},
 {w:"police officer",ipa:"/pəˈliːs ˈɒfɪsə(r)/",vi:"cảnh sát",unit:"Extra",ex:"My uncle is a police officer."},
@@ -665,17 +1017,17 @@ const VOCAB_BANK = [
 {w:"hungry",ipa:"/ˈhʌŋɡri/",vi:"đói",unit:"Extra",ex:"I am hungry."},
 {w:"tired",ipa:"/ˈtaɪəd/",vi:"mệt",unit:"Extra",ex:"She is tired."},
 {w:"young",ipa:"/jʌŋ/",vi:"trẻ",unit:"Extra",ex:"He is young."},
-{w:"old",ipa:"/əʊld/",vi:"già / cũ",unit:"Extra",ex:"My grandmother is old."},
 {w:"free",ipa:"/friː/",vi:"rảnh / miễn phí",unit:"Extra",ex:"Are you free on Sunday?"},
 {w:"early",ipa:"/ˈɜːli/",vi:"sớm",unit:"Extra",ex:"She is early today."},
 ];
+</script>
 
+<script>
 // ═══════════════════════════════════════════════════════════════
 //  GRAMMAR QUESTION BANK  –  200 câu
 // ═══════════════════════════════════════════════════════════════
 const QUESTIONS = [
-
-// ───────── UNIT 1 · VOCAB (10 câu) ─────────
+// ───────── UNIT 1 · VOCAB ─────────
 {unit:"Unit 1",type:"vocab",q:"<em>\"Teacher\"</em> tiếng Việt là gì?",opts:["giáo viên","học sinh","bác sĩ","luật sư"],ans:0,exp:"<strong>Teacher</strong> /ˈtiːtʃə(r)/ = giáo viên. student = học sinh, doctor = bác sĩ, lawyer = luật sư."},
 {unit:"Unit 1",type:"vocab",q:"Tính từ sở hữu của <em>\"she\"</em> là gì?",opts:["his","her","their","its"],ans:1,exp:"<strong>She → her</strong>. his = của anh ấy; their = của họ; its = của nó."},
 {unit:"Unit 1",type:"vocab",q:"<em>\"Happy\"</em> tiếng Việt là gì?",opts:["buồn","vui vẻ / hạnh phúc","cao","nhỏ"],ans:1,exp:"<strong>Happy</strong> /ˈhæpi/ = vui vẻ, hạnh phúc. Từ trái nghĩa: sad = buồn."},
@@ -686,8 +1038,7 @@ const QUESTIONS = [
 {unit:"Unit 1",type:"vocab",q:"<em>\"His car\"</em> nghĩa là gì?",opts:["xe ô tô của tôi","xe ô tô của cô ấy","xe ô tô của anh ấy","xe ô tô của chúng tôi"],ans:2,exp:"<strong>His</strong> = của anh ấy (he → his). Her = của cô ấy; My = của tôi; Our = của chúng tôi."},
 {unit:"Unit 1",type:"vocab",q:"<em>\"Small\"</em> nghĩa là gì?",opts:["to lớn","cao","ngắn","nhỏ"],ans:3,exp:"<strong>Small</strong> /smɔːl/ = nhỏ. Trái nghĩa: big = to lớn."},
 {unit:"Unit 1",type:"vocab",q:"Tính từ sở hữu của <em>\"they\"</em> là gì?",opts:["its","our","their","his"],ans:2,exp:"<strong>They → their</strong>. Ví dụ: their dog (con chó của họ)."},
-
-// ───────── UNIT 1 · THEORY (10 câu) ─────────
+// ───────── UNIT 1 · THEORY ─────────
 {unit:"Unit 1",type:"theory",q:"To be chia thế nào với chủ ngữ <em>\"He / She / It\"</em>?",opts:["am","are","is","be"],ans:2,exp:"<strong>He / She / It → is</strong>. Quy tắc cơ bản: I → am; You/We/They → are; He/She/It → is."},
 {unit:"Unit 1",type:"theory",q:"To be chia thế nào với chủ ngữ <em>\"I\"</em>?",opts:["is","are","am","be"],ans:2,exp:"<strong>I → am</strong>. Chỉ duy nhất 'I' đi với 'am'."},
 {unit:"Unit 1",type:"theory",q:"Dạng viết tắt của <em>\"She is\"</em> là?",opts:["She're","She's","She'd","She'll"],ans:1,exp:"<strong>She is = She's</strong>. Tương tự: He's, It's, I'm, You're, We're, They're."},
@@ -698,8 +1049,7 @@ const QUESTIONS = [
 {unit:"Unit 1",type:"theory",q:"Cấu trúc phủ định của to be ở hiện tại là?",opts:["Chủ ngữ + not + to be","Chủ ngữ + to be + not","Not + chủ ngữ + to be","To be + not + chủ ngữ"],ans:1,exp:"<strong>Chủ ngữ + to be + not</strong>. Ví dụ: I am not, He is not, They are not."},
 {unit:"Unit 1",type:"theory",q:"Dạng viết tắt của <em>\"is not\"</em> là?",opts:["isn't","amn't","aren't","not's"],ans:0,exp:"<strong>is not = isn't</strong>. Tương tự: am not = am not (không rút gọn); are not = aren't."},
 {unit:"Unit 1",type:"theory",q:"To be + tính từ dùng để làm gì?",opts:["Chỉ nơi chốn","Mô tả tính chất/đặc điểm","Chỉ thời gian","Đặt câu hỏi"],ans:1,exp:"<strong>To be + tính từ</strong> để mô tả tính chất/đặc điểm. VD: He is tall. She is happy."},
-
-// ───────── UNIT 1 · APPLY (10 câu) ─────────
+// ───────── UNIT 1 · APPLY ─────────
 {unit:"Unit 1",type:"apply",q:"Điền vào chỗ trống: <em>\"He _____ a student.\"</em>",opts:["am","are","is","be"],ans:2,exp:"<strong>He is</strong> a student. He/She/It → is."},
 {unit:"Unit 1",type:"apply",q:"Điền vào chỗ trống: <em>\"They _____ happy.\"</em>",opts:["is","am","are","isn't"],ans:2,exp:"<strong>They are</strong> happy. You/We/They → are."},
 {unit:"Unit 1",type:"apply",q:"Điền vào chỗ trống: <em>\"I _____ not his sister.\"</em>",opts:["is","are","am","be"],ans:2,exp:"<strong>I am not</strong> his sister. I luôn đi với 'am'."},
@@ -710,15 +1060,13 @@ const QUESTIONS = [
 {unit:"Unit 1",type:"apply",q:"Điền vào chỗ trống: <em>\"It _____ my book.\"</em>",opts:["am","are","is","are not"],ans:2,exp:"<strong>It is</strong> my book. It luôn đi với 'is'."},
 {unit:"Unit 1",type:"apply",q:"Mạo từ nào đúng: <em>\"___ umbrella\"</em>?",opts:["a","an","the","—"],ans:1,exp:"<strong>an umbrella</strong> – 'umbrella' /ʌmˈbrelə/ bắt đầu bằng nguyên âm /ʌ/."},
 {unit:"Unit 1",type:"apply",q:"Điền vào chỗ trống: <em>\"We _____ not tall.\"</em>",opts:["is","am","are","be"],ans:2,exp:"<strong>We are not tall.</strong> We → are. Phủ định: are not / aren't."},
-
-// ───────── UNIT 1 · HARD (5 câu) ─────────
+// ───────── UNIT 1 · HARD ─────────
 {unit:"Unit 1",type:"hard",q:"Câu nào dưới đây HOÀN TOÀN ĐÚNG ngữ pháp?",opts:["He am a doctor.","She are my mother.","They is happy.","I am not sad."],ans:3,exp:"<strong>I am not sad.</strong> – đúng. He → is; She → is; They → are."},
 {unit:"Unit 1",type:"hard",q:"Câu nào dùng mạo từ ĐÚNG?",opts:["a orange","an dog","a apple","an orange"],ans:3,exp:"<strong>an orange</strong> – 'orange' /ˈɒrɪndʒ/ bắt đầu bằng nguyên âm /ɒ/."},
 {unit:"Unit 1",type:"hard",q:"Câu nào là câu PHỦ ĐỊNH đúng?",opts:["He not is tall.","She isn't tall.","They amn't tall.","We is not tall."],ans:1,exp:"<strong>She isn't tall.</strong> = She is not tall. isn't = is not."},
 {unit:"Unit 1",type:"hard",q:"<em>\"Our teacher is kind.\"</em> – Phần gạch chân 'Our teacher' thuộc loại gì?",opts:["Chủ ngữ","Vị ngữ","Tân ngữ","Bổ ngữ"],ans:0,exp:"<strong>Our teacher</strong> là <strong>chủ ngữ</strong> (subject) của câu. 'is kind' là vị ngữ."},
 {unit:"Unit 1",type:"hard",q:"Chọn câu dịch ĐÚNG: <em>\"Anh trai của cô ấy không cao.\"</em>",opts:["Her brother not tall.","Her brother isn't tall.","She brother is not tall.","His brother isn't tall."],ans:1,exp:"<strong>Her brother isn't tall.</strong> – her = của cô ấy; isn't = is not (phủ định)."},
-
-// ───────── UNIT 2 · VOCAB (10 câu) ─────────
+// ───────── UNIT 2 · VOCAB ─────────
 {unit:"Unit 2",type:"vocab",q:"<em>\"Firefighter\"</em> nghĩa là gì?",opts:["bác sĩ","luật sư","lính cứu hoả","giáo viên"],ans:2,exp:"<strong>Firefighter</strong> /ˈfaɪəfaɪtə(r)/ = lính cứu hoả."},
 {unit:"Unit 2",type:"vocab",q:"<em>\"Lovely\"</em> nghĩa là gì?",opts:["bận rộn","muộn","đáng yêu / đẹp","tốt bụng"],ans:2,exp:"<strong>Lovely</strong> /ˈlʌvli/ = đáng yêu, đẹp."},
 {unit:"Unit 2",type:"vocab",q:"<em>\"Kind\"</em> phiên âm là gì?",opts:["/kɪnd/","/kaɪnd/","/kiːnd/","/kænd/"],ans:1,exp:"<strong>Kind</strong> /kaɪnd/ = tốt bụng. Chú ý âm 'i' phát âm /aɪ/."},
@@ -729,8 +1077,7 @@ const QUESTIONS = [
 {unit:"Unit 2",type:"vocab",q:"<em>\"Busy\"</em> nghĩa là gì?",opts:["vui vẻ","tốt bụng","bận rộn","muộn"],ans:2,exp:"<strong>Busy</strong> /ˈbɪzi/ = bận rộn."},
 {unit:"Unit 2",type:"vocab",q:"<em>\"Doctor\"</em> phiên âm là?",opts:["/ˈdɒktə(r)/","/ˈdɔːktər/","/ˈdʌktər/","/ˈduːktər/"],ans:0,exp:"<strong>Doctor</strong> /ˈdɒktə(r)/ = bác sĩ."},
 {unit:"Unit 2",type:"vocab",q:"Dạng số nhiều của <em>\"woman\"</em> là?",opts:["womans","womens","women","woman's"],ans:2,exp:"<strong>Woman → women</strong> – bất quy tắc. Giống man → men."},
-
-// ───────── UNIT 2 · THEORY (10 câu) ─────────
+// ───────── UNIT 2 · THEORY ─────────
 {unit:"Unit 2",type:"theory",q:"<em>\"This\"</em> được dùng khi nào?",opts:["Vật ở xa, số ít","Vật ở gần, số nhiều","Vật ở gần, số ít","Vật ở xa, số nhiều"],ans:2,exp:"<strong>This</strong> = chỉ người/vật ở GẦN, số ÍT."},
 {unit:"Unit 2",type:"theory",q:"<em>\"Those\"</em> dùng với loại danh từ nào?",opts:["Số ít, xa","Số nhiều, xa","Số ít, gần","Số nhiều, gần"],ans:1,exp:"<strong>Those</strong> = chỉ người/vật ở XA, số NHIỀU."},
 {unit:"Unit 2",type:"theory",q:"Quy tắc số nhiều khi danh từ tận cùng là <em>'ch'</em>?",opts:["Thêm 's'","Thêm 'es'","Đổi 'ch' thành 'sh'","Giữ nguyên"],ans:1,exp:"Danh từ tận cùng là 'ch, sh, x, s, o' → thêm <strong>'es'</strong>. VD: watch → watches."},
@@ -741,8 +1088,7 @@ const QUESTIONS = [
 {unit:"Unit 2",type:"theory",q:"<em>\"Here are\"</em> dùng với loại danh từ nào?",opts:["Số ít","Số nhiều","Cả hai","Không đếm được"],ans:1,exp:"<strong>Here are + danh từ số nhiều</strong>. Here is + danh từ số ít. VD: Here are her books."},
 {unit:"Unit 2",type:"theory",q:"To be chia thế nào sau <em>\"This / That\"</em>?",opts:["are","am","is","be"],ans:2,exp:"<strong>This/That + is</strong>. VD: This picture is lovely. That room is new."},
 {unit:"Unit 2",type:"theory",q:"To be chia thế nào sau <em>\"These / Those\"</em>?",opts:["is","am","are","be"],ans:2,exp:"<strong>These/Those + are</strong>. VD: These boxes are big. Those men are tall."},
-
-// ───────── UNIT 2 · APPLY (10 câu) ─────────
+// ───────── UNIT 2 · APPLY ─────────
 {unit:"Unit 2",type:"apply",q:"Điền vào chỗ trống: <em>\"_____ he your uncle?\"</em>",opts:["Are","Am","Is","Be"],ans:2,exp:"<strong>Is he your uncle?</strong> He → Is."},
 {unit:"Unit 2",type:"apply",q:"Điền vào chỗ trống: <em>\"Is she a lawyer? – No, she _____.\"</em>",opts:["is","am not","isn't","aren't"],ans:2,exp:"Trả lời No: <strong>No, she isn't.</strong>"},
 {unit:"Unit 2",type:"apply",q:"Điền vào chỗ trống: <em>\"_____ woman is my friend.\"</em>",opts:["These","Those","This","That"],ans:2,exp:"<strong>This woman</strong> – 'woman' số ít → dùng 'this' (gần)."},
@@ -753,15 +1099,13 @@ const QUESTIONS = [
 {unit:"Unit 2",type:"apply",q:"Điền vào chỗ trống: <em>\"That room _____ new.\"</em>",opts:["are","am","be","is"],ans:3,exp:"<strong>That room is new.</strong> – 'That' + danh từ số ít → is."},
 {unit:"Unit 2",type:"apply",q:"Điền vào chỗ trống: <em>\"Are they your parents? – Yes, they _____.\"</em>",opts:["is","aren't","are","am"],ans:2,exp:"Trả lời Yes: <strong>Yes, they are.</strong>"},
 {unit:"Unit 2",type:"apply",q:"Dạng nghi vấn của <em>\"There are dogs.\"</em> là?",opts:["Is there dogs?","Are there dogs?","There are dogs?","Do there are dogs?"],ans:1,exp:"<strong>Are there dogs?</strong> – Đảo to be lên trước 'there'."},
-
-// ───────── UNIT 2 · HARD (5 câu) ─────────
+// ───────── UNIT 2 · HARD ─────────
 {unit:"Unit 2",type:"hard",q:"Câu nào ĐÚNG ngữ pháp?",opts:["Are this your room?","Is these your rooms?","Is this your room?","Are that your room?"],ans:2,exp:"<strong>Is this your room?</strong> – 'this' + danh từ số ít → Is."},
 {unit:"Unit 2",type:"hard",q:"Điền vào chỗ trống: <em>\"Is his son busy? – No, _______.\"</em>",opts:["he aren't","he isn't","his isn't","she isn't"],ans:1,exp:"<strong>No, he isn't.</strong> – Trả lời No + chủ ngữ + to be phủ định."},
 {unit:"Unit 2",type:"hard",q:"Chọn câu ĐÚNG: <em>\"Những bác sĩ đó có bận rộn không?\"</em>",opts:["Is those doctors busy?","Are those doctor busy?","Are those doctors busy?","Is those doctors busy?"],ans:2,exp:"<strong>Are those doctors busy?</strong> – 'those' + danh từ số nhiều → Are."},
 {unit:"Unit 2",type:"hard",q:"<em>\"My jeans are on the floor.\"</em> – Tại sao dùng 'are'?",opts:["Vì 'my' là chủ ngữ","Vì 'jeans' là danh từ luôn số nhiều","Vì 'floor' gần đó","Vì câu ở thể khẳng định"],ans:1,exp:"<strong>Jeans</strong> là danh từ luôn ở dạng số nhiều (plural-only noun) → dùng 'are'."},
 {unit:"Unit 2",type:"hard",q:"Câu nào dịch ĐÚNG: <em>\"Đây có phải chó của bạn không?\"</em>",opts:["Is this your dog?","Are this your dog?","Is that your dog?","This is your dog?"],ans:0,exp:"<strong>Is this your dog?</strong> – 'đây' = this (gần); 'chó' = dog (số ít) → Is."},
-
-// ───────── UNIT 3 · VOCAB (10 câu) ─────────
+// ───────── UNIT 3 · VOCAB ─────────
 {unit:"Unit 3",type:"vocab",q:"<em>\"Cousin\"</em> nghĩa là gì?",opts:["bạn cùng lớp","anh/chị/em họ","ông","bà"],ans:1,exp:"<strong>Cousin</strong> /ˈkʌzn/ = anh/chị/em họ."},
 {unit:"Unit 3",type:"vocab",q:"<em>\"Desk\"</em> nghĩa là gì?",opts:["cái ghế","cái bàn học/làm việc","cái gối","cái mũ"],ans:1,exp:"<strong>Desk</strong> /desk/ = cái bàn học/làm việc. Chair = cái ghế."},
 {unit:"Unit 3",type:"vocab",q:"<em>\"Shirt\"</em> nghĩa là gì?",opts:["quần bò","cái mũ","áo sơ mi","cái tất"],ans:2,exp:"<strong>Shirt</strong> /ʃɜːt/ = áo sơ mi. jeans = quần bò, hat = mũ, sock = tất."},
@@ -772,8 +1116,7 @@ const QUESTIONS = [
 {unit:"Unit 3",type:"vocab",q:"<em>\"Pillow\"</em> nghĩa là gì?",opts:["cái ghế","cái mũ","cái tất","cái gối"],ans:3,exp:"<strong>Pillow</strong> /ˈpɪləʊ/ = cái gối."},
 {unit:"Unit 3",type:"vocab",q:"<em>\"Bag\"</em> nghĩa là gì?",opts:["cái bàn","cái túi / cái cặp","cái mũ","quần bò"],ans:1,exp:"<strong>Bag</strong> /bæɡ/ = cái túi, cái cặp."},
 {unit:"Unit 3",type:"vocab",q:"<em>\"Cake\"</em> nghĩa là gì?",opts:["quả chuối","quả táo","bánh","quả cam"],ans:2,exp:"<strong>Cake</strong> /keɪk/ = bánh (nói chung là bánh ngọt)."},
-
-// ───────── UNIT 3 · THEORY (10 câu) ─────────
+// ───────── UNIT 3 · THEORY ─────────
 {unit:"Unit 3",type:"theory",q:"<em>\"Who\"</em> dùng để hỏi về gì?",opts:["Đồ vật","Con người","Địa điểm","Thời gian"],ans:1,exp:"<strong>Who</strong> dùng để hỏi về CON NGƯỜI. What hỏi về ĐỒ VẬT."},
 {unit:"Unit 3",type:"theory",q:"<em>\"What\"</em> dùng để hỏi về gì?",opts:["Con người","Địa điểm","Đồ vật / sự vật","Thời gian"],ans:2,exp:"<strong>What</strong> dùng để hỏi về ĐỒ VẬT/SỰ VẬT. VD: What is it? What are those?"},
 {unit:"Unit 3",type:"theory",q:"Cấu trúc hỏi <em>\"Who\"</em> khi chủ ngữ là <em>\"she\"</em>?",opts:["Who are she?","Who she is?","Who is she?","Who be she?"],ans:2,exp:"<strong>Who is she?</strong> – She → is. Cấu trúc: Who + to be + ngôi?"},
@@ -784,8 +1127,7 @@ const QUESTIONS = [
 {unit:"Unit 3",type:"theory",q:"Phân biệt <em>\"Who\"</em> và <em>\"What\"</em> khi hỏi về GS Kim?",opts:["What is GS Kim? – người","Who is GS Kim? – người","What là cho cả người lẫn vật","Không phân biệt được"],ans:1,exp:"<strong>Who is GS Kim?</strong> – GS Kim là người → dùng WHO."},
 {unit:"Unit 3",type:"theory",q:"Cấu trúc hỏi <em>\"Who\"</em> với <em>\"those\"</em>?",opts:["Who is those?","Who are those?","Who those are?","Those who are?"],ans:1,exp:"<strong>Who are those?</strong> – 'those' số nhiều → are. Trả lời: They are + tên."},
 {unit:"Unit 3",type:"theory",q:"Trả lời cho <em>\"What are those?\"</em> dùng cấu trúc nào?",opts:["It is + danh từ số nhiều","They are + danh từ số nhiều","He is + danh từ số nhiều","She are + danh từ số nhiều"],ans:1,exp:"<strong>They are + danh từ số nhiều.</strong> VD: What are those? – They are her dogs."},
-
-// ───────── UNIT 3 · APPLY (10 câu) ─────────
+// ───────── UNIT 3 · APPLY ─────────
 {unit:"Unit 3",type:"apply",q:"Điền vào chỗ trống: <em>\"Who _____ she?\"</em>",opts:["am","are","is","be"],ans:2,exp:"<strong>Who is she?</strong> – She → is."},
 {unit:"Unit 3",type:"apply",q:"Điền vào chỗ trống: <em>\"Who is this? – It _____ Tuan.\"</em>",opts:["are","am","is","be"],ans:2,exp:"<strong>It is Tuan.</strong> – Trả lời cho 'Who is this?' dùng: It is + tên."},
 {unit:"Unit 3",type:"apply",q:"Điền vào chỗ trống: <em>\"What _____ this? – It's my hat.\"</em>",opts:["are","am","is","be"],ans:2,exp:"<strong>What is this?</strong> – 'this' số ít → is."},
@@ -796,15 +1138,13 @@ const QUESTIONS = [
 {unit:"Unit 3",type:"apply",q:"Điền vào chỗ trống: <em>\"Who is _______? – It is Trang.\"</em>",opts:["those","these","that","they"],ans:2,exp:"<strong>Who is that?</strong> – 'that' chỉ 1 người ở xa."},
 {unit:"Unit 3",type:"apply",q:"Điền vào chỗ trống: <em>\"Who are _______? – They are our classmates.\"</em>",opts:["this","that","these","those"],ans:3,exp:"<strong>Who are those?</strong> – 'those' chỉ những người ở xa, số nhiều."},
 {unit:"Unit 3",type:"apply",q:"Điền vào chỗ trống: <em>\"What is that? – It ______ a cake.\"</em>",opts:["is","are","am","be"],ans:0,exp:"<strong>It is a cake.</strong> – 'that' hỏi 1 vật → trả lời: It is + danh từ số ít."},
-
-// ───────── UNIT 3 · HARD (5 câu) ─────────
+// ───────── UNIT 3 · HARD ─────────
 {unit:"Unit 3",type:"hard",q:"Câu trả lời đúng cho <em>\"Who are these?\"</em>?",opts:["It is Mai.","They are Mai and Lan.","She is Mai.","He is Nam."],ans:1,exp:"<strong>They are Mai and Lan.</strong> – 'these' hỏi số nhiều → They are + tên số nhiều."},
 {unit:"Unit 3",type:"hard",q:"Câu hỏi đúng nghĩa <em>\"Cái bàn kia là gì?\"</em>?",opts:["What is these desks?","Who is that desk?","What is that desk?","What are that desk?"],ans:2,exp:"<strong>What is that desk?</strong> – 'desk' số ít + ở xa → 'that' + 'is'."},
 {unit:"Unit 3",type:"hard",q:"Dịch sang tiếng Anh: <em>\"Kia là những cái gì? – Chúng là tất của cô ấy.\"</em>",opts:["What is those? – It is her socks.","What are those? – They are her socks.","Who are those? – They are her socks.","What are those? – It is her socks."],ans:1,exp:"<strong>What are those? – They are her socks.</strong> – 'those' số nhiều → What are / They are."},
 {unit:"Unit 3",type:"hard",q:"Câu nào hỏi/trả lời ĐẦY ĐỦ và ĐÚNG?",opts:["Who is that? – She is my cousin.","Who is that? – It is my cousin.","Who are that? – It is my cousin.","What is that? – It is my cousin."],ans:1,exp:"<strong>Who is that? – It is my cousin.</strong> – Trả lời 'Who is this/that?' dùng 'It is'."},
 {unit:"Unit 3",type:"hard",q:"Điền vào chỗ trống: <em>\"_____ is this? – It's his son.\"</em>",opts:["What","Where","Who","When"],ans:2,exp:"<strong>Who is this?</strong> – 'son' là người → 'Who'."},
-
-// ───────── UNIT 4 · VOCAB (10 câu) ─────────
+// ───────── UNIT 4 · VOCAB ─────────
 {unit:"Unit 4",type:"vocab",q:"<em>\"Airport\"</em> nghĩa là gì?",opts:["nhà ga tàu","cảng biển","sân bay","bến xe bus"],ans:2,exp:"<strong>Airport</strong> /ˈeəpɔːt/ = sân bay."},
 {unit:"Unit 4",type:"vocab",q:"<em>\"Wardrobe\"</em> nghĩa là gì?",opts:["tủ lạnh","tủ quần áo","giá sách","tủ bếp"],ans:1,exp:"<strong>Wardrobe</strong> /ˈwɔːdrəʊb/ = tủ quần áo."},
 {unit:"Unit 4",type:"vocab",q:"Phiên âm đúng của <em>\"Wednesday\"</em>?",opts:["/ˈwednzdeɪ/","/ˈwenzdeɪ/","/ˈwedneɪzdeɪ/","/ˈwɛdnɪzdeɪ/"],ans:1,exp:"<strong>Wednesday</strong> /ˈwenzdeɪ/ – chữ 'd' đầu tiên không được phát âm."},
@@ -815,8 +1155,7 @@ const QUESTIONS = [
 {unit:"Unit 4",type:"vocab",q:"<em>\"Shopping centre\"</em> nghĩa là gì?",opts:["siêu thị","chợ","trung tâm mua sắm","cửa hàng"],ans:2,exp:"<strong>Shopping centre</strong> /ˈʃɒpɪŋ sentə(r)/ = trung tâm mua sắm."},
 {unit:"Unit 4",type:"vocab",q:"<em>\"Exam\"</em> nghĩa là gì?",opts:["lớp học","bài tập","kỳ thi","bài giảng"],ans:2,exp:"<strong>Exam</strong> /ɪɡˈzæm/ = kỳ thi."},
 {unit:"Unit 4",type:"vocab",q:"<em>\"Garden\"</em> nghĩa là gì?",opts:["công viên","vườn","rừng","đồng ruộng"],ans:1,exp:"<strong>Garden</strong> /ˈɡɑːdn/ = vườn. park = công viên."},
-
-// ───────── UNIT 4 · THEORY (10 câu) ─────────
+// ───────── UNIT 4 · THEORY ─────────
 {unit:"Unit 4",type:"theory",q:"Dùng giới từ nào trước <em>\"các buổi trong ngày\"</em> (morning, afternoon, evening)?",opts:["on","at","in","by"],ans:2,exp:"Dùng <strong>'in'</strong> trước buổi trong ngày: in the morning, in the afternoon, in the evening."},
 {unit:"Unit 4",type:"theory",q:"Dùng giới từ nào trước <em>\"các thứ trong tuần\"</em>?",opts:["in","at","on","by"],ans:2,exp:"Dùng <strong>'on'</strong> trước các thứ: on Monday, on Tuesday, on Friday..."},
 {unit:"Unit 4",type:"theory",q:"Dùng giới từ nào trước <em>\"giờ cụ thể\"</em> (at 3.00, at noon)?",opts:["in","on","at","by"],ans:2,exp:"Dùng <strong>'at'</strong> trước giờ và thời điểm cụ thể: at 3.00, at noon, at midnight, at lunchtime."},
@@ -827,8 +1166,7 @@ const QUESTIONS = [
 {unit:"Unit 4",type:"theory",q:"<em>\"When\"</em> dùng để hỏi về gì?",opts:["Địa điểm","Người","Thời gian","Đồ vật"],ans:2,exp:"<strong>When</strong> dùng để hỏi về THỜI GIAN. VD: When is the party? – It's on Friday."},
 {unit:"Unit 4",type:"theory",q:"Cấu trúc câu hỏi <em>\"Where\"</em> với to be?",opts:["Where + chủ ngữ + to be?","Where + to be + chủ ngữ?","Where + chủ ngữ?","To be + where + chủ ngữ?"],ans:1,exp:"<strong>Where + to be + chủ ngữ/danh từ?</strong> VD: Where is she? Where are they?"},
 {unit:"Unit 4",type:"theory",q:"Cách trả lời cho câu hỏi <em>\"When\"</em>?",opts:["Ngôi + to be + danh từ","Ngôi + to be + nơi chốn","It/They + to be + thời gian","It + to be + người"],ans:2,exp:"<strong>It/They + to be + trạng ngữ thời gian.</strong> VD: When is the class? – It's at 3.00."},
-
-// ───────── UNIT 4 · APPLY (10 câu) ─────────
+// ───────── UNIT 4 · APPLY ─────────
 {unit:"Unit 4",type:"apply",q:"Điền vào chỗ trống: <em>\"Where is his book? – It's _____ the sofa.\"</em>",opts:["in","at","on","by"],ans:2,exp:"<strong>on the sofa</strong> – sofa là bề mặt → 'on'."},
 {unit:"Unit 4",type:"apply",q:"Điền vào chỗ trống: <em>\"When is your birthday? – It's ______ Thursday.\"</em>",opts:["at","in","on","by"],ans:2,exp:"<strong>on Thursday</strong> – thứ trong tuần → 'on'."},
 {unit:"Unit 4",type:"apply",q:"Điền vào chỗ trống: <em>\"Where are my jeans? – They are _____ the wardrobe.\"</em>",opts:["at","on","in","by"],ans:2,exp:"<strong>in the wardrobe</strong> – quần áo ở BÊN TRONG tủ → 'in'."},
@@ -839,15 +1177,13 @@ const QUESTIONS = [
 {unit:"Unit 4",type:"apply",q:"Điền vào chỗ trống: <em>\"______ are they? – They are at the airport.\"</em>",opts:["When","Who","What","Where"],ans:3,exp:"<strong>Where are they?</strong> – câu trả lời chỉ nơi chốn → 'Where'."},
 {unit:"Unit 4",type:"apply",q:"Điền vào chỗ trống: <em>\"______ is the party? – It's at 2.00 in the afternoon.\"</em>",opts:["Where","Who","What","When"],ans:3,exp:"<strong>When is the party?</strong> – câu trả lời chỉ thời gian → 'When'."},
 {unit:"Unit 4",type:"apply",q:"Điền vào chỗ trống: <em>\"Where is your mother? – She's ______ the shopping centre.\"</em>",opts:["at","on","in","by"],ans:2,exp:"<strong>in the shopping centre</strong> – không gian lớn, bên trong → 'in'."},
-
-// ───────── UNIT 4 · HARD (5 câu) ─────────
+// ───────── UNIT 4 · HARD ─────────
 {unit:"Unit 4",type:"hard",q:"Điền vào chỗ trống: <em>\"When is your party? – It's _____ 8.00 _____ the evening.\"</em>",opts:["at / in","in / at","on / in","at / on"],ans:0,exp:"<strong>at 8.00 in the evening.</strong> – 'at' trước giờ; 'in' trước buổi."},
 {unit:"Unit 4",type:"hard",q:"Câu nào dưới đây ĐÚNG hoàn toàn?",opts:["Where is the clock? – It's at the wall.","Where is the clock? – It's on the wall.","Where is the clock? – It's in the wall.","Where is the clock? – It's by the wall."],ans:1,exp:"<strong>It's on the wall.</strong> – Đồng hồ gắn TRÊN tường (bề mặt) → 'on'."},
 {unit:"Unit 4",type:"hard",q:"Chọn câu đúng: <em>\"Kỳ thi của bạn khi nào? – Vào thứ 6.\"</em>",opts:["Where is your exam? – It's in Friday.","When is your exam? – It's on Friday.","When is your exam? – It's at Friday.","When your exam is? – On Friday."],ans:1,exp:"<strong>When is your exam? – It's on Friday.</strong> – 'When' hỏi thời gian; 'on' + thứ."},
 {unit:"Unit 4",type:"hard",q:"Câu nào ĐÚNG ngữ pháp?",opts:["She are at the airport.","They is at school.","He is at home.","We is in the garden."],ans:2,exp:"<strong>He is at home.</strong> He/She/It → is; at home (địa điểm cụ thể) → 'at'."},
 {unit:"Unit 4",type:"hard",q:"Điền vào chỗ trống: <em>\"Where are his cousins? – They are _____ the train station.\"</em>",opts:["in","on","at","by"],ans:2,exp:"<strong>at the train station</strong> – nhà ga là địa điểm cụ thể → 'at'."},
-
-// ───────── MIXED APPLY – vận dụng tổng hợp (30 câu) ─────────
+// ───────── MIXED APPLY ─────────
 {unit:"Mixed",type:"apply",q:"Dịch sang tiếng Anh: <em>\"Đây là những đứa con của tôi.\"</em>",opts:["This is my children.","These are my child.","These are my children.","Those are my children."],ans:2,exp:"<strong>These are my children.</strong> – 'đây là' + số nhiều → These are. children = số nhiều bất quy tắc."},
 {unit:"Mixed",type:"apply",q:"Điền vào chỗ trống: <em>\"Are these your children? – Yes, _______.\"</em>",opts:["they is","they aren't","they are","it is"],ans:2,exp:"<strong>Yes, they are.</strong> – 'children' số nhiều, trả lời Yes không rút gọn."},
 {unit:"Mixed",type:"apply",q:"Điền vào chỗ trống: <em>\"Who are those? – _______ are my friends.\"</em>",opts:["It","She","He","They"],ans:3,exp:"<strong>They are my friends.</strong> – 'those' hỏi số nhiều → 'They'."},
@@ -868,8 +1204,7 @@ const QUESTIONS = [
 {unit:"Mixed",type:"apply",q:"Điền vào chỗ trống: <em>\"Who is this? – It's _____ grandmother.\"</em> (bà của tôi)",opts:["her","his","my","their"],ans:2,exp:"'bà của tôi' = <strong>my grandmother</strong>. → It's my grandmother."},
 {unit:"Mixed",type:"apply",q:"Câu nào dịch ĐÚNG: <em>\"Những chiếc hộp đó có lớn không?\"</em>",opts:["Is those boxes big?","Are those box big?","Are those boxes big?","Is those box big?"],ans:2,exp:"<strong>Are those boxes big?</strong> – 'those' + danh từ số nhiều 'boxes' → Are."},
 {unit:"Mixed",type:"apply",q:"Điền vào chỗ trống: <em>\"_____ is the birthday party? – It's at 7.00 in the evening.\"</em>",opts:["Where","Who","What","When"],ans:3,exp:"<strong>When is the birthday party?</strong> – câu trả lời chỉ giờ + buổi → 'When'."},
-
-// ───────── MIXED HARD – nâng cao tổng hợp (25 câu) ─────────
+// ───────── MIXED HARD ─────────
 {unit:"Mixed",type:"hard",q:"Chọn câu dịch ĐÚNG: <em>\"Giáo viên của chúng tôi không ở trường vào thứ 7.\"</em>",opts:["Our teacher isn't at school on Saturday.","Our teacher aren't at school on Saturday.","Our teacher isn't in school on Saturday.","Our teacher isn't at school in Saturday."],ans:0,exp:"<strong>Our teacher isn't at school on Saturday.</strong> – isn't (is not); at school; on Saturday."},
 {unit:"Mixed",type:"hard",q:"Câu nào sai? Tìm lỗi sai.",opts:["She is my cousin.","He isn't at home.","They are in the garden on Sunday.","We is at the airport."],ans:3,exp:"<strong>'We is'</strong> sai. We → are. Đúng: We are at the airport."},
 {unit:"Mixed",type:"hard",q:"Điền vào chỗ trống: <em>\"_____ are your books? – They are _____ the desk.\"</em>",opts:["What / on","Where / on","When / in","Who / at"],ans:1,exp:"<strong>Where are your books? – They are on the desk.</strong> – 'Where' hỏi nơi chốn; 'on the desk' (bề mặt bàn)."},
@@ -895,8 +1230,7 @@ const QUESTIONS = [
 {unit:"Mixed",type:"hard",q:"Điền vào chỗ trống: <em>\"_____ are those children? – They are _____ the park.\"</em>",opts:["Where / in","When / at","Who / at","What / in"],ans:0,exp:"<strong>Where are those children? – They are in the park.</strong> – 'in the park' (không gian)."},
 {unit:"Mixed",type:"hard",q:"Câu nào sai?",opts:["At midnight, the airport is busy.","On Tuesday, there is a maths class.","In the morning, he is at work.","At the morning, she is in home."],ans:3,exp:"<strong>'At the morning'</strong> sai → phải là 'in the morning'. Và 'in home' sai → 'at home'."},
 {unit:"Mixed",type:"hard",q:"Dịch sang tiếng Anh: <em>\"Bà của anh ấy là ai? – Đó là cô Lan.\"</em>",opts:["Who is his grandmother? – It is Ms. Lan.","Who are his grandmother? – It is Ms. Lan.","What is his grandmother? – She is Ms. Lan.","Who is her grandmother? – It is Ms. Lan."],ans:0,exp:"<strong>Who is his grandmother? – It is Ms. Lan.</strong> – 'grandmother' số ít → is; trả lời 'It is'."},
-
-// ───────── BỔ SUNG – 15 câu mixed để đủ 200 ─────────
+// ───────── BỔ SUNG 15 câu ─────────
 {unit:"Unit 1",type:"apply",q:"Điền vào chỗ trống: <em>\"She _____ my mother.\"</em>",opts:["am not","isn't","are not","aren't"],ans:1,exp:"<strong>She isn't my mother.</strong> She → is; isn't = is not."},
 {unit:"Unit 1",type:"hard",q:"Chọn câu dịch ĐÚNG: <em>\"Con mèo của chúng tôi không nhỏ.\"</em>",opts:["Our cat aren't small.","Our cat isn't small.","Our cat not is small.","Our cat am not small."],ans:1,exp:"<strong>Our cat isn't small.</strong> cat (số ít) → is; isn't = is not."},
 {unit:"Unit 2",type:"apply",q:"Dạng nghi vấn của <em>\"This is his dog.\"</em> là?",opts:["Is this his dog?","Are this his dog?","This is his dog?","Do this is his dog?"],ans:0,exp:"<strong>Is this his dog?</strong> – Đảo to be lên trước: Is + this + his dog?"},
@@ -913,10 +1247,11 @@ const QUESTIONS = [
 {unit:"Mixed",type:"theory",q:"Phân biệt <em>\"in / on / at\"</em> – cái nào dùng cho ĐỊA ĐIỂM NHỎ CỤ THỂ?",opts:["in","on","at","by"],ans:2,exp:"<strong>'at'</strong> dùng cho địa điểm nhỏ cụ thể: at school, at home, at work, at the airport."},
 {unit:"Mixed",type:"apply",q:"Điền vào chỗ trống: <em>\"When is the English class? – It's _____ noon.\"</em>",opts:["in","on","at","by"],ans:2,exp:"<strong>at noon</strong> – noon là thời điểm cụ thể → 'at'. Tương tự: at midnight, at lunchtime."},
 ]; // end QUESTIONS
+</script>
 
+<script>
 // ═══════════════════════════════════════════════════════════════
 //  BALANCED SELECTION
-//  Tỉ lệ mục tiêu: vocab 25% · theory 25% · apply 35% · hard 15%
 // ═══════════════════════════════════════════════════════════════
 function shuffle(arr){
   for(let i=arr.length-1;i>0;i--){
@@ -927,48 +1262,36 @@ function shuffle(arr){
 }
 
 function pickBalanced(n){
-  const byType = {vocab:[],theory:[],apply:[],hard:[]};
-  QUESTIONS.forEach(q => byType[q.type].push(q));
-  Object.values(byType).forEach(arr => shuffle(arr));
-
-  const counts = {
-    vocab: Math.round(n*0.25),
-    theory: Math.round(n*0.25),
-    apply: Math.round(n*0.35),
-    hard: Math.round(n*0.15)
-  };
-  // Fix rounding so total == n
-  let total = Object.values(counts).reduce((a,b)=>a+b,0);
-  counts.apply += (n - total);
-
-  let picked = [];
-  for(const [type, cnt] of Object.entries(counts)){
-    const pool = byType[type];
-    picked = picked.concat(pool.slice(0, Math.min(cnt, pool.length)));
-    // if not enough questions of this type, borrow from others
+  const byType={vocab:[],theory:[],apply:[],hard:[]};
+  QUESTIONS.forEach(q=>byType[q.type].push(q));
+  Object.values(byType).forEach(arr=>shuffle(arr));
+  const counts={vocab:Math.round(n*0.25),theory:Math.round(n*0.25),apply:Math.round(n*0.35),hard:Math.round(n*0.15)};
+  let total=Object.values(counts).reduce((a,b)=>a+b,0);
+  counts.apply+=(n-total);
+  let picked=[];
+  for(const [type,cnt] of Object.entries(counts)){
+    const pool=byType[type];
+    picked=picked.concat(pool.slice(0,Math.min(cnt,pool.length)));
   }
-  // fill shortage from remaining pool
-  if(picked.length < n){
-    const usedIds = new Set(picked.map((_,i)=>i));
-    const extra = shuffle(QUESTIONS.filter(q=>!picked.includes(q)));
-    picked = picked.concat(extra.slice(0, n - picked.length));
+  if(picked.length<n){
+    const extra=shuffle(QUESTIONS.filter(q=>!picked.includes(q)));
+    picked=picked.concat(extra.slice(0,n-picked.length));
   }
-  return shuffle(picked).slice(0, n);
+  return shuffle(picked).slice(0,n);
 }
 
 // ═══════════════════════════════════════════════════════════════
-// ═══════════════════════════════════════════════════════════════
 //  STATE
 // ═══════════════════════════════════════════════════════════════
-const LS_KEY = 'eq_room_';
-let myName='', myRoom='', isHost=false, selectedCount=30;
-let questions=[], currentQ=0, scores={};
-let answered=false, timerInterval=null, timeLeft=30;
-let syncInterval=null, followerSyncInt=null, autoAdvanceTimer=null;
+const LS_KEY='eq_room_';
+let myName='',myRoom='',isHost=false,selectedCount=30;
+let questions=[],currentQ=0,scores={};
+let answered=false,timerInterval=null,timeLeft=30;
+let syncInterval=null,followerSyncInt=null,autoAdvanceTimer=null;
 let quizRunning=false;
 
 const TYPE_LABEL={vocab:'📖 Từ vựng',theory:'📐 Lý thuyết',apply:'✏️ Vận dụng',hard:'🔥 Nâng cao'};
-const TYPE_CLASS ={vocab:'type-vocab',theory:'type-theory',apply:'type-apply',hard:'type-hard'};
+const TYPE_CLASS={vocab:'type-vocab',theory:'type-theory',apply:'type-apply',hard:'type-hard'};
 
 function selectMode(n,el){
   selectedCount=n;
@@ -979,16 +1302,16 @@ function getRoomData(){
   if(!myRoom) return null;
   try{return JSON.parse(localStorage.getItem(LS_KEY+myRoom))||null;}catch{return null;}
 }
-function setRoomData(d){ if(myRoom) localStorage.setItem(LS_KEY+myRoom,JSON.stringify(d)); }
+function setRoomData(d){if(myRoom) localStorage.setItem(LS_KEY+myRoom,JSON.stringify(d));}
 
 // SOLO
 function playSolo(){
   const name=document.getElementById('nameInput').value.trim()||'Bạn';
-  myName=name; myRoom=''; isHost=false;
-  scores={}; scores[myName]={pts:0,correct:0,wrong:0};
-  questions=pickBalanced(selectedCount); currentQ=0; quizRunning=true;
+  myName=name;myRoom='';isHost=false;
+  scores={};scores[myName]={pts:0,correct:0,wrong:0};
+  questions=pickBalanced(selectedCount);currentQ=0;quizRunning=true;
   ensureBgStarted();
-  showScreen('quiz-screen'); renderQuestion();
+  showScreen('quiz-screen');renderQuestion();
 }
 
 // MULTIPLAYER
@@ -999,18 +1322,18 @@ function joinRoom(){
   let code=document.getElementById('roomInput').value.trim().toUpperCase();
   if(!code){
     code=Math.random().toString(36).substr(2,5).toUpperCase();
-    isHost=true; myRoom=code;
+    isHost=true;myRoom=code;
     const qs=pickBalanced(selectedCount);
     setRoomData({host:myName,players:[{name:myName,isHost:true}],questions:qs,state:'lobby',currentQ:0,scores:{},events:[]});
   } else {
-    myRoom=code; isHost=false;
+    myRoom=code;isHost=false;
     const d=getRoomData();
     if(!d){alert('Không tìm thấy phòng!');return;}
     if(d.state!=='lobby'){alert('Phòng đã bắt đầu.');return;}
     if(!d.players.find(p=>p.name===myName)) d.players.push({name:myName,isHost:false});
     setRoomData(d);
   }
-  scores={}; scores[myName]={pts:0,correct:0,wrong:0};
+  scores={};scores[myName]={pts:0,correct:0,wrong:0};
   document.getElementById('room-code-display').textContent=myRoom;
   document.getElementById('room-card').style.display='block';
   if(isHost) document.getElementById('start-btn').style.display='block';
@@ -1019,8 +1342,8 @@ function joinRoom(){
   syncInterval=setInterval(lobbySync,1500);
 }
 function renderPlayerList(){
-  const d=getRoomData(); if(!d) return;
-  const list=document.getElementById('player-list'); list.innerHTML='';
+  const d=getRoomData();if(!d) return;
+  const list=document.getElementById('player-list');list.innerHTML='';
   (d.players||[]).forEach(p=>{
     const c=document.createElement('div');
     c.className='player-chip'+(p.isHost?' host':'');
@@ -1029,15 +1352,15 @@ function renderPlayerList(){
   });
 }
 function lobbySync(){
-  const d=getRoomData(); if(!d) return;
+  const d=getRoomData();if(!d) return;
   renderPlayerList();
-  if(d.state==='playing'&&!quizRunning){ clearInterval(syncInterval); _startGame(d); }
+  if(d.state==='playing'&&!quizRunning){clearInterval(syncInterval);_startGame(d);}
 }
-function copyCode(){ navigator.clipboard.writeText(myRoom).then(()=>alert('Đã copy: '+myRoom)); }
+function copyCode(){navigator.clipboard.writeText(myRoom).then(()=>alert('Đã copy: '+myRoom));}
 function startQuiz(){
-  const d=getRoomData(); if(!d) return;
-  d.state='playing'; d.currentQ=0; d.scores={};
-  (d.players||[]).forEach(p=>{ d.scores[p.name]={pts:0,correct:0,wrong:0}; });
+  const d=getRoomData();if(!d) return;
+  d.state='playing';d.currentQ=0;d.scores={};
+  (d.players||[]).forEach(p=>{d.scores[p.name]={pts:0,correct:0,wrong:0};});
   setRoomData(d);
   clearInterval(syncInterval);
   _startGame(d);
@@ -1047,55 +1370,50 @@ function _startGame(d){
   quizRunning=true;
   questions=d.questions||pickBalanced(selectedCount);
   currentQ=d.currentQ||0;
-  if(d.scores) Object.keys(d.scores).forEach(n=>{ if(n!==myName) scores[n]=d.scores[n]; });
+  if(d.scores) Object.keys(d.scores).forEach(n=>{if(n!==myName) scores[n]=d.scores[n];});
   ensureBgStarted();
-  showScreen('quiz-screen'); renderQuestion();
+  showScreen('quiz-screen');renderQuestion();
 }
 
-// QUIZ CORE
+// ═══════════════════════════════════════════════════════════════
+//  QUIZ CORE
+// ═══════════════════════════════════════════════════════════════
 function renderQuestion(){
-  answered=false; timeLeft=30;
-  clearTimeout(autoAdvanceTimer); autoAdvanceTimer=null;
-  clearInterval(timerInterval); clearInterval(followerSyncInt);
-
-  // Sync other players' scores
+  answered=false;timeLeft=30;
+  clearTimeout(autoAdvanceTimer);autoAdvanceTimer=null;
+  clearInterval(timerInterval);clearInterval(followerSyncInt);
   if(myRoom){
     const d=getRoomData();
-    if(d&&d.scores) Object.keys(d.scores).forEach(n=>{ if(n!==myName) scores[n]=d.scores[n]; });
+    if(d&&d.scores) Object.keys(d.scores).forEach(n=>{if(n!==myName) scores[n]=d.scores[n];});
   }
-
   const q=questions[currentQ];
   if(!q){showResults();return;}
   document.getElementById('q-counter').textContent=`Câu ${currentQ+1} / ${questions.length}`;
   document.getElementById('q-unit-tag').textContent=q.unit;
   const tt=document.getElementById('q-type-tag');
-  tt.textContent=TYPE_LABEL[q.type]||''; tt.className='q-tag '+(TYPE_CLASS[q.type]||'');
+  tt.textContent=TYPE_LABEL[q.type]||'';tt.className='q-tag '+(TYPE_CLASS[q.type]||'');
   document.getElementById('question-text').innerHTML=q.q;
   document.getElementById('explanation-box').classList.remove('show');
   document.getElementById('explanation-box').innerHTML='';
   document.getElementById('score-flash').innerHTML='';
   document.getElementById('next-btn').classList.remove('visible');
-  // Reset waiting indicator
   const wi=document.getElementById('waiting-indicator');
   if(wi) wi.textContent='';
-
-  const grid=document.getElementById('options-grid'); grid.innerHTML='';
+  const grid=document.getElementById('options-grid');grid.innerHTML='';
   ['A','B','C','D'].forEach((lbl,i)=>{
-    const btn=document.createElement('button'); btn.className='option-btn';
+    const btn=document.createElement('button');btn.className='option-btn';
     btn.innerHTML=`<span class="label">${lbl}</span><span>${q.opts[i]}</span>`;
-    btn.onclick=()=>selectAnswer(i); grid.appendChild(btn);
+    btn.onclick=()=>selectAnswer(i);grid.appendChild(btn);
   });
-  renderScoreboard(); startTimer();
-
-  // Non-host: start polling for reveal signal
-  if(myRoom && !isHost){ startAnswerSync(); }
+  renderScoreboard();startTimer();
+  if(myRoom&&!isHost){startAnswerSync();}
 }
 
 function startTimer(){
-  clearInterval(timerInterval); updateTimerUI();
+  clearInterval(timerInterval);updateTimerUI();
   timerInterval=setInterval(()=>{
     timeLeft--;updateTimerUI();
-    if(myRoom && !isHost){ updateWaitingUI(); } // poll room state each tick
+    if(myRoom&&!isHost){updateWaitingUI();}
     if(timeLeft<=0){clearInterval(timerInterval);timeUp();}
   },1000);
 }
@@ -1108,66 +1426,52 @@ function updateTimerUI(){
   document.getElementById('timer-text').textContent=timeLeft+'s';
 }
 
-// Poll room to check if reveal has been triggered (for non-host)
 let answerSyncInt=null;
 function startAnswerSync(){
   clearInterval(answerSyncInt);
   answerSyncInt=setInterval(()=>{
-    const d=getRoomData(); if(!d) return;
-    // Check if host has signalled reveal for this question
-    if(d.revealQ===currentQ && !answered){
-      clearInterval(answerSyncInt);
-      revealAnswer(null); // null = didn't answer (timeout)
+    const d=getRoomData();if(!d) return;
+    if(d.revealQ===currentQ&&!answered){
+      clearInterval(answerSyncInt);revealAnswer(null);
     }
-    // Check if host advanced to next question
-    if(d.currentQ > currentQ){
-      clearInterval(answerSyncInt); clearInterval(timerInterval);
-      currentQ=d.currentQ; renderQuestion();
+    if(d.currentQ>currentQ){
+      clearInterval(answerSyncInt);clearInterval(timerInterval);
+      currentQ=d.currentQ;renderQuestion();
     }
-    if(d.state==='finished'){ clearInterval(answerSyncInt); showResults(); }
-    // Update waiting indicator
+    if(d.state==='finished'){clearInterval(answerSyncInt);showResults();}
     updateWaitingUI();
   },800);
 }
 
 function updateWaitingUI(){
   if(!myRoom) return;
-  const d=getRoomData(); if(!d||!d.answeredQ) return;
-  if(d.revealQ===currentQ) return; // already revealed
+  const d=getRoomData();if(!d||!d.answeredQ) return;
+  if(d.revealQ===currentQ) return;
   const ans=d.answeredQ[currentQ]||{};
   const players=d.players||[];
   const doneCount=Object.keys(ans).length;
   const total=players.length;
   const wi=document.getElementById('waiting-indicator');
-  if(wi && doneCount<total){
-    wi.textContent=`⏳ Đã trả lời: ${doneCount}/${total} người`;
-  }
+  if(wi&&doneCount<total){wi.textContent=`⏳ Đã trả lời: ${doneCount}/${total} người`;}
 }
 
 function selectAnswer(idx){
   if(answered) return;
-  answered=true; clearInterval(timerInterval); clearInterval(answerSyncInt);
-
+  answered=true;clearInterval(timerInterval);clearInterval(answerSyncInt);
   const q=questions[currentQ];
   const ok=idx===q.ans;
   const spd=Math.round((timeLeft/30)*500);
   const pts=ok?(500+spd):0;
-
   if(!scores[myName]) scores[myName]={pts:0,correct:0,wrong:0};
   scores[myName].pts+=pts;
-  if(ok) scores[myName].correct++; else scores[myName].wrong++;
-
-  // Highlight chosen answer immediately (selected style, not correct/wrong yet)
+  if(ok) scores[myName].correct++;else scores[myName].wrong++;
   document.querySelectorAll('.option-btn').forEach((b,i)=>{
     b.disabled=true;
     if(i===idx) b.classList.add('selected');
   });
-
-  // Show which option was chosen
   const labels=['A','B','C','D'];
   document.getElementById('score-flash').innerHTML=
-    `<span style="color:var(--muted)">Bạn chọn: <strong style="color:#a5b4fc">${labels[idx]}</strong></span>`;
-
+    `<span style="color:var(--text-muted)">Bạn chọn: <strong style="color:#A5B4FC">${labels[idx]}</strong></span>`;
   if(myRoom){
     const d=getRoomData();
     if(d){
@@ -1177,241 +1481,206 @@ function selectAnswer(idx){
       if(!d.answeredQ[currentQ]) d.answeredQ[currentQ]={};
       d.answeredQ[currentQ][myName]=true;
       setRoomData(d);
-      if(isHost){ checkReveal(d,idx); }
-      else { startWaitForReveal(idx); }
+      if(isHost){checkReveal(d,idx);}
+      else{startWaitForReveal(idx);}
     }
   } else {
-    revealAnswer(idx); // solo: reveal immediately
+    revealAnswer(idx);
   }
 }
 
-// Host checks if everyone answered — if yes, signal reveal
-function checkReveal(d, myIdx){
+function checkReveal(d,myIdx){
   if(!d||!isHost) return;
   const players=d.players||[];
   const ans=(d.answeredQ&&d.answeredQ[currentQ])||{};
   const doneCount=Object.keys(ans).length;
   if(doneCount>=players.length){
-    d.revealQ=currentQ; setRoomData(d);
-    revealAnswer(myIdx);
+    d.revealQ=currentQ;setRoomData(d);revealAnswer(myIdx);
   } else {
     const wi=document.getElementById('waiting-indicator');
     if(wi) wi.textContent=`✅ Bạn đã trả lời! Đang chờ ${players.length-doneCount} người còn lại...`;
     clearInterval(answerSyncInt);
     answerSyncInt=setInterval(()=>{
-      const d2=getRoomData(); if(!d2) return;
+      const d2=getRoomData();if(!d2) return;
       const ans2=(d2.answeredQ&&d2.answeredQ[currentQ])||{};
       const done=Object.keys(ans2).length;
       const wi2=document.getElementById('waiting-indicator');
       if(wi2) wi2.textContent=`✅ Bạn đã trả lời! Đang chờ ${d2.players.length-done} người còn lại...`;
       if(done>=d2.players.length){
         clearInterval(answerSyncInt);
-        d2.revealQ=currentQ; setRoomData(d2);
-        revealAnswer(myIdx);
+        d2.revealQ=currentQ;setRoomData(d2);revealAnswer(myIdx);
       }
     },800);
   }
 }
 
-// Non-host waits for host to set revealQ
 function startWaitForReveal(myIdx){
   const wi=document.getElementById('waiting-indicator');
   if(wi) wi.textContent=`✅ Bạn đã trả lời! Đang chờ người còn lại...`;
   clearInterval(answerSyncInt);
   answerSyncInt=setInterval(()=>{
-    const d=getRoomData(); if(!d) return;
+    const d=getRoomData();if(!d) return;
     const ans=(d.answeredQ&&d.answeredQ[currentQ])||{};
     const done=Object.keys(ans).length;
     const total=d.players.length;
     const wi2=document.getElementById('waiting-indicator');
-    if(wi2 && d.revealQ!==currentQ) wi2.textContent=`✅ Bạn đã trả lời! Đang chờ ${total-done} người còn lại...`;
-    if(d.revealQ===currentQ){ clearInterval(answerSyncInt); revealAnswer(myIdx); }
-    if(d.currentQ>currentQ){ clearInterval(answerSyncInt); clearInterval(timerInterval); currentQ=d.currentQ; renderQuestion(); }
-    if(d.state==='finished'){ clearInterval(answerSyncInt); showResults(); }
+    if(wi2&&d.revealQ!==currentQ) wi2.textContent=`✅ Bạn đã trả lời! Đang chờ ${total-done} người còn lại...`;
+    if(d.revealQ===currentQ){clearInterval(answerSyncInt);revealAnswer(myIdx);}
+    if(d.currentQ>currentQ){clearInterval(answerSyncInt);clearInterval(timerInterval);currentQ=d.currentQ;renderQuestion();}
+    if(d.state==='finished'){clearInterval(answerSyncInt);showResults();}
   },800);
 }
 
-// Show answer highlight + explanation (called for all players after everyone answers or timer up)
 function revealAnswer(myChoiceIdx){
-  clearInterval(timerInterval); clearInterval(answerSyncInt);
+  clearInterval(timerInterval);clearInterval(answerSyncInt);
   const q=questions[currentQ];
   const wi=document.getElementById('waiting-indicator');
   if(wi) wi.textContent='';
-
   document.querySelectorAll('.option-btn').forEach((b,i)=>{
     b.disabled=true;
-    b.classList.remove('selected'); // clear pending selection style
+    b.classList.remove('selected');
     if(i===q.ans) b.classList.add('correct');
-    else if(i===myChoiceIdx && myChoiceIdx!==null && myChoiceIdx!==q.ans) b.classList.add('wrong');
+    else if(i===myChoiceIdx&&myChoiceIdx!==null&&myChoiceIdx!==q.ans) b.classList.add('wrong');
   });
-
-  // Score flash — based on what we already added to scores[myName]
   const flash=document.getElementById('score-flash');
   if(!answered){
     flash.innerHTML=`<span style="color:var(--warning)">⏰ Hết giờ!</span>`;
   } else if(myChoiceIdx!==null){
     const ok=myChoiceIdx===q.ans;
     if(ok){
-      playDing(); // correct answer sound
+      playDing();
       const totalPts=scores[myName]?scores[myName].pts:0;
       flash.innerHTML=`<span class="pts">✓ Chính xác! Điểm bạn: ${totalPts}</span>`;
     } else {
       flash.innerHTML=`<span style="color:var(--danger)">✗ Sai rồi — 0 điểm câu này</span>`;
     }
-  } else if(answered){
-    // Already answered before reveal was called
-    flash.innerHTML='';
   }
-
-  // Explanation
   const exp=document.getElementById('explanation-box');
   exp.innerHTML=`<strong>Đáp án đúng: ${q.opts[q.ans]}</strong><br>${q.exp}`;
   exp.classList.add('show');
-
   renderScoreboard();
   setTimeout(()=>{
     document.getElementById('next-btn').classList.add('visible');
-    if(myRoom && isHost){ startNextVoteCheck(); }
-    else if(myRoom && !isHost){ startWaitForNext(); }
-    else { clearTimeout(autoAdvanceTimer); autoAdvanceTimer=setTimeout(_advanceQuestion,8000); }
+    if(myRoom&&isHost){startNextVoteCheck();}
+    else if(myRoom&&!isHost){startWaitForNext();}
+    else{clearTimeout(autoAdvanceTimer);autoAdvanceTimer=setTimeout(_advanceQuestion,8000);}
   },300);
 }
 
 function timeUp(){
   if(!myRoom){
-    // Solo
     if(answered) return;
-    answered=true;
-    revealAnswer(null);
-    return;
+    answered=true;revealAnswer(null);return;
   }
-  // Multiplayer: host signals reveal on timeout
   if(isHost){
     const d=getRoomData();
-    if(d&&d.revealQ!==currentQ){ d.revealQ=currentQ; setRoomData(d); }
+    if(d&&d.revealQ!==currentQ){d.revealQ=currentQ;setRoomData(d);}
     clearInterval(answerSyncInt);
-    if(!answered){ answered=true; revealAnswer(null); }
+    if(!answered){answered=true;revealAnswer(null);}
     else revealAnswer(null);
   } else {
-    // Non-host: just show timeout message locally, wait for host reveal signal
     if(!answered){
       answered=true;
       document.getElementById('score-flash').innerHTML=`<span style="color:var(--warning)">⏰ Hết giờ!</span>`;
     }
-    // Keep waiting for reveal signal from host
   }
 }
 
-// Host polls nextVotes — when all voted, advance
 function startNextVoteCheck(){
   clearTimeout(autoAdvanceTimer);
-  // Auto-advance after 8s regardless
-  autoAdvanceTimer=setTimeout(()=>{
-    clearInterval(followerSyncInt);
-    _advanceQuestion();
-  },8000);
-  // Also watch for all players voting
+  autoAdvanceTimer=setTimeout(()=>{clearInterval(followerSyncInt);_advanceQuestion();},8000);
   clearInterval(followerSyncInt);
   followerSyncInt=setInterval(()=>{
-    const d=getRoomData(); if(!d) return;
+    const d=getRoomData();if(!d) return;
     const votes=d.nextVotes&&d.nextVotes[currentQ]?d.nextVotes[currentQ]:{};
     if(Object.keys(votes).length>=d.players.length){
-      clearInterval(followerSyncInt); clearTimeout(autoAdvanceTimer);
-      _advanceQuestion();
+      clearInterval(followerSyncInt);clearTimeout(autoAdvanceTimer);_advanceQuestion();
     }
   },800);
 }
 
-// Non-host: wait for host to advance currentQ
 function startWaitForNext(){
   clearInterval(followerSyncInt);
   followerSyncInt=setInterval(()=>{
-    const d=getRoomData(); if(!d) return;
-    if(d.currentQ>currentQ){ clearInterval(followerSyncInt); currentQ=d.currentQ; renderQuestion(); }
-    if(d.state==='finished'){ clearInterval(followerSyncInt); showResults(); }
+    const d=getRoomData();if(!d) return;
+    if(d.currentQ>currentQ){clearInterval(followerSyncInt);currentQ=d.currentQ;renderQuestion();}
+    if(d.state==='finished'){clearInterval(followerSyncInt);showResults();}
   },800);
 }
 
 function nextQuestion(){
-  if(myRoom && !isHost){
-    // Non-host votes to advance
+  if(myRoom&&!isHost){
     const d=getRoomData();
     if(d){
       if(!d.nextVotes) d.nextVotes={};
       if(!d.nextVotes[currentQ]) d.nextVotes[currentQ]={};
       d.nextVotes[currentQ][myName]=true;
       setRoomData(d);
-      // Hide the button — waiting for host to advance
       document.getElementById('next-btn').classList.remove('visible');
       const wi=document.getElementById('waiting-indicator');
-      if(wi){
-        const votes=Object.keys(d.nextVotes[currentQ]).length;
-        wi.textContent=`✅ Bạn đã sẵn sàng! Đang chờ ${d.players.length-votes} người...`;
-      }
+      if(wi){const votes=Object.keys(d.nextVotes[currentQ]).length;wi.textContent=`✅ Bạn đã sẵn sàng! Đang chờ ${d.players.length-votes} người...`;}
     }
-    return; // Host will advance when everyone votes
+    return;
   }
-  // Solo or host
-  if(myRoom && isHost){
-    // Record host vote
+  if(myRoom&&isHost){
     const d=getRoomData();
     if(d){
       if(!d.nextVotes) d.nextVotes={};
       if(!d.nextVotes[currentQ]) d.nextVotes[currentQ]={};
       d.nextVotes[currentQ][myName]=true;
       setRoomData(d);
-      // Check if all voted
       const votes=Object.keys(d.nextVotes[currentQ]).length;
-      if(votes>=d.players.length){ clearInterval(followerSyncInt); clearTimeout(autoAdvanceTimer); _advanceQuestion(); }
-      else {
+      if(votes>=d.players.length){clearInterval(followerSyncInt);clearTimeout(autoAdvanceTimer);_advanceQuestion();}
+      else{
         document.getElementById('next-btn').classList.remove('visible');
         const wi=document.getElementById('waiting-indicator');
         if(wi) wi.textContent=`✅ Bạn đã sẵn sàng! Đang chờ ${d.players.length-votes} người...`;
       }
     }
   } else {
-    _advanceQuestion(); // solo
+    _advanceQuestion();
   }
 }
 
 function _advanceQuestion(){
-  clearInterval(timerInterval); clearInterval(followerSyncInt); clearInterval(answerSyncInt);
-  clearTimeout(autoAdvanceTimer); autoAdvanceTimer=null;
+  clearInterval(timerInterval);clearInterval(followerSyncInt);clearInterval(answerSyncInt);
+  clearTimeout(autoAdvanceTimer);autoAdvanceTimer=null;
   document.getElementById('next-btn').classList.remove('visible');
   currentQ++;
   if(currentQ>=questions.length){
     if(myRoom&&isHost){const d=getRoomData();if(d){d.state='finished';setRoomData(d);}}
-    showResults(); return;
+    showResults();return;
   }
   if(myRoom&&isHost){const d=getRoomData();if(d){d.currentQ=currentQ;setRoomData(d);}}
   renderQuestion();
 }
+
 function renderScoreboard(){
   let all={...scores};
   if(myRoom){const d=getRoomData();if(d&&d.scores)Object.keys(d.scores).forEach(n=>{if(n!==myName)all[n]=d.scores[n];});}
   const sorted=Object.entries(all).map(([n,s])=>({name:n,...s})).sort((a,b)=>b.pts-a.pts);
-  const list=document.getElementById('sb-list'); list.innerHTML='';
+  const list=document.getElementById('sb-list');list.innerHTML='';
   sorted.forEach((p,i)=>{
-    const row=document.createElement('div'); row.className='sb-row';
-    row.innerHTML=`<span class="sb-rank">${i+1}</span><span class="sb-name">${p.name}${p.name===myName?' <small style="color:var(--muted)">(bạn)</small>':''}</span><span class="sb-score">${p.pts}</span>`;
+    const row=document.createElement('div');row.className='sb-row';
+    row.innerHTML=`<span class="sb-rank">${i+1}</span><span class="sb-name">${p.name}${p.name===myName?' <small style="color:var(--text-muted)">(bạn)</small>':''}</span><span class="sb-score">${p.pts}</span>`;
     list.appendChild(row);
   });
 }
+
 function showResults(){
-  clearInterval(timerInterval); clearInterval(followerSyncInt);
-  clearTimeout(autoAdvanceTimer); quizRunning=false;
-  // Fade out bg music
-  if(typeof bgMusic !== 'undefined'){
-    const fade=setInterval(()=>{ if(bgMusic.volume>0.05) bgMusic.volume-=0.05; else{bgMusic.pause();bgMusic.volume=0.35;clearInterval(fade);} },80);
+  clearInterval(timerInterval);clearInterval(followerSyncInt);
+  clearTimeout(autoAdvanceTimer);quizRunning=false;
+  if(typeof bgMusic!=='undefined'){
+    const fade=setInterval(()=>{if(bgMusic.volume>0.05)bgMusic.volume-=0.05;else{bgMusic.pause();bgMusic.volume=0.35;clearInterval(fade);}},80);
   }
   let all={...scores};
   if(myRoom){const d=getRoomData();if(d&&d.scores)Object.keys(d.scores).forEach(n=>{if(n!==myName)all[n]=d.scores[n];});}
   const sorted=Object.entries(all).map(([n,s])=>({name:n,...s})).sort((a,b)=>b.pts-a.pts);
-  const podium=document.getElementById('podium'); podium.innerHTML='';
+  const podium=document.getElementById('podium');podium.innerHTML='';
   [[1,'p2','🥈'],[0,'p1','🥇'],[2,'p3','🥉']].forEach(([rank,cls,medal])=>{
     if(!sorted[rank]) return;
     const p=sorted[rank];
-    const item=document.createElement('div'); item.className=`podium-item ${cls}`;
+    const item=document.createElement('div');item.className=`podium-item ${cls}`;
     item.innerHTML=`<div class="podium-name">${p.name}</div><div class="podium-box">${medal}</div><div class="podium-pts">${p.pts} pts</div>`;
     podium.appendChild(item);
   });
@@ -1423,7 +1692,7 @@ function showResults(){
     <div class="stat-box"><div class="s-val">${me.correct}</div><div class="s-lbl">Đúng</div></div>
     <div class="stat-box"><div class="s-val">${me.wrong||0}</div><div class="s-lbl">Sai</div></div>
     <div class="stat-box"><div class="s-val">${acc}%</div><div class="s-lbl">Chính xác</div></div>`;
-  const tbody=document.getElementById('result-tbody'); tbody.innerHTML='';
+  const tbody=document.getElementById('result-tbody');tbody.innerHTML='';
   sorted.forEach((p,i)=>{
     const tr=document.createElement('tr');
     if(p.name===myName) tr.className='me-row';
@@ -1432,15 +1701,15 @@ function showResults(){
   });
   showScreen('results-screen');
 }
+
 function restartQuiz(){
-  clearInterval(timerInterval); clearInterval(followerSyncInt);
-  clearInterval(syncInterval); clearTimeout(autoAdvanceTimer);
-  scores={}; currentQ=0; quizRunning=false;
-  bgStarted=false; // allow bg music to restart
+  clearInterval(timerInterval);clearInterval(followerSyncInt);
+  clearInterval(syncInterval);clearTimeout(autoAdvanceTimer);
+  scores={};currentQ=0;quizRunning=false;bgStarted=false;
   if(!myRoom){
     scores[myName]={pts:0,correct:0,wrong:0};
-    questions=pickBalanced(selectedCount); quizRunning=true;
-    showScreen('quiz-screen'); renderQuestion(); return;
+    questions=pickBalanced(selectedCount);quizRunning=true;
+    showScreen('quiz-screen');renderQuestion();return;
   }
   if(isHost){
     const qs=pickBalanced(selectedCount);
@@ -1448,7 +1717,7 @@ function restartQuiz(){
     document.getElementById('room-card').style.display='block';
     document.getElementById('start-btn').style.display='block';
     document.getElementById('wait-label').textContent='Chia sẻ mã phòng, rồi nhấn Bắt đầu.';
-    renderPlayerList(); syncInterval=setInterval(lobbySync,1500);
+    renderPlayerList();syncInterval=setInterval(lobbySync,1500);
   }
   showScreen('lobby');
 }
@@ -1461,32 +1730,25 @@ function showScreen(id){
 // ═══════════════════════════════════════════════════════════════
 //  VOCAB FLASHCARD
 // ═══════════════════════════════════════════════════════════════
-let fcList=[], fcIdx=0, fcFilter='all';
-let fcKnown=new Set();
+let fcList=[],fcIdx=0,fcFilter='all',fcKnown=new Set();
 
 function showVocabMode(){
   fcFilter='all';
   document.querySelectorAll('.uf-btn').forEach(b=>b.classList.remove('active'));
   document.querySelectorAll('.uf-btn')[0].classList.add('active');
-  buildFcList(); fcIdx=0; renderFlashcard();
+  buildFcList();fcIdx=0;renderFlashcard();
   showScreen('vocab-screen');
 }
-
 function setFcFilter(unit,el){
   fcFilter=unit;
   document.querySelectorAll('.uf-btn').forEach(b=>b.classList.remove('active'));
   el.classList.add('active');
-  buildFcList(); fcIdx=0; renderFlashcard();
+  buildFcList();fcIdx=0;renderFlashcard();
 }
-
 function buildFcList(){
-  fcList = fcFilter==='all' ? [...VOCAB_BANK] : VOCAB_BANK.filter(v=>v.unit===fcFilter);
-  for(let i=fcList.length-1;i>0;i--){
-    const j=Math.floor(Math.random()*(i+1));
-    [fcList[i],fcList[j]]=[fcList[j],fcList[i]];
-  }
+  fcList=fcFilter==='all'?[...VOCAB_BANK]:VOCAB_BANK.filter(v=>v.unit===fcFilter);
+  for(let i=fcList.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[fcList[i],fcList[j]]=[fcList[j],fcList[i]];}
 }
-
 function renderFlashcard(){
   if(!fcList.length) return;
   const v=fcList[fcIdx];
@@ -1499,32 +1761,22 @@ function renderFlashcard(){
   document.getElementById('fc-progress').textContent=`${fcIdx+1} / ${fcList.length}${fcKnown.size>0?' · ✓ '+fcKnown.size:''}`;
   document.getElementById('fc-known-count').textContent=`Đã thuộc: ${fcKnown.size} / ${VOCAB_BANK.length} từ`;
 }
-
-function flipCard(){ document.getElementById('flashcard').classList.toggle('flipped'); }
-
-function fcMove(dir){
-  fcIdx=(fcIdx+dir+fcList.length)%fcList.length;
-  renderFlashcard();
-}
-
-function fcMarkKnown(){
-  if(!fcList.length) return;
-  fcKnown.add(fcList[fcIdx].w);
-  fcMove(1);
-}
+function flipCard(){document.getElementById('flashcard').classList.toggle('flipped');}
+function fcMove(dir){fcIdx=(fcIdx+dir+fcList.length)%fcList.length;renderFlashcard();}
+function fcMarkKnown(){if(!fcList.length) return;fcKnown.add(fcList[fcIdx].w);fcMove(1);}
 
 document.addEventListener('keydown',e=>{
   if(!document.getElementById('vocab-screen').classList.contains('active')) return;
   if(e.key==='ArrowRight') fcMove(1);
   else if(e.key==='ArrowLeft') fcMove(-1);
-  else if(e.key===' '){ e.preventDefault(); flipCard(); }
+  else if(e.key===' '){e.preventDefault();flipCard();}
 });
 
 // ═══════════════════════════════════════════════════════════════
 //  VOCAB TEST
 // ═══════════════════════════════════════════════════════════════
-let vtQuestions=[], vtIdx=0, vtScore=0, vtCorrect=0, vtWrong=[];
-let vtAnswered=false, vtTimer=null, vtTimeLeft=20, vtAutoTimer=null;
+let vtQuestions=[],vtIdx=0,vtScore=0,vtCorrect=0,vtWrong=[];
+let vtAnswered=false,vtTimer=null,vtTimeLeft=20,vtAutoTimer=null;
 
 const VT_TYPES=[
   {id:'en_vi',label:'🇬🇧 → 🇻🇳 Nghĩa tiếng Việt'},
@@ -1537,8 +1789,8 @@ function startVocabTest(){
   const pool=shuffle([...VOCAB_BANK]);
   vtQuestions=[];
   const types=['en_vi','vi_en','ipa','fill'];
-  pool.slice(0,40).forEach((v,i)=>{ vtQuestions.push(buildVtQ(v,types[i%4])); });
-  vtIdx=0; vtScore=0; vtCorrect=0; vtWrong=[];
+  pool.slice(0,40).forEach((v,i)=>{vtQuestions.push(buildVtQ(v,types[i%4]));});
+  vtIdx=0;vtScore=0;vtCorrect=0;vtWrong=[];
   showScreen('vocab-test-screen');
   renderVtQ();
 }
@@ -1548,7 +1800,7 @@ function buildVtQ(v,type){
   const rands=shuffle([...others]).slice(0,3);
   if(type==='en_vi'){
     const opts=shuffle([v.vi,rands[0].vi,rands[1].vi,rands[2].vi]);
-    return {v,type,q:`<em>"${v.w}"</em> &nbsp;<span style="color:var(--muted);font-size:.88rem">${v.ipa}</span><br>Nghĩa tiếng Việt là?`,opts,ans:opts.indexOf(v.vi)};
+    return {v,type,q:`<em>"${v.w}"</em> &nbsp;<span style="color:var(--text-muted);font-size:.88rem">${v.ipa}</span><br>Nghĩa tiếng Việt là?`,opts,ans:opts.indexOf(v.vi)};
   }
   if(type==='vi_en'){
     const opts=shuffle([v.w,rands[0].w,rands[1].w,rands[2].w]);
@@ -1558,7 +1810,6 @@ function buildVtQ(v,type){
     const opts=shuffle([v.ipa,rands[0].ipa,rands[1].ipa,rands[2].ipa]);
     return {v,type,q:`Phiên âm đúng của <em>"${v.w}"</em>?`,opts,ans:opts.indexOf(v.ipa)};
   }
-  // fill
   const re=new RegExp('(?<![\\w])('+v.w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')(?![\\w])','i');
   const sentence=v.ex.replace(re,'<strong>_____</strong>');
   const opts=shuffle([v.w,rands[0].w,rands[1].w,rands[2].w]);
@@ -1566,8 +1817,8 @@ function buildVtQ(v,type){
 }
 
 function renderVtQ(){
-  vtAnswered=false; vtTimeLeft=20;
-  clearTimeout(vtAutoTimer); clearInterval(vtTimer);
+  vtAnswered=false;vtTimeLeft=20;
+  clearTimeout(vtAutoTimer);clearInterval(vtTimer);
   const q=vtQuestions[vtIdx];
   const ti=VT_TYPES.find(t=>t.id===q.type)||VT_TYPES[0];
   document.getElementById('vt-counter').textContent=`Câu ${vtIdx+1} / ${vtQuestions.length}`;
@@ -1578,24 +1829,19 @@ function renderVtQ(){
   document.getElementById('vt-exp').innerHTML='';
   document.getElementById('vt-flash').innerHTML='';
   document.getElementById('vt-next').classList.remove('visible');
-  const opts=document.getElementById('vt-opts');
-  opts.innerHTML='';
+  const opts=document.getElementById('vt-opts');opts.innerHTML='';
   ['A','B','C','D'].forEach((lbl,i)=>{
-    const btn=document.createElement('button');
-    btn.className='vt-opt';
+    const btn=document.createElement('button');btn.className='vt-opt';
     btn.innerHTML=`<span class="ol">${lbl}</span><span>${q.opts[i]}</span>`;
-    btn.onclick=()=>vtSelect(i);
-    opts.appendChild(btn);
+    btn.onclick=()=>vtSelect(i);opts.appendChild(btn);
   });
   startVtTimer();
 }
 
 function startVtTimer(){
-  clearInterval(vtTimer);
-  updateVtTimer();
-  vtTimer=setInterval(()=>{ vtTimeLeft--; updateVtTimer(); if(vtTimeLeft<=0){ clearInterval(vtTimer); vtTimeUp(); } },1000);
+  clearInterval(vtTimer);updateVtTimer();
+  vtTimer=setInterval(()=>{vtTimeLeft--;updateVtTimer();if(vtTimeLeft<=0){clearInterval(vtTimer);vtTimeUp();}},1000);
 }
-
 function updateVtTimer(){
   const pct=(vtTimeLeft/20)*100;
   const bar=document.getElementById('vt-timer-bar');
@@ -1606,21 +1852,20 @@ function updateVtTimer(){
 
 function vtSelect(idx){
   if(vtAnswered) return;
-  vtAnswered=true; clearInterval(vtTimer);
+  vtAnswered=true;clearInterval(vtTimer);
   const q=vtQuestions[vtIdx];
   const ok=idx===q.ans;
   const spd=Math.round((vtTimeLeft/20)*300);
   const pts=ok?(300+spd):0;
   vtScore+=pts;
-  if(ok) vtCorrect++;
-  else vtWrong.push(q.v);
+  if(ok) vtCorrect++;else vtWrong.push(q.v);
   document.querySelectorAll('.vt-opt').forEach((b,i)=>{
     b.disabled=true;
     if(i===q.ans) b.classList.add('correct');
     else if(i===idx&&!ok) b.classList.add('wrong');
   });
   document.getElementById('vt-flash').innerHTML=ok
-    ?`<span style="color:#4ade80;font-weight:700">+${pts} điểm${spd>0?' ⚡':''}</span>`
+    ?`<span style="color:#4ade80;font-weight:800">+${pts} điểm${spd>0?' ⚡':''}</span>`
     :`<span style="color:var(--danger)">✗ Sai rồi</span>`;
   document.getElementById('vt-score-display').textContent=`${vtScore} điểm`;
   const exp=document.getElementById('vt-exp');
@@ -1628,8 +1873,7 @@ function vtSelect(idx){
   exp.classList.add('show');
   setTimeout(()=>{
     document.getElementById('vt-next').classList.add('visible');
-    clearTimeout(vtAutoTimer);
-    vtAutoTimer=setTimeout(vtNext,6000);
+    clearTimeout(vtAutoTimer);vtAutoTimer=setTimeout(vtNext,6000);
   },300);
 }
 
@@ -1638,23 +1882,22 @@ function vtTimeUp(){
   vtAnswered=true;
   const q=vtQuestions[vtIdx];
   vtWrong.push(q.v);
-  document.querySelectorAll('.vt-opt').forEach((b,i)=>{ b.disabled=true; if(i===q.ans) b.classList.add('correct'); });
+  document.querySelectorAll('.vt-opt').forEach((b,i)=>{b.disabled=true;if(i===q.ans) b.classList.add('correct');});
   document.getElementById('vt-flash').innerHTML=`<span style="color:var(--warning)">⏰ Hết giờ!</span>`;
   const exp=document.getElementById('vt-exp');
   exp.innerHTML=`<strong>Đáp án: ${q.opts[q.ans]}</strong> — <em>${q.v.w}</em> ${q.v.ipa} = ${q.v.vi}<br>📌 ${q.v.ex}`;
   exp.classList.add('show');
   setTimeout(()=>{
     document.getElementById('vt-next').classList.add('visible');
-    clearTimeout(vtAutoTimer);
-    vtAutoTimer=setTimeout(vtNext,6000);
+    clearTimeout(vtAutoTimer);vtAutoTimer=setTimeout(vtNext,6000);
   },300);
 }
 
 function vtNext(){
-  clearInterval(vtTimer); clearTimeout(vtAutoTimer);
+  clearInterval(vtTimer);clearTimeout(vtAutoTimer);
   document.getElementById('vt-next').classList.remove('visible');
   vtIdx++;
-  if(vtIdx>=vtQuestions.length){ showVtResults(); return; }
+  if(vtIdx>=vtQuestions.length){showVtResults();return;}
   renderVtQ();
 }
 
@@ -1669,22 +1912,21 @@ function showVtResults(){
   const wrongList=document.getElementById('vr-wrong-list');
   wrongList.innerHTML='';
   if(!vtWrong.length){
-    wrongList.innerHTML=`<div style="color:#4ade80;font-size:.9rem;padding:10px;">🎉 Tuyệt vời! Bạn đúng tất cả!</div>`;
+    wrongList.innerHTML=`<div style="color:#4ade80;font-size:.9rem;padding:12px;text-align:center;">🎉 Tuyệt vời! Bạn đúng tất cả!</div>`;
   } else {
     const seen=new Set();
-    vtWrong.filter(v=>{ if(seen.has(v.w)) return false; seen.add(v.w); return true; })
+    vtWrong.filter(v=>{if(seen.has(v.w)) return false;seen.add(v.w);return true;})
     .forEach(v=>{
       const d=document.createElement('div');
-      d.style.cssText='background:var(--surface);border-radius:8px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;';
-      d.innerHTML=`<span style="font-weight:700;color:#f1f5f9;">${v.w} <span style="color:var(--muted);font-size:.82rem;">${v.ipa}</span></span><span style="color:#a5b4fc;">${v.vi}</span><span style="font-size:.78rem;color:var(--muted);">${v.unit}</span>`;
+      d.style.cssText='background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:10px;padding:11px 15px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;';
+      d.innerHTML=`<span style="font-weight:700;color:#F1F5F9;">${v.w} <span style="color:var(--text-muted);font-size:.82rem;">${v.ipa}</span></span><span style="color:#A5B4FC;font-weight:600;">${v.vi}</span><span style="font-size:.76rem;background:rgba(255,255,255,0.08);padding:2px 7px;border-radius:4px;color:var(--text-muted);">${v.unit}</span>`;
       wrongList.appendChild(d);
     });
   }
   showScreen('vocab-result-screen');
 }
-
-
 </script>
+
 <!-- ── AUDIO ── -->
 <audio id="bg-music" src="bg-music.mp3" loop preload="auto"></audio>
 <audio id="ding-sound" src="ding.mp3" preload="auto"></audio>
@@ -1692,39 +1934,34 @@ function showVtResults(){
 
 <script>
 // ── SOUND ──
-let soundOn = true;
-const bgMusic   = document.getElementById('bg-music');
-const dingSound = document.getElementById('ding-sound');
-bgMusic.volume   = 0.35;
-dingSound.volume = 0.8;
+let soundOn=true;
+const bgMusic=document.getElementById('bg-music');
+const dingSound=document.getElementById('ding-sound');
+bgMusic.volume=0.35;
+dingSound.volume=0.8;
 
 function toggleSound(){
-  soundOn = !soundOn;
-  document.getElementById('sound-toggle').textContent = soundOn ? '🔊' : '🔇';
-  if(soundOn){ tryPlayBg(); }
-  else { bgMusic.pause(); }
+  soundOn=!soundOn;
+  document.getElementById('sound-toggle').textContent=soundOn?'🔊':'🔇';
+  if(soundOn){tryPlayBg();}else{bgMusic.pause();}
 }
-
 function tryPlayBg(){
   if(!soundOn) return;
-  bgMusic.play().catch(()=>{}); // catch autoplay block
+  bgMusic.play().catch(()=>{});
 }
-
 function playDing(){
   if(!soundOn) return;
-  dingSound.currentTime = 0;
+  dingSound.currentTime=0;
   dingSound.play().catch(()=>{});
 }
 
-// Start bg music on first user interaction (browser autoplay policy)
-let bgStarted = false;
+let bgStarted=false;
 function ensureBgStarted(){
-  if(bgStarted || !soundOn) return;
-  bgStarted = true;
-  tryPlayBg();
+  if(bgStarted||!soundOn) return;
+  bgStarted=true;tryPlayBg();
 }
-document.addEventListener('click', ensureBgStarted, {once:false});
-document.addEventListener('touchend', ensureBgStarted, {once:false});
+document.addEventListener('click',ensureBgStarted,{once:false});
+document.addEventListener('touchend',ensureBgStarted,{once:false});
 </script>
 </body>
 </html>
