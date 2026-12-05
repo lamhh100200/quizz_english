@@ -877,9 +877,9 @@ input[type=text]::placeholder{color:var(--text-dim);}
 <div id="vocab-result-screen" class="screen">
   <h1>📚 Kết quả Từ vựng</h1>
   <div class="stat-row" id="vr-stats" style="margin-top:4px;"></div>
-  <div style="margin-top:16px;width:100%;max-width:520px;">
-    <div class="sec-label">📌 Từ cần ôn lại</div>
-    <div id="vr-wrong-list" style="display:flex;flex-direction:column;gap:7px;max-height:290px;overflow-y:auto;padding-right:4px;"></div>
+  <div style="margin-top:16px;width:100%;max-width:620px;">
+    <div class="sec-label" id="vr-wrong-label">📌 Từ cần ôn lại</div>
+    <div id="vr-wrong-list" style="display:flex;flex-direction:column;gap:6px;max-height:420px;overflow-y:auto;padding-right:4px;"></div>
   </div>
   <div style="display:flex;gap:10px;margin-top:20px;flex-wrap:wrap;justify-content:center;">
     <button class="btn btn-primary" onclick="retestVocab()">🔄 Test lại</button>
@@ -1961,7 +1961,12 @@ function vtSelect(idx){
   const spd=Math.round((vtTimeLeft/20)*300);
   const pts=ok?(300+spd):0;
   vtScore+=pts;
-  if(ok) vtCorrect++;else vtWrong.push(q.v);
+  if(ok) vtCorrect++;else vtWrong.push({
+    v: q.v,
+    type: q.type,
+    yourAnswer: q.opts[idx],
+    correctAnswer: q.opts[q.ans]
+  });
   document.querySelectorAll('.vt-opt').forEach((b,i)=>{
     b.disabled=true;
     if(i===q.ans) b.classList.add('correct');
@@ -1984,7 +1989,12 @@ function vtTimeUp(){
   if(vtAnswered) return;
   vtAnswered=true;
   const q=vtQuestions[vtIdx];
-  vtWrong.push(q.v);
+  vtWrong.push({
+    v: q.v,
+    type: q.type,
+    yourAnswer: '⏰ Hết giờ',
+    correctAnswer: q.opts[q.ans]
+  });
   document.querySelectorAll('.vt-opt').forEach((b,i)=>{b.disabled=true;if(i===q.ans) b.classList.add('correct');});
   document.getElementById('vt-flash').innerHTML=`<span style="color:var(--warning)">⏰ Hết giờ!</span>`;
   const exp=document.getElementById('vt-exp');
@@ -2007,25 +2017,93 @@ function vtNext(){
 function showVtResults(){
   const total=vtQuestions.length;
   const acc=Math.round((vtCorrect/total)*100);
+  const accColor = acc>=80?'#4ade80':acc>=50?'#fbbf24':'#f87171';
+
   document.getElementById('vr-stats').innerHTML=`
     <div class="stat-box"><div class="s-val">${vtScore}</div><div class="s-lbl">Tổng điểm</div></div>
-    <div class="stat-box"><div class="s-val">${vtCorrect}</div><div class="s-lbl">Đúng</div></div>
-    <div class="stat-box"><div class="s-val">${total-vtCorrect}</div><div class="s-lbl">Sai</div></div>
-    <div class="stat-box"><div class="s-val">${acc}%</div><div class="s-lbl">Chính xác</div></div>`;
+    <div class="stat-box"><div class="s-val" style="color:#4ade80">${vtCorrect}</div><div class="s-lbl">✓ Đúng</div></div>
+    <div class="stat-box"><div class="s-val" style="color:#f87171">${total-vtCorrect}</div><div class="s-lbl">✗ Sai</div></div>
+    <div class="stat-box"><div class="s-val" style="color:${accColor}">${acc}%</div><div class="s-lbl">Chính xác</div></div>`;
+
   const wrongList=document.getElementById('vr-wrong-list');
   wrongList.innerHTML='';
+
   if(!vtWrong.length){
-    wrongList.innerHTML=`<div style="color:#4ade80;font-size:.9rem;padding:12px;text-align:center;">🎉 Tuyệt vời! Bạn đúng tất cả!</div>`;
+    wrongList.innerHTML=`
+      <div style="color:#4ade80;font-size:1rem;padding:20px;text-align:center;background:rgba(34,197,94,0.08);border:1px solid rgba(34,197,94,0.2);border-radius:12px;">
+        🎉 Tuyệt vời! Bạn đúng tất cả ${total} câu!
+      </div>`;
   } else {
+    // Dedupe theo từ + type
     const seen=new Set();
-    vtWrong.filter(v=>{if(seen.has(v.w)) return false;seen.add(v.w);return true;})
-    .forEach(v=>{
-      const d=document.createElement('div');
-      d.style.cssText='background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:10px;padding:11px 15px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;';
-      d.innerHTML=`<span style="font-weight:700;color:#F1F5F9;">${v.w} <span style="color:var(--text-muted);font-size:.82rem;">${v.ipa}</span></span><span style="color:#A5B4FC;font-weight:600;">${v.vi}</span><span style="font-size:.76rem;background:rgba(255,255,255,0.08);padding:2px 7px;border-radius:4px;color:var(--text-muted);">${v.unit}</span>`;
-      wrongList.appendChild(d);
+    const unique=vtWrong.filter(item=>{
+      const key=item.v.w+'|'+item.type;
+      if(seen.has(key)) return false;
+      seen.add(key);return true;
     });
+
+    // Header
+    const header=document.createElement('div');
+    header.style.cssText='display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:7px 12px;font-size:.72rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.06em;';
+    header.innerHTML='<span>Từ</span><span style="color:#f87171">❌ Bạn chọn</span><span style="color:#4ade80">✓ Đáp án đúng</span>';
+    wrongList.appendChild(header);
+
+    unique.forEach((item,i)=>{
+      const {v, type, yourAnswer, correctAnswer} = item;
+      const isTimeout = yourAnswer==='⏰ Hết giờ';
+
+      const row=document.createElement('div');
+      row.style.cssText=`
+        background:rgba(255,255,255,0.05);
+        border:1px solid rgba(255,255,255,0.08);
+        border-radius:10px;
+        padding:11px 12px;
+        display:grid;
+        grid-template-columns:1fr 1fr 1fr;
+        gap:8px;
+        align-items:start;
+        animation:optIn .25s cubic-bezier(0.16,1,0.3,1) ${i*0.04}s both;
+      `;
+
+      // Nhãn loại câu
+      const typeLabel={'en_vi':'🇬🇧→🇻🇳','vi_en':'🇻🇳→🇬🇧','ipa':'🔊 IPA','fill':'✏️ Fill'};
+
+      row.innerHTML=`
+        <div>
+          <div style="font-weight:800;color:#F1F5F9;font-size:.93rem;">${v.w}</div>
+          <div style="color:var(--text-muted);font-size:.78rem;margin-top:1px;">${v.ipa}</div>
+          <div style="color:#A5B4FC;font-size:.8rem;margin-top:2px;">${v.vi}</div>
+          <div style="margin-top:4px;">
+            <span style="font-size:.68rem;background:rgba(255,255,255,0.08);padding:1px 6px;border-radius:4px;color:var(--text-muted);">${typeLabel[type]||type}</span>
+            <span style="font-size:.68rem;background:rgba(255,255,255,0.06);padding:1px 6px;border-radius:4px;color:var(--text-muted);margin-left:4px;">${v.unit}</span>
+          </div>
+        </div>
+        <div style="color:#fca5a5;font-size:.85rem;font-weight:600;padding-top:2px;word-break:break-word;">
+          ${isTimeout?'<span style="color:var(--warning);font-size:.82rem;">⏰ Hết giờ</span>':yourAnswer}
+        </div>
+        <div style="font-size:.85rem;font-weight:700;padding-top:2px;word-break:break-word;">
+          <span style="color:#86efac;">${correctAnswer}</span>
+          <div style="color:var(--text-muted);font-size:.76rem;margin-top:4px;font-style:italic;font-weight:400;">📌 ${v.ex}</div>
+        </div>
+      `;
+      wrongList.appendChild(row);
+    });
+
+    // Tóm tắt cuối
+    const summary=document.createElement('div');
+    summary.style.cssText='text-align:center;padding:10px;font-size:.82rem;color:var(--text-muted);margin-top:4px;';
+    summary.textContent=`${unique.length} từ cần ôn lại · Hãy ôn Flashcard rồi test lại nhé!`;
+    wrongList.appendChild(summary);
   }
+
+  // Cập nhật label tiêu đề
+  const lbl=document.getElementById('vr-wrong-label');
+  if(lbl){
+    lbl.textContent = vtWrong.length
+      ? `📌 ${[...new Set(vtWrong.map(x=>x.v.w))].length} từ cần ôn lại`
+      : '📌 Từ cần ôn lại';
+  }
+
   showScreen('vocab-result-screen');
 }
 </script>
