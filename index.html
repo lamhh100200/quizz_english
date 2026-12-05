@@ -822,6 +822,7 @@ input[type=text]::placeholder{color:var(--text-dim);}
       <div class="uf-btn" onclick="setFcFilter('Unit 2',this)">Unit 2</div>
       <div class="uf-btn" onclick="setFcFilter('Unit 3',this)">Unit 3</div>
       <div class="uf-btn" onclick="setFcFilter('Unit 4',this)">Unit 4</div>
+      <div class="uf-btn" onclick="setFcFilter('Unit 8',this)">Unit 8</div>
       <div class="uf-btn" onclick="setFcFilter('Extra',this)">Extra</div>
     </div>
     <div class="flashcard" id="flashcard" onclick="flipCard()">
@@ -1019,6 +1020,52 @@ const VOCAB_BANK = [
 {w:"young",ipa:"/jʌŋ/",vi:"trẻ",unit:"Extra",ex:"He is young."},
 {w:"free",ipa:"/friː/",vi:"rảnh / miễn phí",unit:"Extra",ex:"Are you free on Sunday?"},
 {w:"early",ipa:"/ˈɜːli/",vi:"sớm",unit:"Extra",ex:"She is early today."},
+// ── Unit 8: Verbs, Nouns, Adjectives, Adverbs of Frequency ──
+// Động từ
+{w:"rise",ipa:"/raɪz/",vi:"mọc (mặt trời)",unit:"Unit 8",ex:"The sun rises in the East."},
+{w:"set",ipa:"/set/",vi:"lặn (mặt trời)",unit:"Unit 8",ex:"The sun sets in the West."},
+{w:"leave",ipa:"/liːv/",vi:"rời đi",unit:"Unit 8",ex:"She leaves home at 7.00."},
+{w:"start",ipa:"/stɑːt/",vi:"bắt đầu",unit:"Unit 8",ex:"School starts at 8.00."},
+{w:"boil",ipa:"/bɔɪl/",vi:"sôi / đun sôi",unit:"Unit 8",ex:"He boils water for breakfast."},
+{w:"see",ipa:"/siː/",vi:"ghé thăm",unit:"Unit 8",ex:"I see my grandparents on Sunday."},
+{w:"hate",ipa:"/heɪt/",vi:"ghét",unit:"Unit 8",ex:"She hates cold weather."},
+{w:"tidy",ipa:"/ˈtaɪdi/",vi:"dọn dẹp",unit:"Unit 8",ex:"He tidies his bedroom every day."},
+{w:"meet",ipa:"/miːt/",vi:"gặp gỡ",unit:"Unit 8",ex:"We meet our friends at the park."},
+{w:"cycle",ipa:"/ˈsaɪkl/",vi:"đạp xe",unit:"Unit 8",ex:"She cycles to school."},
+{w:"run",ipa:"/rʌn/",vi:"chạy",unit:"Unit 8",ex:"He runs in the park every morning."},
+{w:"turn",ipa:"/tɜːn/",vi:"biến thành",unit:"Unit 8",ex:"Leaves turn yellow in autumn."},
+{w:"cry",ipa:"/kraɪ/",vi:"khóc",unit:"Unit 8",ex:"The baby cries at night."},
+// Danh từ
+{w:"Sun",ipa:"/sʌn/",vi:"mặt trời",unit:"Unit 8",ex:"The Sun rises in the East."},
+{w:"world",ipa:"/wɜːld/",vi:"thế giới",unit:"Unit 8",ex:"English is spoken around the world."},
+{w:"East",ipa:"/iːst/",vi:"phía Đông",unit:"Unit 8",ex:"The Sun rises in the East."},
+{w:"West",ipa:"/west/",vi:"phía Tây",unit:"Unit 8",ex:"The Sun sets in the West."},
+{w:"spring",ipa:"/sprɪŋ/",vi:"mùa xuân",unit:"Unit 8",ex:"Flowers bloom in spring."},
+{w:"autumn",ipa:"/ˈɔːtəm/",vi:"mùa thu",unit:"Unit 8",ex:"Leaves fall in autumn."},
+{w:"people",ipa:"/ˈpiːpl/",vi:"mọi người",unit:"Unit 8",ex:"People walk in the park."},
+{w:"brother-in-law",ipa:"/ˈbrʌðər ɪn lɔː/",vi:"anh / em rể",unit:"Unit 8",ex:"My brother-in-law is a teacher."},
+{w:"sister-in-law",ipa:"/ˈsɪstər ɪn lɔː/",vi:"chị / em dâu",unit:"Unit 8",ex:"Her sister-in-law is kind."},
+{w:"breakfast",ipa:"/ˈbrekfəst/",vi:"bữa sáng",unit:"Unit 8",ex:"I have breakfast at 7.00."},
+{w:"dinner",ipa:"/ˈdɪnə(r)/",vi:"bữa tối",unit:"Unit 8",ex:"We have dinner at 7.00 pm."},
+{w:"bedroom",ipa:"/ˈbedruːm/",vi:"phòng ngủ",unit:"Unit 8",ex:"He tidies his bedroom."},
+{w:"cartoon",ipa:"/kɑːˈtuːn/",vi:"hoạt hình",unit:"Unit 8",ex:"Children love cartoons."},
+{w:"novel",ipa:"/ˈnɒvl/",vi:"tiểu thuyết",unit:"Unit 8",ex:"She reads a novel every week."},
+{w:"tree",ipa:"/triː/",vi:"cây cối",unit:"Unit 8",ex:"There are many trees in the park."},
+// Tính từ
+{w:"hot",ipa:"/hɒt/",vi:"nóng",unit:"Unit 8",ex:"Summer is hot."},
+{w:"active",ipa:"/ˈæktɪv/",vi:"năng động",unit:"Unit 8",ex:"She is very active."},
+{w:"cute",ipa:"/kjuːt/",vi:"đáng yêu",unit:"Unit 8",ex:"The baby is cute."},
+{w:"clean",ipa:"/kliːn/",vi:"sạch sẽ",unit:"Unit 8",ex:"His room is always clean."},
+{w:"neat",ipa:"/niːt/",vi:"ngăn nắp",unit:"Unit 8",ex:"Her desk is very neat."},
+{w:"yellow",ipa:"/ˈjeləʊ/",vi:"màu vàng",unit:"Unit 8",ex:"Leaves turn yellow in autumn."},
+{w:"careful",ipa:"/ˈkeəfl/",vi:"cẩn thận",unit:"Unit 8",ex:"Be careful when you cycle."},
+// Trạng từ chỉ tần suất
+{w:"always",ipa:"/ˈɔːlweɪz/",vi:"luôn luôn",unit:"Unit 8",ex:"She always wakes up early."},
+{w:"usually",ipa:"/ˈjuːʒuəli/",vi:"thường thường",unit:"Unit 8",ex:"He usually cycles to school."},
+{w:"often",ipa:"/ˈɒfn/",vi:"thường",unit:"Unit 8",ex:"They often meet at the park."},
+{w:"sometimes",ipa:"/ˈsʌmtaɪmz/",vi:"thỉnh thoảng",unit:"Unit 8",ex:"I sometimes watch cartoons."},
+{w:"hardly",ipa:"/ˈhɑːdli/",vi:"hiếm khi",unit:"Unit 8",ex:"She hardly cries."},
+{w:"never",ipa:"/ˈnevə(r)/",vi:"không bao giờ",unit:"Unit 8",ex:"He never leaves food on the table."},
 ];
 </script>
 
