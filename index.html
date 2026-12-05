@@ -917,9 +917,38 @@ input[type=text]::placeholder{color:var(--text-dim);}
 </div>
 
 
+<!-- Firebase SDK -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getDatabase, ref, set, get, onValue, off, update, child }
+  from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAc55Q6HEigj-devAJOAnsYd_AqEULLqYA",
+  authDomain: "english-quiz-lamhh.firebaseapp.com",
+  databaseURL: "https://english-quiz-lamhh-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "english-quiz-lamhh",
+  storageBucket: "english-quiz-lamhh.firebasestorage.app",
+  messagingSenderId: "818983036057",
+  appId: "1:818983036057:web:cdc9a334d499add174c408"
+};
+
+const app = initializeApp(firebaseConfig);
+const db  = getDatabase(app);
+
+// ── Expose lên window để code non-module dùng được ──
+window._fbDb     = db;
+window._fbRef    = ref;
+window._fbSet    = set;
+window._fbGet    = get;
+window._fbUpdate = update;
+window._fbChild  = child;
+window._fbOnValue = onValue;
+window._fbOff    = off;
+window._fbReady  = true;
+</script>
+
 <script>
-// ═══════════════════════════════════════════════════════════════
-//  VOCAB BANK  –  120 từ (4 units + extra)
 // ═══════════════════════════════════════════════════════════════
 const VOCAB_BANK = [
 // ── Unit 1: Pronouns, Possessives, Adjectives, Nouns ──
@@ -1362,12 +1391,13 @@ function pickBalanced(n){
 // ═══════════════════════════════════════════════════════════════
 //  STATE
 // ═══════════════════════════════════════════════════════════════
-const LS_KEY='eq_room_';
+const LS_KEY='eq_room_'; // giữ cho solo fallback
 let myName='',myRoom='',isHost=false,selectedCount=30;
 let questions=[],currentQ=0,scores={};
 let answered=false,timerInterval=null,timeLeft=30;
 let syncInterval=null,followerSyncInt=null,autoAdvanceTimer=null;
 let quizRunning=false;
+let _roomListener=null; // Firebase listener hiện tại
 
 const TYPE_LABEL={vocab:'📖 Từ vựng',theory:'📐 Lý thuyết',apply:'✏️ Vận dụng',hard:'🔥 Nâng cao'};
 const TYPE_CLASS={vocab:'type-vocab',theory:'type-theory',apply:'type-apply',hard:'type-hard'};
@@ -1377,11 +1407,39 @@ function selectMode(n,el){
   document.querySelectorAll('.mode-card').forEach(c=>c.classList.remove('selected'));
   el.classList.add('selected');
 }
-function getRoomData(){
-  if(!myRoom) return null;
-  try{return JSON.parse(localStorage.getItem(LS_KEY+myRoom))||null;}catch{return null;}
+
+// ── Firebase helpers ──
+function dbRef(path){
+  return window._fbRef(window._fbDb, path);
 }
-function setRoomData(d){if(myRoom) localStorage.setItem(LS_KEY+myRoom,JSON.stringify(d));}
+function setRoomData(d){
+  if(!myRoom) return;
+  window._fbSet(dbRef('rooms/'+myRoom), d).catch(e=>console.error('setRoomData',e));
+}
+function updateRoomData(patch){
+  if(!myRoom) return;
+  window._fbUpdate(dbRef('rooms/'+myRoom), patch).catch(e=>console.error('updateRoom',e));
+}
+function getRoomData(){
+  // Trả về Promise<data|null>
+  if(!myRoom) return Promise.resolve(null);
+  return window._fbGet(dbRef('rooms/'+myRoom))
+    .then(snap => snap.exists() ? snap.val() : null)
+    .catch(()=>null);
+}
+function listenRoom(cb){
+  if(!myRoom) return;
+  stopListenRoom();
+  const r = dbRef('rooms/'+myRoom);
+  _roomListener = r;
+  window._fbOnValue(r, snap => cb(snap.exists() ? snap.val() : null));
+}
+function stopListenRoom(){
+  if(_roomListener){
+    window._fbOff(_roomListener);
+    _roomListener = null;
+  }
+}
 
 // SOLO
 function playSolo(){
@@ -1397,32 +1455,62 @@ function playSolo(){
 function joinRoom(){
   const name=document.getElementById('nameInput').value.trim();
   if(!name){alert('Vui lòng nhập tên!');return;}
+  if(!window._fbReady){alert('Đang kết nối Firebase, thử lại sau 2 giây!');return;}
   myName=name;
   let code=document.getElementById('roomInput').value.trim().toUpperCase();
+
   if(!code){
+    // Tạo phòng mới
     code=Math.random().toString(36).substr(2,5).toUpperCase();
-    isHost=true;myRoom=code;
+    isHost=true; myRoom=code;
     const qs=pickBalanced(selectedCount);
-    setRoomData({host:myName,players:[{name:myName,isHost:true}],questions:qs,state:'lobby',currentQ:0,scores:{},events:[]});
+    const roomData={host:myName,players:[{name:myName,isHost:true}],questions:qs,
+      state:'lobby',currentQ:0,scores:{},events:[]};
+    setRoomData(roomData);
+    scores={}; scores[myName]={pts:0,correct:0,wrong:0};
+    document.getElementById('room-code-display').textContent=myRoom;
+    document.getElementById('room-card').style.display='block';
+    document.getElementById('start-btn').style.display='block';
+    document.getElementById('wait-label').textContent='Chia sẻ mã phòng, rồi nhấn Bắt đầu.';
+    startLobbyListener();
   } else {
-    myRoom=code;isHost=false;
-    const d=getRoomData();
-    if(!d){alert('Không tìm thấy phòng!');return;}
-    if(d.state!=='lobby'){alert('Phòng đã bắt đầu.');return;}
-    if(!d.players.find(p=>p.name===myName)) d.players.push({name:myName,isHost:false});
-    setRoomData(d);
+    // Tham gia phòng
+    myRoom=code; isHost=false;
+    const wi=document.getElementById('wait-label');
+    wi.textContent='Đang tìm phòng...';
+    getRoomData().then(d=>{
+      if(!d){alert('Không tìm thấy phòng!');myRoom='';return;}
+      if(d.state!=='lobby'){alert('Phòng đã bắt đầu.');myRoom='';return;}
+      // Thêm player
+      const players=d.players||[];
+      if(!players.find(p=>p.name===myName)) players.push({name:myName,isHost:false});
+      scores={}; scores[myName]={pts:0,correct:0,wrong:0};
+      window._fbUpdate(dbRef('rooms/'+myRoom),{players}).then(()=>{
+        document.getElementById('room-code-display').textContent=myRoom;
+        document.getElementById('room-card').style.display='block';
+        document.getElementById('wait-label').textContent='Đang chờ host bắt đầu...';
+        startLobbyListener();
+      });
+    });
   }
-  scores={};scores[myName]={pts:0,correct:0,wrong:0};
-  document.getElementById('room-code-display').textContent=myRoom;
-  document.getElementById('room-card').style.display='block';
-  if(isHost) document.getElementById('start-btn').style.display='block';
-  document.getElementById('wait-label').textContent=isHost?'Chia sẻ mã phòng, rồi nhấn Bắt đầu.':'Đang chờ host bắt đầu';
-  renderPlayerList();
-  syncInterval=setInterval(lobbySync,1500);
 }
+
+function startLobbyListener(){
+  listenRoom(d=>{
+    if(!d) return;
+    renderPlayerListFromData(d);
+    if(d.state==='playing' && !quizRunning){
+      stopListenRoom();
+      _startGame(d);
+    }
+  });
+}
+
 function renderPlayerList(){
-  const d=getRoomData();if(!d) return;
-  const list=document.getElementById('player-list');list.innerHTML='';
+  getRoomData().then(d=>{ if(d) renderPlayerListFromData(d); });
+}
+function renderPlayerListFromData(d){
+  const list=document.getElementById('player-list'); list.innerHTML='';
   (d.players||[]).forEach(p=>{
     const c=document.createElement('div');
     c.className='player-chip'+(p.isHost?' host':'');
@@ -1430,20 +1518,25 @@ function renderPlayerList(){
     list.appendChild(c);
   });
 }
-function lobbySync(){
-  const d=getRoomData();if(!d) return;
-  renderPlayerList();
-  if(d.state==='playing'&&!quizRunning){clearInterval(syncInterval);_startGame(d);}
-}
+
+function lobbySync(){ /* không dùng nữa, giữ để tương thích */ }
+
 function copyCode(){navigator.clipboard.writeText(myRoom).then(()=>alert('Đã copy: '+myRoom));}
+
 function startQuiz(){
-  const d=getRoomData();if(!d) return;
-  d.state='playing';d.currentQ=0;d.scores={};
-  (d.players||[]).forEach(p=>{d.scores[p.name]={pts:0,correct:0,wrong:0};});
-  setRoomData(d);
-  clearInterval(syncInterval);
-  _startGame(d);
+  getRoomData().then(d=>{
+    if(!d) return;
+    const initScores={};
+    (d.players||[]).forEach(p=>{initScores[p.name]={pts:0,correct:0,wrong:0};});
+    window._fbUpdate(dbRef('rooms/'+myRoom),{
+      state:'playing', currentQ:0, scores:initScores
+    }).then(()=>{
+      stopListenRoom();
+      _startGame({...d, state:'playing', currentQ:0, scores:initScores});
+    });
+  });
 }
+
 function _startGame(d){
   if(quizRunning) return;
   quizRunning=true;
@@ -1451,7 +1544,7 @@ function _startGame(d){
   currentQ=d.currentQ||0;
   if(d.scores) Object.keys(d.scores).forEach(n=>{if(n!==myName) scores[n]=d.scores[n];});
   ensureBgStarted();
-  showScreen('quiz-screen');renderQuestion();
+  showScreen('quiz-screen'); renderQuestion();
 }
 
 // ═══════════════════════════════════════════════════════════════
@@ -1507,24 +1600,27 @@ function updateTimerUI(){
 
 let answerSyncInt=null;
 function startAnswerSync(){
+  // Dùng Firebase onValue thay polling
   clearInterval(answerSyncInt);
-  answerSyncInt=setInterval(()=>{
-    const d=getRoomData();if(!d) return;
-    if(d.revealQ===currentQ&&!answered){
-      clearInterval(answerSyncInt);revealAnswer(null);
+  listenRoom(d=>{
+    if(!d) return;
+    // Sync điểm người khác
+    if(d.scores) Object.keys(d.scores).forEach(n=>{if(n!==myName) scores[n]=d.scores[n];});
+    if(d.revealQ===currentQ && !answered){
+      stopListenRoom(); revealAnswer(null);
     }
-    if(d.currentQ>currentQ){
-      clearInterval(answerSyncInt);clearInterval(timerInterval);
-      currentQ=d.currentQ;renderQuestion();
+    if(d.currentQ > currentQ){
+      stopListenRoom(); clearInterval(timerInterval);
+      currentQ=d.currentQ; renderQuestion();
     }
-    if(d.state==='finished'){clearInterval(answerSyncInt);showResults();}
-    updateWaitingUI();
-  },800);
+    if(d.state==='finished'){ stopListenRoom(); showResults(); }
+    updateWaitingUI(d);
+  });
 }
 
-function updateWaitingUI(){
+function updateWaitingUI(d){
   if(!myRoom) return;
-  const d=getRoomData();if(!d||!d.answeredQ) return;
+  if(!d||!d.answeredQ) return;
   if(d.revealQ===currentQ) return;
   const ans=d.answeredQ[currentQ]||{};
   const players=d.players||[];
@@ -1552,62 +1648,66 @@ function selectAnswer(idx){
   document.getElementById('score-flash').innerHTML=
     `<span style="color:var(--text-muted)">Bạn chọn: <strong style="color:#A5B4FC">${labels[idx]}</strong></span>`;
   if(myRoom){
-    const d=getRoomData();
-    if(d){
-      if(!d.scores) d.scores={};
-      d.scores[myName]={...scores[myName]};
-      if(!d.answeredQ) d.answeredQ={};
-      if(!d.answeredQ[currentQ]) d.answeredQ[currentQ]={};
-      d.answeredQ[currentQ][myName]=true;
-      setRoomData(d);
-      if(isHost){checkReveal(d,idx);}
-      else{startWaitForReveal(idx);}
-    }
+    // Ghi điểm + đánh dấu đã trả lời lên Firebase
+    const patch={};
+    patch[`scores/${myName}`]={...scores[myName]};
+    patch[`answeredQ/${currentQ}/${myName}`]=true;
+    window._fbUpdate(dbRef('rooms/'+myRoom), patch).then(()=>{
+      if(isHost){ checkReveal(idx); }
+      else { startWaitForReveal(idx); }
+    });
   } else {
     revealAnswer(idx);
   }
 }
 
-function checkReveal(d,myIdx){
-  if(!d||!isHost) return;
-  const players=d.players||[];
-  const ans=(d.answeredQ&&d.answeredQ[currentQ])||{};
-  const doneCount=Object.keys(ans).length;
-  if(doneCount>=players.length){
-    d.revealQ=currentQ;setRoomData(d);revealAnswer(myIdx);
-  } else {
-    const wi=document.getElementById('waiting-indicator');
-    if(wi) wi.textContent=`✅ Bạn đã trả lời! Đang chờ ${players.length-doneCount} người còn lại...`;
-    clearInterval(answerSyncInt);
-    answerSyncInt=setInterval(()=>{
-      const d2=getRoomData();if(!d2) return;
-      const ans2=(d2.answeredQ&&d2.answeredQ[currentQ])||{};
-      const done=Object.keys(ans2).length;
-      const wi2=document.getElementById('waiting-indicator');
-      if(wi2) wi2.textContent=`✅ Bạn đã trả lời! Đang chờ ${d2.players.length-done} người còn lại...`;
-      if(done>=d2.players.length){
-        clearInterval(answerSyncInt);
-        d2.revealQ=currentQ;setRoomData(d2);revealAnswer(myIdx);
-      }
-    },800);
-  }
+function checkReveal(myIdx){
+  getRoomData().then(d=>{
+    if(!d||!isHost) return;
+    const players=d.players||[];
+    const ans=(d.answeredQ&&d.answeredQ[currentQ])||{};
+    const doneCount=Object.keys(ans).length;
+    if(doneCount>=players.length){
+      window._fbUpdate(dbRef('rooms/'+myRoom),{revealQ:currentQ})
+        .then(()=>revealAnswer(myIdx));
+    } else {
+      const wi=document.getElementById('waiting-indicator');
+      if(wi) wi.textContent=`✅ Bạn đã trả lời! Đang chờ ${players.length-doneCount} người còn lại...`;
+      // Listener đang chạy từ startAnswerSync sẽ tự trigger khi đủ người
+      listenRoom(d2=>{
+        if(!d2) return;
+        if(d2.scores) Object.keys(d2.scores).forEach(n=>{if(n!==myName) scores[n]=d2.scores[n];});
+        const ans2=(d2.answeredQ&&d2.answeredQ[currentQ])||{};
+        const done=Object.keys(ans2).length;
+        const wi2=document.getElementById('waiting-indicator');
+        if(wi2) wi2.textContent=`✅ Bạn đã trả lời! Đang chờ ${d2.players.length-done} người còn lại...`;
+        if(done>=d2.players.length){
+          stopListenRoom();
+          window._fbUpdate(dbRef('rooms/'+myRoom),{revealQ:currentQ})
+            .then(()=>revealAnswer(myIdx));
+        }
+        if(d2.currentQ>currentQ){stopListenRoom();clearInterval(timerInterval);currentQ=d2.currentQ;renderQuestion();}
+        if(d2.state==='finished'){stopListenRoom();showResults();}
+      });
+    }
+  });
 }
 
 function startWaitForReveal(myIdx){
   const wi=document.getElementById('waiting-indicator');
   if(wi) wi.textContent=`✅ Bạn đã trả lời! Đang chờ người còn lại...`;
-  clearInterval(answerSyncInt);
-  answerSyncInt=setInterval(()=>{
-    const d=getRoomData();if(!d) return;
+  listenRoom(d=>{
+    if(!d) return;
+    if(d.scores) Object.keys(d.scores).forEach(n=>{if(n!==myName) scores[n]=d.scores[n];});
     const ans=(d.answeredQ&&d.answeredQ[currentQ])||{};
     const done=Object.keys(ans).length;
-    const total=d.players.length;
+    const total=(d.players||[]).length;
     const wi2=document.getElementById('waiting-indicator');
     if(wi2&&d.revealQ!==currentQ) wi2.textContent=`✅ Bạn đã trả lời! Đang chờ ${total-done} người còn lại...`;
-    if(d.revealQ===currentQ){clearInterval(answerSyncInt);revealAnswer(myIdx);}
-    if(d.currentQ>currentQ){clearInterval(answerSyncInt);clearInterval(timerInterval);currentQ=d.currentQ;renderQuestion();}
-    if(d.state==='finished'){clearInterval(answerSyncInt);showResults();}
-  },800);
+    if(d.revealQ===currentQ){stopListenRoom();revealAnswer(myIdx);}
+    if(d.currentQ>currentQ){stopListenRoom();clearInterval(timerInterval);currentQ=d.currentQ;renderQuestion();}
+    if(d.state==='finished'){stopListenRoom();showResults();}
+  });
 }
 
 function revealAnswer(myChoiceIdx){
@@ -1652,11 +1752,9 @@ function timeUp(){
     answered=true;revealAnswer(null);return;
   }
   if(isHost){
-    const d=getRoomData();
-    if(d&&d.revealQ!==currentQ){d.revealQ=currentQ;setRoomData(d);}
-    clearInterval(answerSyncInt);
-    if(!answered){answered=true;revealAnswer(null);}
-    else revealAnswer(null);
+    if(!answered){answered=true;}
+    window._fbUpdate(dbRef('rooms/'+myRoom),{revealQ:currentQ})
+      .then(()=>{ stopListenRoom(); revealAnswer(null); });
   } else {
     if(!answered){
       answered=true;
@@ -1667,55 +1765,49 @@ function timeUp(){
 
 function startNextVoteCheck(){
   clearTimeout(autoAdvanceTimer);
-  autoAdvanceTimer=setTimeout(()=>{clearInterval(followerSyncInt);_advanceQuestion();},8000);
-  clearInterval(followerSyncInt);
-  followerSyncInt=setInterval(()=>{
-    const d=getRoomData();if(!d) return;
-    const votes=d.nextVotes&&d.nextVotes[currentQ]?d.nextVotes[currentQ]:{};
-    if(Object.keys(votes).length>=d.players.length){
-      clearInterval(followerSyncInt);clearTimeout(autoAdvanceTimer);_advanceQuestion();
+  autoAdvanceTimer=setTimeout(()=>{ stopListenRoom(); _advanceQuestion(); },8000);
+  listenRoom(d=>{
+    if(!d) return;
+    const votes=(d.nextVotes&&d.nextVotes[currentQ])||{};
+    if(Object.keys(votes).length>=(d.players||[]).length){
+      clearTimeout(autoAdvanceTimer); stopListenRoom(); _advanceQuestion();
     }
-  },800);
+  });
 }
 
 function startWaitForNext(){
-  clearInterval(followerSyncInt);
-  followerSyncInt=setInterval(()=>{
-    const d=getRoomData();if(!d) return;
-    if(d.currentQ>currentQ){clearInterval(followerSyncInt);currentQ=d.currentQ;renderQuestion();}
-    if(d.state==='finished'){clearInterval(followerSyncInt);showResults();}
-  },800);
+  listenRoom(d=>{
+    if(!d) return;
+    if(d.currentQ>currentQ){stopListenRoom();currentQ=d.currentQ;renderQuestion();}
+    if(d.state==='finished'){stopListenRoom();showResults();}
+  });
 }
 
 function nextQuestion(){
   if(myRoom&&!isHost){
-    const d=getRoomData();
-    if(d){
-      if(!d.nextVotes) d.nextVotes={};
-      if(!d.nextVotes[currentQ]) d.nextVotes[currentQ]={};
-      d.nextVotes[currentQ][myName]=true;
-      setRoomData(d);
-      document.getElementById('next-btn').classList.remove('visible');
-      const wi=document.getElementById('waiting-indicator');
-      if(wi){const votes=Object.keys(d.nextVotes[currentQ]).length;wi.textContent=`✅ Bạn đã sẵn sàng! Đang chờ ${d.players.length-votes} người...`;}
-    }
+    const patch={};
+    patch[`nextVotes/${currentQ}/${myName}`]=true;
+    window._fbUpdate(dbRef('rooms/'+myRoom),patch);
+    document.getElementById('next-btn').classList.remove('visible');
+    const wi=document.getElementById('waiting-indicator');
+    if(wi) wi.textContent=`✅ Bạn đã sẵn sàng! Đang chờ người còn lại...`;
     return;
   }
   if(myRoom&&isHost){
-    const d=getRoomData();
-    if(d){
-      if(!d.nextVotes) d.nextVotes={};
-      if(!d.nextVotes[currentQ]) d.nextVotes[currentQ]={};
-      d.nextVotes[currentQ][myName]=true;
-      setRoomData(d);
-      const votes=Object.keys(d.nextVotes[currentQ]).length;
-      if(votes>=d.players.length){clearInterval(followerSyncInt);clearTimeout(autoAdvanceTimer);_advanceQuestion();}
-      else{
-        document.getElementById('next-btn').classList.remove('visible');
-        const wi=document.getElementById('waiting-indicator');
-        if(wi) wi.textContent=`✅ Bạn đã sẵn sàng! Đang chờ ${d.players.length-votes} người...`;
-      }
-    }
+    const patch={};
+    patch[`nextVotes/${currentQ}/${myName}`]=true;
+    window._fbUpdate(dbRef('rooms/'+myRoom),patch).then(()=>{
+      getRoomData().then(d=>{
+        if(!d) return;
+        const votes=Object.keys((d.nextVotes&&d.nextVotes[currentQ])||{}).length;
+        if(votes>=(d.players||[]).length){clearTimeout(autoAdvanceTimer);stopListenRoom();_advanceQuestion();}
+        else{
+          document.getElementById('next-btn').classList.remove('visible');
+          const wi=document.getElementById('waiting-indicator');
+          if(wi) wi.textContent=`✅ Bạn đã sẵn sàng! Đang chờ ${(d.players||[]).length-votes} người...`;
+        }
+      });
+    });
   } else {
     _advanceQuestion();
   }
@@ -1727,18 +1819,16 @@ function _advanceQuestion(){
   document.getElementById('next-btn').classList.remove('visible');
   currentQ++;
   if(currentQ>=questions.length){
-    if(myRoom&&isHost){const d=getRoomData();if(d){d.state='finished';setRoomData(d);}}
+    if(myRoom&&isHost) window._fbUpdate(dbRef('rooms/'+myRoom),{state:'finished'});
     showResults();return;
   }
-  if(myRoom&&isHost){const d=getRoomData();if(d){d.currentQ=currentQ;setRoomData(d);}}
+  if(myRoom&&isHost) window._fbUpdate(dbRef('rooms/'+myRoom),{currentQ});
   renderQuestion();
 }
 
 function renderScoreboard(){
-  let all={...scores};
-  if(myRoom){const d=getRoomData();if(d&&d.scores)Object.keys(d.scores).forEach(n=>{if(n!==myName)all[n]=d.scores[n];});}
-  const sorted=Object.entries(all).map(([n,s])=>({name:n,...s})).sort((a,b)=>b.pts-a.pts);
   const list=document.getElementById('sb-list');list.innerHTML='';
+  const sorted=Object.entries(scores).map(([n,s])=>({name:n,...s})).sort((a,b)=>b.pts-a.pts);
   sorted.forEach((p,i)=>{
     const row=document.createElement('div');row.className='sb-row';
     row.innerHTML=`<span class="sb-rank">${i+1}</span><span class="sb-name">${p.name}${p.name===myName?' <small style="color:var(--text-muted)">(bạn)</small>':''}</span><span class="sb-score">${p.pts}</span>`;
@@ -1748,42 +1838,48 @@ function renderScoreboard(){
 
 function showResults(){
   clearInterval(timerInterval);clearInterval(followerSyncInt);
-  clearTimeout(autoAdvanceTimer);quizRunning=false;
+  clearTimeout(autoAdvanceTimer);stopListenRoom();quizRunning=false;
   if(typeof bgMusic!=='undefined'){
     const fade=setInterval(()=>{if(bgMusic.volume>0.05)bgMusic.volume-=0.05;else{bgMusic.pause();bgMusic.volume=0.35;clearInterval(fade);}},80);
   }
-  let all={...scores};
-  if(myRoom){const d=getRoomData();if(d&&d.scores)Object.keys(d.scores).forEach(n=>{if(n!==myName)all[n]=d.scores[n];});}
-  const sorted=Object.entries(all).map(([n,s])=>({name:n,...s})).sort((a,b)=>b.pts-a.pts);
-  const podium=document.getElementById('podium');podium.innerHTML='';
-  [[1,'p2','🥈'],[0,'p1','🥇'],[2,'p3','🥉']].forEach(([rank,cls,medal])=>{
-    if(!sorted[rank]) return;
-    const p=sorted[rank];
-    const item=document.createElement('div');item.className=`podium-item ${cls}`;
-    item.innerHTML=`<div class="podium-name">${p.name}</div><div class="podium-box">${medal}</div><div class="podium-pts">${p.pts} pts</div>`;
-    podium.appendChild(item);
-  });
-  const me=all[myName]||{pts:0,correct:0,wrong:0};
-  const total=questions.length;
-  const acc=total>0?Math.round((me.correct/total)*100):0;
-  document.getElementById('stat-row').innerHTML=`
-    <div class="stat-box"><div class="s-val">${me.pts}</div><div class="s-lbl">Tổng điểm</div></div>
-    <div class="stat-box"><div class="s-val">${me.correct}</div><div class="s-lbl">Đúng</div></div>
-    <div class="stat-box"><div class="s-val">${me.wrong||0}</div><div class="s-lbl">Sai</div></div>
-    <div class="stat-box"><div class="s-val">${acc}%</div><div class="s-lbl">Chính xác</div></div>`;
-  const tbody=document.getElementById('result-tbody');tbody.innerHTML='';
-  sorted.forEach((p,i)=>{
-    const tr=document.createElement('tr');
-    if(p.name===myName) tr.className='me-row';
-    tr.innerHTML=`<td>${i+1}</td><td>${p.name}</td><td>${p.pts}</td><td>${p.correct||0}/${total}</td>`;
-    tbody.appendChild(tr);
-  });
-  showScreen('results-screen');
+  const render=(all)=>{
+    const sorted=Object.entries(all).map(([n,s])=>({name:n,...s})).sort((a,b)=>b.pts-a.pts);
+    const podium=document.getElementById('podium');podium.innerHTML='';
+    [[1,'p2','🥈'],[0,'p1','🥇'],[2,'p3','🥉']].forEach(([rank,cls,medal])=>{
+      if(!sorted[rank]) return;
+      const p=sorted[rank];
+      const item=document.createElement('div');item.className=`podium-item ${cls}`;
+      item.innerHTML=`<div class="podium-name">${p.name}</div><div class="podium-box">${medal}</div><div class="podium-pts">${p.pts} pts</div>`;
+      podium.appendChild(item);
+    });
+    const me=all[myName]||{pts:0,correct:0,wrong:0};
+    const total=questions.length;
+    const acc=total>0?Math.round((me.correct/total)*100):0;
+    document.getElementById('stat-row').innerHTML=`
+      <div class="stat-box"><div class="s-val">${me.pts}</div><div class="s-lbl">Tổng điểm</div></div>
+      <div class="stat-box"><div class="s-val" style="color:#4ade80">${me.correct}</div><div class="s-lbl">✓ Đúng</div></div>
+      <div class="stat-box"><div class="s-val" style="color:#f87171">${me.wrong||0}</div><div class="s-lbl">✗ Sai</div></div>
+      <div class="stat-box"><div class="s-val">${acc}%</div><div class="s-lbl">Chính xác</div></div>`;
+    const tbody=document.getElementById('result-tbody');tbody.innerHTML='';
+    sorted.forEach((p,i)=>{
+      const tr=document.createElement('tr');
+      if(p.name===myName) tr.className='me-row';
+      tr.innerHTML=`<td>${i+1}</td><td>${p.name}</td><td>${p.pts}</td><td>${p.correct||0}/${total}</td>`;
+      tbody.appendChild(tr);
+    });
+    showScreen('results-screen');
+  };
+  if(myRoom){
+    getRoomData().then(d=>render((d&&d.scores)||scores));
+  } else {
+    render(scores);
+  }
 }
 
 function restartQuiz(){
   clearInterval(timerInterval);clearInterval(followerSyncInt);
   clearInterval(syncInterval);clearTimeout(autoAdvanceTimer);
+  stopListenRoom();
   scores={};currentQ=0;quizRunning=false;bgStarted=false;
   if(!myRoom){
     scores[myName]={pts:0,correct:0,wrong:0};
@@ -1796,7 +1892,7 @@ function restartQuiz(){
     document.getElementById('room-card').style.display='block';
     document.getElementById('start-btn').style.display='block';
     document.getElementById('wait-label').textContent='Chia sẻ mã phòng, rồi nhấn Bắt đầu.';
-    renderPlayerList();syncInterval=setInterval(lobbySync,1500);
+    startLobbyListener();
   }
   showScreen('lobby');
 }
