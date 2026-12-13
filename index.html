@@ -392,6 +392,27 @@ input[type=text]::placeholder{color:var(--text-dim);}
 .essay-answer-reveal.show{display:block;animation:slideDown .22s ease-out;}
 .type-transform{color:#FCD34D;}
 .type-fillin{color:#6EE7B7;}
+.type-ipa{color:#C4B5FD;}
+
+/* ── NÚT NGHE TRONG CÂU HỎI ── */
+.quiz-speak-btn{
+  display:inline-flex;align-items:center;gap:5px;
+  margin-left:10px;
+  background:rgba(37,99,235,0.2);
+  border:1px solid rgba(37,99,235,0.4);
+  border-radius:20px;padding:4px 12px;
+  font-size:.82rem;font-weight:700;cursor:pointer;
+  color:#93C5FD;font-family:var(--font-body);
+  transition:background .15s,transform .1s;
+  touch-action:manipulation;vertical-align:middle;
+}
+.quiz-speak-btn:hover{background:rgba(37,99,235,0.35);}
+.quiz-speak-btn:active{transform:scale(.92);}
+.quiz-speak-btn.speaking{
+  background:rgba(37,99,235,0.4);
+  box-shadow:0 0 10px rgba(37,99,235,0.5);
+  animation:speakPulse .6s ease-in-out infinite alternate;
+}
 
 /* ── SCORE FLASH ── */
 .score-flash{
@@ -1675,6 +1696,61 @@ const QUESTIONS = [
 {unit:"Irregular Verbs",type:"hard",q:"Câu nào SAI?",opts:["She didn't go to work.","He didn't make dinner.","They didn't bought a house.","She didn't feel well."],ans:2,exp:"<strong>didn't bought</strong> sai – Sau didn't, động từ giữ nguyên: didn't buy."},
 {unit:"Irregular Verbs",type:"hard",q:"Dạng quá khứ của <em>\"understand\"</em> là?",opts:["understanded","understandied","understood","understanded"],ans:2,exp:"<strong>understood</strong> – understand → understood. Tương tự: stand → stood."},
 
+
+// ═══════════════════════════════════════════════════════════════
+//  PHÁT ÂM – Chọn IPA đúng (có nút nghe khi hiện câu)
+// ═══════════════════════════════════════════════════════════════
+
+// ── Units 1-4 ──
+{unit:"Pronunciation",type:"ipa",word:"woman",q:"Phiên âm đúng của <strong>\"woman\"</strong> là?",opts:["/ˈwʊmən/","/ˈwɒmən/","/wəˈmæn/","/ˈwuːmən/"],ans:0,exp:"<strong>/ˈwʊmən/</strong> – âm 'o' phát âm /ʊ/, không phải /ɒ/."},
+{unit:"Pronunciation",type:"ipa",word:"brother",q:"Phiên âm đúng của <strong>\"brother\"</strong> là?",opts:["/ˈbrɒðər/","/ˈbrʌðə(r)/","/ˈbruːðər/","/ˈbreɪðər/"],ans:1,exp:"<strong>/ˈbrʌðə(r)/</strong> – âm 'o' phát âm /ʌ/."},
+{unit:"Pronunciation",type:"ipa",word:"umbrella",q:"Phiên âm đúng của <strong>\"umbrella\"</strong> là?",opts:["/ˌʌmˈbrɛlə/","/ˈʌmbrɛlə/","/ʌmˈbrelə/","/ʌˈmbrɛlə/"],ans:2,exp:"<strong>/ʌmˈbrelə/</strong> – trọng âm rơi vào âm tiết thứ 2."},
+{unit:"Pronunciation",type:"ipa",word:"their",q:"Phiên âm đúng của <strong>\"their\"</strong> là?",opts:["/ðɪər/","/ðeə(r)/","/ðɑːr/","/θeər/"],ans:1,exp:"<strong>/ðeə(r)/</strong> – their phát âm giống 'there'."},
+{unit:"Pronunciation",type:"ipa",word:"doctor",q:"Phiên âm đúng của <strong>\"doctor\"</strong> là?",opts:["/ˈdɔːktər/","/ˈdʌktər/","/ˈdɒktə(r)/","/ˈduːktər/"],ans:2,exp:"<strong>/ˈdɒktə(r)/</strong> – âm 'o' phát âm /ɒ/."},
+{unit:"Pronunciation",type:"ipa",word:"children",q:"Phiên âm đúng của <strong>\"children\"</strong> là?",opts:["/ˈtʃɪldrɪn/","/ˈtʃɪldrən/","/ˈtʃɪldren/","/ˈtʃaɪldrən/"],ans:1,exp:"<strong>/ˈtʃɪldrən/</strong> – âm cuối là /ən/."},
+{unit:"Pronunciation",type:"ipa",word:"banana",q:"Phiên âm đúng của <strong>\"banana\"</strong> là?",opts:["/ˈbænənə/","/bəˈnɑːnə/","/ˈbɑːnənə/","/bæˈneɪnə/"],ans:1,exp:"<strong>/bəˈnɑːnə/</strong> – trọng âm rơi vào âm tiết thứ 2."},
+{unit:"Pronunciation",type:"ipa",word:"chair",q:"Phiên âm đúng của <strong>\"chair\"</strong> là?",opts:["/ʃeə(r)/","/tʃɪə(r)/","/tʃeə(r)/","/dʒeə(r)/"],ans:2,exp:"<strong>/tʃeə(r)/</strong> – âm 'ch' phát âm /tʃ/."},
+{unit:"Pronunciation",type:"ipa",word:"Wednesday",q:"Phiên âm đúng của <strong>\"Wednesday\"</strong> là?",opts:["/ˈwednzdeɪ/","/ˈwenzdeɪ/","/ˈwedneɪzdeɪ/","/ˈwɛdnɪzdeɪ/"],ans:1,exp:"<strong>/ˈwenzdeɪ/</strong> – chữ 'd' đầu không được phát âm."},
+{unit:"Pronunciation",type:"ipa",word:"Thursday",q:"Phiên âm đúng của <strong>\"Thursday\"</strong> là?",opts:["/ˈθuːzdeɪ/","/ˈtɜːzdeɪ/","/ˈθɜːzdeɪ/","/ˈtjuːzdeɪ/"],ans:2,exp:"<strong>/ˈθɜːzdeɪ/</strong> – âm 'Th' phát âm /θ/."},
+{unit:"Pronunciation",type:"ipa",word:"airport",q:"Phiên âm đúng của <strong>\"airport\"</strong> là?",opts:["/ˈɛəpɔːt/","/ˈaɪpɔːt/","/ˈeəpɔːt/","/ˈeɪpɔːt/"],ans:2,exp:"<strong>/ˈeəpɔːt/</strong>."},
+{unit:"Pronunciation",type:"ipa",word:"wardrobe",q:"Phiên âm đúng của <strong>\"wardrobe\"</strong> là?",opts:["/ˈwɔːdrəʊb/","/ˈwɑːdrɒb/","/ˈwɔːdrɒb/","/ˈwɑːdrəʊb/"],ans:0,exp:"<strong>/ˈwɔːdrəʊb/</strong>."},
+
+// ── Units 5-7 ──
+{unit:"Pronunciation",type:"ipa",word:"listen",q:"Phiên âm đúng của <strong>\"listen\"</strong> là?",opts:["/ˈlɪstən/","/ˈlɪsn/","/ˈlɪzən/","/ˈlɪstɛn/"],ans:1,exp:"<strong>/ˈlɪsn/</strong> – chữ 't' trong 'listen' không phát âm."},
+{unit:"Pronunciation",type:"ipa",word:"enjoy",q:"Phiên âm đúng của <strong>\"enjoy\"</strong> là?",opts:["/ˈendʒɔɪ/","/ɪnˈdʒɔɪ/","/enˈdʒɔɪ/","/ɪnˈdʒɒɪ/"],ans:1,exp:"<strong>/ɪnˈdʒɔɪ/</strong> – trọng âm rơi vào âm tiết thứ 2."},
+{unit:"Pronunciation",type:"ipa",word:"travel",q:"Phiên âm đúng của <strong>\"travel\"</strong> là?",opts:["/ˈtrɑːvl/","/ˈtreɪvl/","/ˈtrævl/","/ˈtrɛvl/"],ans:2,exp:"<strong>/ˈtrævl/</strong> – âm 'a' phát âm /æ/."},
+{unit:"Pronunciation",type:"ipa",word:"university",q:"Phiên âm đúng của <strong>\"university\"</strong> là?",opts:["/ˌjuːnɪˈvɜːsɪti/","/ˌjuːnɪˈvɜːsəti/","/ˌjuːnɪˈvɜːsɪtiː/","/ˌjuːnɪˈvɜːrsɪti/"],ans:1,exp:"<strong>/ˌjuːnɪˈvɜːsəti/</strong> – trọng âm chính ở âm tiết 3."},
+{unit:"Pronunciation",type:"ipa",word:"drive",q:"Phiên âm đúng của <strong>\"drive\"</strong> là?",opts:["/drɪv/","/driːv/","/draɪv/","/drɛɪv/"],ans:2,exp:"<strong>/draɪv/</strong> – âm 'i' phát âm /aɪ/."},
+{unit:"Pronunciation",type:"ipa",word:"teach",q:"Phiên âm đúng của <strong>\"teach\"</strong> là?",opts:["/tɛtʃ/","/tiːtʃ/","/tiːʃ/","/tɪtʃ/"],ans:1,exp:"<strong>/tiːtʃ/</strong> – âm 'ea' phát âm /iː/."},
+{unit:"Pronunciation",type:"ipa",word:"weekend",q:"Phiên âm đúng của <strong>\"weekend\"</strong> là?",opts:["/ˈwiːkɛnd/","/ˌwiːkˈend/","/ˈwiːkend/","/wɪˈkend/"],ans:1,exp:"<strong>/ˌwiːkˈend/</strong> – trọng âm rơi vào 'end'."},
+{unit:"Pronunciation",type:"ipa",word:"understand",q:"Phiên âm đúng của <strong>\"understand\"</strong> là?",opts:["/ˌʌndəˈstænd/","/ˌʌndərˈstænd/","/ˌʌndəˈstand/","/ˌʌndɪˈstænd/"],ans:0,exp:"<strong>/ˌʌndəˈstænd/</strong> – trọng âm chính rơi vào 'stand'."},
+{unit:"Pronunciation",type:"ipa",word:"vegetable",q:"Phiên âm đúng của <strong>\"vegetable\"</strong> là?",opts:["/ˈvedʒɪtəbl/","/ˌvedʒɪˈteɪbl/","/ˈvedʒtəbl/","/ˈveɡɪtəbl/"],ans:2,exp:"<strong>/ˈvedʒtəbl/</strong> – 3 âm tiết: /ˈvedʒ-tə-bl/."},
+{unit:"Pronunciation",type:"ipa",word:"cinema",q:"Phiên âm đúng của <strong>\"cinema\"</strong> là?",opts:["/sɪˈniːmə/","/ˈsɪnɪmə/","/ˈsɪnəmə/","/ˈsɪnɛmə/"],ans:2,exp:"<strong>/ˈsɪnəmə/</strong> – trọng âm đầu."},
+{unit:"Pronunciation",type:"ipa",word:"violin",q:"Phiên âm đúng của <strong>\"violin\"</strong> là?",opts:["/ˈvaɪəlɪn/","/ˌvaɪəˈlɪn/","/vɪˈɔːlɪn/","/ˌvɪəˈlɪn/"],ans:1,exp:"<strong>/ˌvaɪəˈlɪn/</strong> – trọng âm âm tiết cuối."},
+
+// ── Units 8-10 ──
+{unit:"Pronunciation",type:"ipa",word:"autumn",q:"Phiên âm đúng của <strong>\"autumn\"</strong> là?",opts:["/ˈɔːtɒm/","/ˈɔːtəm/","/ˈɑːtəm/","/ˈɔːtʌm/"],ans:1,exp:"<strong>/ˈɔːtəm/</strong> – chữ 'n' cuối không phát âm."},
+{unit:"Pronunciation",type:"ipa",word:"breakfast",q:"Phiên âm đúng của <strong>\"breakfast\"</strong> là?",opts:["/ˈbreɪkfæst/","/ˈbrekfəst/","/ˈbrɛkfɑːst/","/ˈbreɪkfəst/"],ans:1,exp:"<strong>/ˈbrekfəst/</strong> – 'ea' phát âm /e/, không phải /eɪ/."},
+{unit:"Pronunciation",type:"ipa",word:"cartoon",q:"Phiên âm đúng của <strong>\"cartoon\"</strong> là?",opts:["/ˈkɑːtuːn/","/kɑːˈtuːn/","/ˈkɑːtʊn/","/kæˈtuːn/"],ans:1,exp:"<strong>/kɑːˈtuːn/</strong> – trọng âm âm tiết 2."},
+{unit:"Pronunciation",type:"ipa",word:"happiness",q:"Phiên âm đúng của <strong>\"happiness\"</strong> là?",opts:["/ˈhæpɪnɪs/","/ˈhæpɪnəs/","/ˈheɪpɪnəs/","/ˌhæpɪˈnɛs/"],ans:1,exp:"<strong>/ˈhæpɪnəs/</strong> – 3 âm tiết, trọng âm đầu."},
+{unit:"Pronunciation",type:"ipa",word:"beautiful",q:"Phiên âm đúng của <strong>\"beautiful\"</strong> là?",opts:["/ˈbjuːtɪfʊl/","/ˈbjuːtɪfl/","/ˌbjuːtɪˈfʊl/","/ˈbjuːtɪfəl/"],ans:1,exp:"<strong>/ˈbjuːtɪfl/</strong> – 3 âm tiết."},
+{unit:"Pronunciation",type:"ipa",word:"carefully",q:"Phiên âm đúng của <strong>\"carefully\"</strong> là?",opts:["/ˈkeərfʊli/","/ˈkeərfəli/","/ˈkeəfəli/","/ˈkɛːfəli/"],ans:2,exp:"<strong>/ˈkeəfəli/</strong> – 3 âm tiết, trọng âm đầu."},
+{unit:"Pronunciation",type:"ipa",word:"keyboard",q:"Phiên âm đúng của <strong>\"keyboard\"</strong> là?",opts:["/ˈkiːbɔːrd/","/ˈkiːbɔːd/","/ˈkɪbɔːd/","/ˈkiːbɒd/"],ans:1,exp:"<strong>/ˈkiːbɔːd/</strong>."},
+{unit:"Pronunciation",type:"ipa",word:"dentist",q:"Phiên âm đúng của <strong>\"dentist\"</strong> là?",opts:["/ˈdɛntɪst/","/ˈdentɪst/","/ˈdentəst/","/ˈdɪntɪst/"],ans:1,exp:"<strong>/ˈdentɪst/</strong>."},
+{unit:"Pronunciation",type:"ipa",word:"attend",q:"Phiên âm đúng của <strong>\"attend\"</strong> là?",opts:["/ˈætend/","/əˈtɛnd/","/əˈtend/","/ætˈend/"],ans:2,exp:"<strong>/əˈtend/</strong> – trọng âm âm tiết 2."},
+{unit:"Pronunciation",type:"ipa",word:"believe",q:"Phiên âm đúng của <strong>\"believe\"</strong> là?",opts:["/ˈbɪliːv/","/bɪˈliːv/","/bəˈlɪːv/","/ˈbeliːv/"],ans:1,exp:"<strong>/bɪˈliːv/</strong> – trọng âm âm tiết 2."},
+
+// ── Units 12-13: Quá khứ bất quy tắc ──
+{unit:"Pronunciation",type:"ipa",word:"bought",q:"Phiên âm đúng của <strong>\"bought\"</strong> (buy → bought) là?",opts:["/baʊt/","/bɔːt/","/bʌt/","/bjuːt/"],ans:1,exp:"<strong>/bɔːt/</strong> – 'ough' phát âm /ɔː/."},
+{unit:"Pronunciation",type:"ipa",word:"thought",q:"Phiên âm đúng của <strong>\"thought\"</strong> (think → thought) là?",opts:["/θaʊt/","/θɔːt/","/θʌt/","/θuːt/"],ans:1,exp:"<strong>/θɔːt/</strong> – 'ough' phát âm /ɔː/."},
+{unit:"Pronunciation",type:"ipa",word:"brought",q:"Phiên âm đúng của <strong>\"brought\"</strong> (bring → brought) là?",opts:["/braʊt/","/brɔːt/","/brʌt/","/bruːt/"],ans:1,exp:"<strong>/brɔːt/</strong> – 'ough' phát âm /ɔː/."},
+{unit:"Pronunciation",type:"ipa",word:"knew",q:"Phiên âm đúng của <strong>\"knew\"</strong> (know → knew) là?",opts:["/kɛnjuː/","/njuː/","/knuː/","/kjuː/"],ans:1,exp:"<strong>/njuː/</strong> – chữ 'k' không phát âm, giống 'new'."},
+{unit:"Pronunciation",type:"ipa",word:"wrote",q:"Phiên âm đúng của <strong>\"wrote\"</strong> (write → wrote) là?",opts:["/rɒt/","/rəʊt/","/raʊt/","/ruːt/"],ans:1,exp:"<strong>/rəʊt/</strong> – 'o' phát âm /əʊ/."},
+{unit:"Pronunciation",type:"ipa",word:"heard",q:"Phiên âm đúng của <strong>\"heard\"</strong> (hear → heard) là?",opts:["/hɪəd/","/hɜːd/","/heəd/","/hɛəd/"],ans:1,exp:"<strong>/hɜːd/</strong> – 'ear' + d phát âm /ɜː/."},
+{unit:"Pronunciation",type:"ipa",word:"chose",q:"Phiên âm đúng của <strong>\"chose\"</strong> (choose → chose) là?",opts:["/tʃɒz/","/tʃəʊz/","/tʃuːz/","/tʃɔːz/"],ans:1,exp:"<strong>/tʃəʊz/</strong> – 'o' phát âm /əʊ/."},
+{unit:"Pronunciation",type:"ipa",word:"factory",q:"Phiên âm đúng của <strong>\"factory\"</strong> là?",opts:["/ˈfæktɔːri/","/ˈfæktəri/","/ˈfɑːktəri/","/ˈfæktɪri/"],ans:1,exp:"<strong>/ˈfæktəri/</strong> – 3 âm tiết, trọng âm đầu."},
+{unit:"Pronunciation",type:"ipa",word:"abroad",q:"Phiên âm đúng của <strong>\"abroad\"</strong> là?",opts:["/ˈæbrɔːd/","/əˈbrɔːd/","/æˈbrɒd/","/əˈbrɒd/"],ans:1,exp:"<strong>/əˈbrɔːd/</strong> – trọng âm âm tiết 2."},
+
 ]; // end QUESTIONS
 </script>
 
@@ -1733,8 +1809,8 @@ let syncInterval=null,followerSyncInt=null,autoAdvanceTimer=null;
 let quizRunning=false;
 let _roomListener=null; // Firebase listener hiện tại
 
-const TYPE_LABEL={vocab:'📖 Từ vựng',theory:'📐 Lý thuyết',apply:'✏️ Vận dụng',hard:'🔥 Nâng cao',transform:'🔄 Chuyển câu',fillin:'✍️ Điền từ'};
-const TYPE_CLASS={vocab:'type-vocab',theory:'type-theory',apply:'type-apply',hard:'type-hard',transform:'type-transform',fillin:'type-fillin'};
+const TYPE_LABEL={vocab:'📖 Từ vựng',theory:'📐 Lý thuyết',apply:'✏️ Vận dụng',hard:'🔥 Nâng cao',transform:'🔄 Chuyển câu',fillin:'✍️ Điền từ',ipa:'🔊 Phát âm'};
+const TYPE_CLASS={vocab:'type-vocab',theory:'type-theory',apply:'type-apply',hard:'type-hard',transform:'type-transform',fillin:'type-fillin',ipa:'type-ipa'};
 
 function selectMode(n,el){
   selectedCount=n;
@@ -1898,7 +1974,15 @@ function renderQuestion(){
   document.getElementById('q-unit-tag').textContent=q.unit;
   const tt=document.getElementById('q-type-tag');
   tt.textContent=TYPE_LABEL[q.type]||'';tt.className='q-tag '+(TYPE_CLASS[q.type]||'');
-  document.getElementById('question-text').innerHTML=q.q;
+  // Nếu câu có word (loại ipa/phát âm), thêm nút nghe
+  if(q.word){
+    document.getElementById('question-text').innerHTML=
+      q.q+`<button onclick="speakQuizWord('${q.word.replace(/'/g,"\\'")}',this)" class="quiz-speak-btn" title="Nghe phát âm">🔊 Nghe</button>`;
+    // Tự động phát sau 400ms
+    setTimeout(()=>speakQuizWord(q.word,null),400);
+  } else {
+    document.getElementById('question-text').innerHTML=q.q;
+  }
   document.getElementById('explanation-box').classList.remove('show');
   document.getElementById('explanation-box').innerHTML='';
   document.getElementById('score-flash').innerHTML='';
@@ -2373,7 +2457,35 @@ function speakWord(){
     return;
   }
   const word = fcList[fcIdx].w;
-  window.speechSynthesis.cancel(); // dừng nếu đang phát
+  window.speechSynthesis.cancel();
+  const utter = new SpeechSynthesisUtterance(word);
+  utter.lang = 'en-GB'; utter.rate = 0.88; utter.pitch = 1;
+  const voices = window.speechSynthesis.getVoices();
+  const enGB = voices.find(v => v.lang === 'en-GB') || voices.find(v => v.lang.startsWith('en'));
+  if(enGB) utter.voice = enGB;
+  const btn = document.getElementById('fc-speak-btn');
+  if(btn) btn.classList.add('speaking');
+  utter.onend = () => { if(btn) btn.classList.remove('speaking'); };
+  utter.onerror = () => { if(btn) btn.classList.remove('speaking'); };
+  window.speechSynthesis.speak(utter);
+}
+
+// Phát âm từ trong câu hỏi quiz (loại IPA)
+function speakQuizWord(word, btn){
+  if(!window.speechSynthesis) return;
+  window.speechSynthesis.cancel();
+  const utter = new SpeechSynthesisUtterance(word);
+  utter.lang = 'en-GB'; utter.rate = 0.82; utter.pitch = 1;
+  const voices = window.speechSynthesis.getVoices();
+  const enGB = voices.find(v => v.lang === 'en-GB') || voices.find(v => v.lang.startsWith('en'));
+  if(enGB) utter.voice = enGB;
+  // Tìm nút hiện tại trong DOM nếu không truyền vào
+  const speakBtn = btn || document.querySelector('.quiz-speak-btn');
+  if(speakBtn) speakBtn.classList.add('speaking');
+  utter.onend  = () => { if(speakBtn) speakBtn.classList.remove('speaking'); };
+  utter.onerror= () => { if(speakBtn) speakBtn.classList.remove('speaking'); };
+  window.speechSynthesis.speak(utter);
+} // dừng nếu đang phát
 
   const utter = new SpeechSynthesisUtterance(word);
   utter.lang = 'en-GB';   // giọng Anh Anh, fallback sang en-US
