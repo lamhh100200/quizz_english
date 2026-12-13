@@ -2217,6 +2217,7 @@ function startQuiz(){
 function _startGame(d){
   if(quizRunning) return;
   quizRunning=true;
+  quizWrong=[];
   questions=d.questions||pickBalanced(selectedCount);
   currentQ=d.currentQ||0;
   if(d.scores) Object.keys(d.scores).forEach(n=>{if(n!==myName) scores[n]=d.scores[n];});
@@ -2415,8 +2416,8 @@ function selectAnswer(idx){
   if(ok) scores[myName].correct++;
   else {
     scores[myName].wrong++;
-    // Ghi câu sai (chỉ solo)
-    if(!myRoom) quizWrong.push({
+    // Ghi câu sai cho tất cả chế độ (solo + multiplayer)
+    quizWrong.push({
       q: q.q, unit: q.unit, type: q.type,
       yourAnswer: q.opts[idx],
       correctAnswer: q.opts[q.ans],
@@ -2533,9 +2534,9 @@ function timeUp(){
   if(!myRoom){
     if(answered) return;
     answered=true;
-    // Ghi câu sai do hết giờ
+    // Ghi câu sai do hết giờ (mọi chế độ)
     const q=questions[currentQ];
-    if(q && !myRoom) quizWrong.push({
+    if(q) quizWrong.push({
       q: q.q, unit: q.unit, type: q.type,
       yourAnswer: '⏰ Hết giờ',
       correctAnswer: q.opts[q.ans],
