@@ -908,9 +908,15 @@ input[type=text]::placeholder{color:var(--text-dim);}
       <div class="uf-btn" onclick="setFcFilter('Unit 2',this)">Unit 2</div>
       <div class="uf-btn" onclick="setFcFilter('Unit 3',this)">Unit 3</div>
       <div class="uf-btn" onclick="setFcFilter('Unit 4',this)">Unit 4</div>
+      <div class="uf-btn" onclick="setFcFilter('Unit 5',this)">Unit 5</div>
+      <div class="uf-btn" onclick="setFcFilter('Unit 6',this)">Unit 6</div>
+      <div class="uf-btn" onclick="setFcFilter('Unit 7',this)">Unit 7</div>
       <div class="uf-btn" onclick="setFcFilter('Unit 8',this)">Unit 8</div>
       <div class="uf-btn" onclick="setFcFilter('Unit 9',this)">Unit 9</div>
       <div class="uf-btn" onclick="setFcFilter('Unit 10',this)">Unit 10</div>
+      <div class="uf-btn" onclick="setFcFilter('Unit 11',this)">Unit 11</div>
+      <div class="uf-btn" onclick="setFcFilter('Unit 12',this)">Unit 12</div>
+      <div class="uf-btn" onclick="setFcFilter('Unit 13',this)">Unit 13</div>
       <div class="uf-btn" onclick="setFcFilter('Extra',this)">Extra</div>
     </div>
     <div class="flashcard" id="flashcard" onclick="flipCard()">
@@ -1236,6 +1242,123 @@ const VOCAB_BANK = [
 {w:"letter",ipa:"/ˈletə(r)/",vi:"lá thư",unit:"Unit 10",ex:"She is writing a letter."},
 {w:"keyboard",ipa:"/ˈkiːbɔːd/",vi:"bàn phím",unit:"Unit 10",ex:"He is typing on the keyboard."},
 {w:"yard",ipa:"/jɑːd/",vi:"sân",unit:"Unit 10",ex:"The children are playing in the yard."},
+
+// ── Unit 5: Động từ thường ở hiện tại ──
+{w:"play",ipa:"/pleɪ/",vi:"chơi",unit:"Unit 5",ex:"He plays football every afternoon."},
+{w:"watch",ipa:"/wɒtʃ/",vi:"xem",unit:"Unit 5",ex:"She watches TV at 7.00."},
+{w:"read",ipa:"/riːd/",vi:"đọc",unit:"Unit 5",ex:"I read books every evening."},
+{w:"write",ipa:"/raɪt/",vi:"viết",unit:"Unit 5",ex:"She writes a letter every week."},
+{w:"speak",ipa:"/spiːk/",vi:"nói",unit:"Unit 5",ex:"He speaks English well."},
+{w:"ride",ipa:"/raɪd/",vi:"đạp / cưỡi",unit:"Unit 5",ex:"She rides her bike to school."},
+{w:"live",ipa:"/lɪv/",vi:"sống",unit:"Unit 5",ex:"They live in a big city."},
+{w:"like",ipa:"/laɪk/",vi:"thích",unit:"Unit 5",ex:"I like English."},
+{w:"enjoy",ipa:"/ɪnˈdʒɔɪ/",vi:"thích / tận hưởng",unit:"Unit 5",ex:"Her sister enjoys singing."},
+{w:"sing",ipa:"/sɪŋ/",vi:"hát",unit:"Unit 5",ex:"She sings every morning."},
+{w:"dance",ipa:"/dɑːns/",vi:"nhảy",unit:"Unit 5",ex:"They dance at the party."},
+{w:"walk",ipa:"/wɔːk/",vi:"đi bộ",unit:"Unit 5",ex:"He walks to school every day."},
+{w:"learn",ipa:"/lɜːn/",vi:"học",unit:"Unit 5",ex:"She learns English in the evening."},
+{w:"visit",ipa:"/ˈvɪzɪt/",vi:"ghé thăm",unit:"Unit 5",ex:"My parents visit me on Tuesdays."},
+{w:"wash",ipa:"/wɒʃ/",vi:"rửa",unit:"Unit 5",ex:"He washes the dishes every day."},
+{w:"study",ipa:"/ˈstʌdi/",vi:"học",unit:"Unit 5",ex:"My classmate studies English in the evening."},
+{w:"travel",ipa:"/ˈtrævl/",vi:"đi lại / du lịch",unit:"Unit 5",ex:"She travels to work by bus."},
+{w:"help",ipa:"/help/",vi:"giúp đỡ",unit:"Unit 5",ex:"He helps his mother wash the dishes."},
+{w:"drink",ipa:"/drɪŋk/",vi:"uống",unit:"Unit 5",ex:"We drink coffee at work."},
+{w:"chess",ipa:"/tʃes/",vi:"cờ vua",unit:"Unit 5",ex:"He plays chess with his friends."},
+{w:"football",ipa:"/ˈfʊtbɔːl/",vi:"bóng đá",unit:"Unit 5",ex:"He plays football in the afternoon."},
+{w:"badminton",ipa:"/ˈbædmɪntən/",vi:"cầu lông",unit:"Unit 5",ex:"My daughter plays badminton with her friends."},
+{w:"tennis",ipa:"/ˈtenɪs/",vi:"quần vợt",unit:"Unit 5",ex:"She plays tennis at the weekend."},
+{w:"guitar",ipa:"/ɡɪˈtɑː(r)/",vi:"đàn ghi-ta",unit:"Unit 5",ex:"Trang likes playing the guitar."},
+{w:"homework",ipa:"/ˈhəʊmwɜːk/",vi:"bài tập về nhà",unit:"Unit 5",ex:"Jane does homework after lunchtime."},
+{w:"housework",ipa:"/ˈhaʊswɜːk/",vi:"việc nhà",unit:"Unit 5",ex:"She does housework every Saturday."},
+
+// ── Unit 6: Thể phủ định động từ thường ──
+{w:"work",ipa:"/wɜːk/",vi:"làm việc",unit:"Unit 6",ex:"He doesn't work at the weekend."},
+{w:"swim",ipa:"/swɪm/",vi:"bơi lội",unit:"Unit 6",ex:"John doesn't like swimming."},
+{w:"drive",ipa:"/draɪv/",vi:"lái xe",unit:"Unit 6",ex:"They don't drive to work."},
+{w:"share",ipa:"/ʃeə(r)/",vi:"dùng chung / ở chung",unit:"Unit 6",ex:"He doesn't share the flat with his brother."},
+{w:"phone",ipa:"/fəʊn/",vi:"gọi điện",unit:"Unit 6",ex:"I don't phone my father every day."},
+{w:"get up",ipa:"/ɡet ʌp/",vi:"thức dậy",unit:"Unit 6",ex:"My son doesn't get up at 6.30."},
+{w:"jog",ipa:"/dʒɒɡ/",vi:"chạy bộ",unit:"Unit 6",ex:"They don't jog in the morning."},
+{w:"buy",ipa:"/baɪ/",vi:"mua",unit:"Unit 6",ex:"My mother doesn't buy food here."},
+{w:"water",ipa:"/ˈwɔːtə(r)/",vi:"tưới nước",unit:"Unit 6",ex:"My father doesn't water these plants."},
+{w:"meat",ipa:"/miːt/",vi:"thịt",unit:"Unit 6",ex:"I don't eat meat."},
+{w:"plant",ipa:"/plɑːnt/",vi:"cây trồng",unit:"Unit 6",ex:"She doesn't water the plants."},
+{w:"weekend",ipa:"/ˌwiːkˈend/",vi:"cuối tuần",unit:"Unit 6",ex:"He doesn't work at the weekend."},
+{w:"flat",ipa:"/flæt/",vi:"căn hộ",unit:"Unit 6",ex:"His grandfather doesn't live in his flat."},
+{w:"free time",ipa:"/friː taɪm/",vi:"thời gian rảnh",unit:"Unit 6",ex:"His cousin doesn't have free time."},
+{w:"ice cream",ipa:"/ˈaɪs kriːm/",vi:"kem",unit:"Unit 6",ex:"Trung doesn't like ice cream."},
+{w:"gym",ipa:"/dʒɪm/",vi:"phòng tập thể hình",unit:"Unit 6",ex:"I don't go to the gym."},
+
+// ── Unit 7: Thể nghi vấn động từ thường ──
+{w:"rain",ipa:"/reɪn/",vi:"mưa",unit:"Unit 7",ex:"Does it rain in the winter?"},
+{w:"snow",ipa:"/snəʊ/",vi:"rơi tuyết",unit:"Unit 7",ex:"Does it snow in the summer?"},
+{w:"wear",ipa:"/weə(r)/",vi:"mặc / đội",unit:"Unit 7",ex:"Does David wear this shirt?"},
+{w:"finish",ipa:"/ˈfɪnɪʃ/",vi:"hoàn thành",unit:"Unit 7",ex:"Does your maths class finish at 5.00?"},
+{w:"sleep",ipa:"/sliːp/",vi:"ngủ",unit:"Unit 7",ex:"Do you sleep at 9.30?"},
+{w:"rent",ipa:"/rent/",vi:"thuê",unit:"Unit 7",ex:"Do they rent a flat?"},
+{w:"clean",ipa:"/kliːn/",vi:"lau dọn",unit:"Unit 7",ex:"Does his father clean the window?"},
+{w:"feed",ipa:"/fiːd/",vi:"cho ăn",unit:"Unit 7",ex:"Do you feed the cats?"},
+{w:"want",ipa:"/wɒnt/",vi:"muốn",unit:"Unit 7",ex:"Does she want an apple pie?"},
+{w:"bank",ipa:"/bæŋk/",vi:"ngân hàng",unit:"Unit 7",ex:"Do they work at this bank?"},
+{w:"fruit",ipa:"/fruːt/",vi:"quả",unit:"Unit 7",ex:"Does Nam like eating fruits?"},
+{w:"vegetable",ipa:"/ˈvedʒtəbl/",vi:"rau củ",unit:"Unit 7",ex:"Does she buy vegetables every day?"},
+{w:"tea",ipa:"/tiː/",vi:"trà",unit:"Unit 7",ex:"Does your grandmother drink tea?"},
+{w:"cinema",ipa:"/ˈsɪnəmə/",vi:"rạp chiếu phim",unit:"Unit 7",ex:"Do they go to the cinema?"},
+{w:"toy",ipa:"/tɔɪ/",vi:"đồ chơi",unit:"Unit 7",ex:"Does the baby play with his toys?"},
+{w:"violin",ipa:"/ˌvaɪəˈlɪn/",vi:"vi-ô-lông",unit:"Unit 7",ex:"Does she play the violin?"},
+{w:"window",ipa:"/ˈwɪndəʊ/",vi:"cửa sổ",unit:"Unit 7",ex:"Does his father clean the window?"},
+{w:"summer",ipa:"/ˈsʌmə(r)/",vi:"mùa hè",unit:"Unit 7",ex:"Does it snow in the summer?"},
+{w:"winter",ipa:"/ˈwɪntə(r)/",vi:"mùa đông",unit:"Unit 7",ex:"Does it rain in the winter?"},
+
+// ── Unit 11: Phân biệt HTĐ và HTTD ──
+{w:"attend",ipa:"/əˈtend/",vi:"tham dự",unit:"Unit 11",ex:"We are attending a meeting at the moment."},
+{w:"make",ipa:"/meɪk/",vi:"làm",unit:"Unit 11",ex:"Her mother isn't making a cake now."},
+{w:"mop",ipa:"/mɒp/",vi:"lau / chùi",unit:"Unit 11",ex:"His cousin is mopping the floor."},
+{w:"shop",ipa:"/ʃɒp/",vi:"mua sắm",unit:"Unit 11",ex:"Does your mother shop here every day?"},
+{w:"sit",ipa:"/sɪt/",vi:"ngồi",unit:"Unit 11",ex:"Look! She is sitting on the sofa."},
+{w:"build",ipa:"/bɪld/",vi:"xây dựng",unit:"Unit 11",ex:"Look! They are building a new house."},
+{w:"love",ipa:"/lʌv/",vi:"yêu thích",unit:"Unit 11",ex:"My sister loves novels."},
+{w:"know",ipa:"/nəʊ/",vi:"biết",unit:"Unit 11",ex:"She doesn't know the answer."},
+{w:"think",ipa:"/θɪŋk/",vi:"nghĩ rằng",unit:"Unit 11",ex:"He thinks it is a great idea."},
+{w:"believe",ipa:"/bɪˈliːv/",vi:"tin rằng",unit:"Unit 11",ex:"She believes he is kind."},
+{w:"radio",ipa:"/ˈreɪdiəʊ/",vi:"đài phát thanh",unit:"Unit 11",ex:"My grandfather is listening to the radio now."},
+{w:"meeting",ipa:"/ˈmiːtɪŋ/",vi:"cuộc họp",unit:"Unit 11",ex:"We are attending a meeting at the moment."},
+{w:"skirt",ipa:"/skɜːt/",vi:"váy",unit:"Unit 11",ex:"Look! Jenny is wearing her new skirt."},
+
+// ── Unit 12: Quá khứ đơn thể khẳng định ──
+{w:"begin",ipa:"/bɪˈɡɪn/",vi:"bắt đầu",unit:"Unit 12",ex:"The class began 2 hours ago."},
+{w:"break",ipa:"/breɪk/",vi:"làm vỡ",unit:"Unit 12",ex:"The boy broke the vase last night."},
+{w:"bring",ipa:"/brɪŋ/",vi:"mang theo",unit:"Unit 12",ex:"He brought his lunch to school."},
+{w:"come",ipa:"/kʌm/",vi:"đến",unit:"Unit 12",ex:"They came to the party last night."},
+{w:"cost",ipa:"/kɒst/",vi:"trị giá",unit:"Unit 12",ex:"The book cost 5 dollars."},
+{w:"cut",ipa:"/kʌt/",vi:"cắt",unit:"Unit 12",ex:"She cut the cake last night."},
+{w:"draw",ipa:"/drɔː/",vi:"vẽ",unit:"Unit 12",ex:"She drew a beautiful picture."},
+{w:"find",ipa:"/faɪnd/",vi:"tìm thấy",unit:"Unit 12",ex:"I found my keys yesterday."},
+{w:"get",ipa:"/ɡet/",vi:"có được",unit:"Unit 12",ex:"He got a new phone last month."},
+{w:"hear",ipa:"/hɪə(r)/",vi:"nghe",unit:"Unit 12",ex:"She heard a strange sound last night."},
+{w:"hold",ipa:"/həʊld/",vi:"tổ chức / cầm",unit:"Unit 12",ex:"They held a meeting last Monday."},
+{w:"keep",ipa:"/kiːp/",vi:"giữ",unit:"Unit 12",ex:"He kept the dog for 3 years."},
+{w:"pay",ipa:"/peɪ/",vi:"trả tiền",unit:"Unit 12",ex:"He paid the bill last night."},
+{w:"say",ipa:"/seɪ/",vi:"nói",unit:"Unit 12",ex:"She said hello to me yesterday."},
+{w:"sell",ipa:"/sel/",vi:"bán",unit:"Unit 12",ex:"They sold their house last week."},
+{w:"send",ipa:"/send/",vi:"gửi",unit:"Unit 12",ex:"She sent him a message last night."},
+{w:"spend",ipa:"/spend/",vi:"dành (thời gian / tiền)",unit:"Unit 12",ex:"They spent 2 hours at the mall."},
+{w:"take",ipa:"/teɪk/",vi:"cầm / mang",unit:"Unit 12",ex:"She took a photo last week."},
+{w:"tell",ipa:"/tel/",vi:"kể / bảo",unit:"Unit 12",ex:"He told me a funny story."},
+{w:"win",ipa:"/wɪn/",vi:"chiến thắng",unit:"Unit 12",ex:"They won the contest last Sunday."},
+{w:"hour",ipa:"/ˈaʊə(r)/",vi:"giờ",unit:"Unit 12",ex:"The class began 2 hours ago."},
+{w:"story",ipa:"/ˈstɔːri/",vi:"câu chuyện",unit:"Unit 12",ex:"He told me a great story."},
+{w:"vase",ipa:"/vɑːz/",vi:"cái bình",unit:"Unit 12",ex:"The boy broke the vase last night."},
+{w:"movie",ipa:"/ˈmuːvi/",vi:"bộ phim",unit:"Unit 12",ex:"They saw a movie last night."},
+
+// ── Unit 13: Quá khứ đơn phủ định và nghi vấn ──
+{w:"bill",ipa:"/bɪl/",vi:"hoá đơn",unit:"Unit 13",ex:"My brother didn't pay the bill last night."},
+{w:"suit",ipa:"/suːt/",vi:"bộ com lê",unit:"Unit 13",ex:"Did he wear his new suit yesterday?"},
+{w:"factory",ipa:"/ˈfæktəri/",vi:"nhà máy",unit:"Unit 13",ex:"My father didn't work at this factory in 2013."},
+{w:"contest",ipa:"/ˈkɒntest/",vi:"cuộc thi",unit:"Unit 13",ex:"My friend didn't win the contest."},
+{w:"cold",ipa:"/kəʊld/",vi:"lạnh",unit:"Unit 13",ex:"Was it cold last year?"},
+{w:"fresh",ipa:"/freʃ/",vi:"tươi / mới",unit:"Unit 13",ex:"My mother didn't buy fresh fruits yesterday."},
+{w:"abroad",ipa:"/əˈbrɔːd/",vi:"nước ngoài",unit:"Unit 13",ex:"Did your family travel abroad last summer?"},
 ];
 </script>
 
