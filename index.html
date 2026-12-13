@@ -1932,7 +1932,7 @@ let syncInterval=null,followerSyncInt=null,autoAdvanceTimer=null;
 let quizRunning=false;
 let _roomListener=null; // Firebase listener hiện tại
 
-const TYPE_LABEL={vocab:'📖 Từ vựng',theory:'📐 Lý thuyết',apply:'✏️ Vận dụng',hard:'🔥 Nâng cao',transform:'🔄 Chuyển câu',fillin:'✍️ Điền từ',ipa:'🔊 Phát âm'};
+const TYPE_LABEL={vocab:'Tư vựng',theory:'Ly thuyet',apply:'Van dung',hard:'Nang cao',transform:'Chuyen cau',fillin:'Dien tu',ipa:'Phat am'};
 const TYPE_CLASS={vocab:'type-vocab',theory:'type-theory',apply:'type-apply',hard:'type-hard',transform:'type-transform',fillin:'type-fillin',ipa:'type-ipa'};
 
 function selectMode(n,el){
@@ -2602,17 +2602,26 @@ function speakQuizWord(word, btn){
   const voices = window.speechSynthesis.getVoices();
   const enGB = voices.find(v => v.lang === 'en-GB') || voices.find(v => v.lang.startsWith('en'));
   if(enGB) utter.voice = enGB;
-  // Tìm nút hiện tại trong DOM nếu không truyền vào
   const speakBtn = btn || document.querySelector('.quiz-speak-btn');
   if(speakBtn) speakBtn.classList.add('speaking');
   utter.onend  = () => { if(speakBtn) speakBtn.classList.remove('speaking'); };
   utter.onerror= () => { if(speakBtn) speakBtn.classList.remove('speaking'); };
   window.speechSynthesis.speak(utter);
-} // dừng nếu đang phát
+}
 
+// Phát âm từ trên flashcard
+function speakWord(){
+  if(!fcList.length) return;
+  if(!window.speechSynthesis){
+    alert('Trinh duyet khong ho tro phat am. Hay dung Chrome/Edge.');
+    return;
+  }
+  const word = fcList[fcIdx].w;
+  window.speechSynthesis.cancel();
   const utter = new SpeechSynthesisUtterance(word);
-  utter.lang = 'en-GB';   // giọng Anh Anh, fallback sang en-US
-  utter.rate = 0.88;       // chậm hơn chút để học sinh nghe rõ
+  utter.lang = 'en-GB';
+  utter.rate = 0.88;
+  utter.pitch = 1;
   utter.pitch = 1;
 
   // Chọn giọng en-GB nếu có
