@@ -808,7 +808,7 @@ input[type=text]::placeholder{color:var(--text-dim);}
 <div id="lobby" class="screen active">
   <div class="logo">🇬🇧</div>
   <h1>English Grammar Quiz<br><span>Units 1 – 13</span></h1>
-  <p class="subtitle">Luyện từ vựng · Ngữ pháp · Vận dụng · 30s/câu · Chọn Unit để ôn riêng hoặc "Tất cả" để ôn tổng hợp</p>
+  <p class="subtitle">Luyện từ vựng · Ngữ pháp · Vận dụng · 30s/câu<br>💡 Chọn nhiều Unit cùng lúc để tạo bài test tổng hợp</p>
 
   <div class="card">
     <div class="sec-label">Tên của bạn</div>
@@ -1932,17 +1932,18 @@ function shuffle(arr){
 }
 
 function pickBalanced(n){
-  // Lọc câu hỏi theo Unit trước
+  // Lọc câu hỏi theo các Units đã chọn
   let pool = QUESTIONS;
-  if(selectedUnitFilter !== 'all'){
-    pool = QUESTIONS.filter(q => q.unit === selectedUnitFilter);
+  if(selectedUnits.length > 0){
+    pool = QUESTIONS.filter(q => selectedUnits.includes(q.unit));
     if(pool.length === 0){
-      alert(`Không có câu hỏi nào cho ${selectedUnitFilter}!`);
+      alert(`Không có câu hỏi nào cho các unit đã chọn!`);
       return [];
     }
     // Nếu số câu yêu cầu lớn hơn số câu có sẵn, giới hạn lại
     if(n > pool.length){
-      alert(`${selectedUnitFilter} chỉ có ${pool.length} câu. Sẽ lấy tất cả.`);
+      const unitList=selectedUnits.length>3 ? `${selectedUnits.length} units` : selectedUnits.join(', ');
+      alert(`Các unit đã chọn chỉ có ${pool.length} câu. Sẽ lấy tất cả.`);
       n = pool.length;
     }
   }
@@ -1983,7 +1984,7 @@ function pickBalanced(n){
 // ═══════════════════════════════════════════════════════════════
 const LS_KEY='eq_room_'; // giữ cho solo fallback
 let myName='',myRoom='',isHost=false,selectedCount=30;
-let selectedUnitFilter='all'; // Bộ lọc Unit
+let selectedUnits=[]; // Danh sách các Unit đã chọn (multi-select)
 let questions=[],currentQ=0,scores={};
 let answered=false,timerInterval=null,timeLeft=30;
 let syncInterval=null,followerSyncInt=null,autoAdvanceTimer=null;
@@ -2000,19 +2001,42 @@ function selectMode(n,el){
 }
 
 function selectUnitFilter(unit,el){
-  selectedUnitFilter=unit;
-  document.querySelectorAll('.uq-btn').forEach(c=>c.classList.remove('active'));
-  el.classList.add('active');
+  // Multi-select: toggle unit in/out of selectedUnits array
+  if(unit==='all'){
+    // "Tất cả" = clear selection
+    selectedUnits=[];
+    document.querySelectorAll('.uq-btn').forEach(c=>c.classList.remove('active'));
+    el.classList.add('active');
+  } else {
+    // Toggle unit
+    const idx=selectedUnits.indexOf(unit);
+    if(idx>=0){
+      // Đã chọn -> bỏ chọn
+      selectedUnits.splice(idx,1);
+      el.classList.remove('active');
+    } else {
+      // Chưa chọn -> thêm vào
+      selectedUnits.push(unit);
+      el.classList.add('active');
+      // Bỏ "Tất cả" nếu đang chọn
+      document.querySelector('.uq-btn.active[onclick*="\'all\'"]')?.classList.remove('active');
+    }
+    // Nếu không chọn gì, tự động chọn lại "Tất cả"
+    if(selectedUnits.length===0){
+      document.querySelector('.uq-btn[onclick*="\'all\'"]')?.classList.add('active');
+    }
+  }
   
   // Hiển thị thông tin số lượng câu hỏi
   const info=document.getElementById('unit-filter-info');
-  if(unit==='all'){
+  if(selectedUnits.length===0){
     info.textContent=`Tất cả ${QUESTIONS.length} câu hỏi`;
   } else {
-    const count=QUESTIONS.filter(q=>q.unit===unit).length;
-    info.textContent=`${count} câu hỏi từ ${unit}`;
-    if(count===0){
-      info.textContent=`⚠️ Chưa có câu hỏi cho ${unit}`;
+    const pool=QUESTIONS.filter(q=>selectedUnits.includes(q.unit));
+    const unitList=selectedUnits.length>3 ? `${selectedUnits.length} units` : selectedUnits.join(', ');
+    info.textContent=`${pool.length} câu từ: ${unitList}`;
+    if(pool.length===0){
+      info.textContent=`⚠️ Không có câu hỏi cho các unit đã chọn`;
     }
   }
 }
