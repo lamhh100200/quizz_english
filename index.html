@@ -729,7 +729,35 @@ input[type=text]::placeholder{color:var(--text-dim);}
 .sound-toggle:active{transform:scale(.88);}
 .sound-toggle:hover{background:rgba(37,99,235,0.3);box-shadow:0 4px 20px rgba(37,99,235,0.4);}
 
-/* ── PROGRESS BAR TOP ── */
+/* ── EXPORT BUTTON ── */
+.export-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:11px 20px;border-radius:var(--radius);border:none;
+  font-size:.95rem;font-weight:700;cursor:pointer;font-family:var(--font-body);
+  background:linear-gradient(135deg,#16A34A,#15803D);
+  color:#fff;min-height:46px;
+  box-shadow:0 4px 14px rgba(22,163,74,0.35);
+  transition:opacity .15s,transform .1s;touch-action:manipulation;
+}
+.export-btn:hover{box-shadow:0 6px 20px rgba(22,163,74,0.5);transform:translateY(-1px);}
+.export-btn:active{transform:scale(.96);opacity:.85;}
+
+/* ── WRONG ANSWER CARD ── */
+.wrong-card{
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.08);
+  border-left:3px solid var(--danger);
+  border-radius:var(--radius);
+  padding:12px 14px;
+  display:flex;flex-direction:column;gap:6px;
+  animation:optIn .25s cubic-bezier(0.16,1,0.3,1) both;
+}
+.wrong-card .wc-q{font-size:.88rem;color:var(--text);font-weight:500;line-height:1.5;}
+.wrong-card .wc-yours{font-size:.82rem;color:#fca5a5;}
+.wrong-card .wc-correct{font-size:.82rem;color:#86efac;font-weight:700;}
+.wrong-card .wc-exp{font-size:.8rem;color:var(--text-muted);line-height:1.5;font-style:italic;}
+.wrong-card .wc-meta{display:flex;gap:6px;flex-wrap:wrap;}
+.wrong-card .wc-badge{font-size:.7rem;background:rgba(255,255,255,0.08);padding:2px 7px;border-radius:4px;color:var(--text-muted);}
 .progress-track{height:3px;background:rgba(255,255,255,0.07);border-radius:999px;overflow:hidden;margin-bottom:4px;}
 .progress-fill{height:3px;border-radius:999px;background:linear-gradient(90deg,var(--primary-light),var(--secondary-light));transition:width .3s ease;}
 
@@ -925,6 +953,16 @@ input[type=text]::placeholder{color:var(--text-dim);}
     <thead><tr><th>#</th><th>Tên</th><th>Điểm</th><th>Đúng</th></tr></thead>
     <tbody id="result-tbody"></tbody>
   </table>
+
+  <!-- Câu sai -->
+  <div id="quiz-wrong-section" style="margin-top:20px;width:100%;max-width:620px;display:none;">
+    <div class="sec-label" id="quiz-wrong-label">📌 Câu làm sai</div>
+    <div id="quiz-wrong-list" style="display:flex;flex-direction:column;gap:6px;max-height:400px;overflow-y:auto;padding-right:4px;"></div>
+    <button class="export-btn" onclick="exportQuizWrong()" style="margin-top:12px;">
+      📥 Xuất file Excel (.xlsx)
+    </button>
+  </div>
+
   <div style="display:flex;gap:10px;margin-top:18px;flex-wrap:wrap;justify-content:center;">
     <button class="btn btn-primary" onclick="restartQuiz()">🔄 Chơi lại</button>
     <button class="btn btn-glass" onclick="showScreen('lobby')">🏠 Về trang chủ</button>
@@ -1022,6 +1060,7 @@ input[type=text]::placeholder{color:var(--text-dim);}
   </div>
   <div style="display:flex;gap:10px;margin-top:20px;flex-wrap:wrap;justify-content:center;">
     <button class="btn btn-primary" onclick="retestVocab()">🔄 Test lại</button>
+    <button class="export-btn" onclick="exportVocabWrong()">📥 Xuất Excel</button>
     <button class="btn btn-glass" onclick="showScreen('vocab-screen')">📖 Ôn Flashcard</button>
     <button class="btn btn-glass" onclick="showScreen('lobby')">🏠 Trang chủ</button>
   </div>
@@ -1058,6 +1097,9 @@ window._fbOnValue = onValue;
 window._fbOff    = off;
 window._fbReady  = true;
 </script>
+
+<!-- SheetJS for XLSX export -->
+<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
 
 <script>
 // ═══════════════════════════════════════════════════════════════
@@ -1989,6 +2031,7 @@ let questions=[],currentQ=0,scores={};
 let answered=false,timerInterval=null,timeLeft=30;
 let syncInterval=null,followerSyncInt=null,autoAdvanceTimer=null;
 let quizRunning=false;
+let quizWrong=[]; // lưu câu sai trong quiz chính
 let _roomListener=null; // Firebase listener hiện tại
 
 const TYPE_LABEL={vocab:'Tư vựng',theory:'Ly thuyet',apply:'Van dung',hard:'Nang cao',transform:'Chuyen cau',fillin:'Dien tu',ipa:'Phat am'};
@@ -2079,6 +2122,7 @@ function playSolo(){
   const name=document.getElementById('nameInput').value.trim()||'Bạn';
   myName=name;myRoom='';isHost=false;
   scores={};scores[myName]={pts:0,correct:0,wrong:0};
+  quizWrong=[];
   questions=pickBalanced(selectedCount);currentQ=0;quizRunning=true;
   ensureBgStarted();
   showScreen('quiz-screen');renderQuestion();
@@ -2368,7 +2412,17 @@ function selectAnswer(idx){
   const pts=ok?(500+spd):0;
   if(!scores[myName]) scores[myName]={pts:0,correct:0,wrong:0};
   scores[myName].pts+=pts;
-  if(ok) scores[myName].correct++;else scores[myName].wrong++;
+  if(ok) scores[myName].correct++;
+  else {
+    scores[myName].wrong++;
+    // Ghi câu sai (chỉ solo)
+    if(!myRoom) quizWrong.push({
+      q: q.q, unit: q.unit, type: q.type,
+      yourAnswer: q.opts[idx],
+      correctAnswer: q.opts[q.ans],
+      exp: q.exp
+    });
+  }
   document.querySelectorAll('.option-btn').forEach((b,i)=>{
     b.disabled=true;
     if(i===idx) b.classList.add('selected');
@@ -2478,7 +2532,16 @@ function revealAnswer(myChoiceIdx){
 function timeUp(){
   if(!myRoom){
     if(answered) return;
-    answered=true;revealAnswer(null);return;
+    answered=true;
+    // Ghi câu sai do hết giờ
+    const q=questions[currentQ];
+    if(q && !myRoom) quizWrong.push({
+      q: q.q, unit: q.unit, type: q.type,
+      yourAnswer: '⏰ Hết giờ',
+      correctAnswer: q.opts[q.ans],
+      exp: q.exp
+    });
+    revealAnswer(null);return;
   }
   if(isHost){
     if(!answered){answered=true;}
@@ -2596,6 +2659,8 @@ function showResults(){
       tr.innerHTML=`<td>${i+1}</td><td>${p.name}</td><td>${p.pts}</td><td>${p.correct||0}/${total}</td>`;
       tbody.appendChild(tr);
     });
+    // Render câu sai (chỉ solo)
+    renderQuizWrongList();
     showScreen('results-screen');
   };
   if(myRoom){
@@ -2609,7 +2674,7 @@ function restartQuiz(){
   clearInterval(timerInterval);clearInterval(followerSyncInt);
   clearInterval(syncInterval);clearTimeout(autoAdvanceTimer);
   stopListenRoom();
-  scores={};currentQ=0;quizRunning=false;bgStarted=false;
+  scores={};currentQ=0;quizRunning=false;bgStarted=false;quizWrong=[];
   if(!myRoom){
     scores[myName]={pts:0,correct:0,wrong:0};
     questions=pickBalanced(selectedCount);quizRunning=true;
@@ -2624,6 +2689,117 @@ function restartQuiz(){
     startLobbyListener();
   }
   showScreen('lobby');
+}
+
+// ═══════════════════════════════════════════════════════════════
+//  WRONG ANSWERS & EXPORT
+// ═══════════════════════════════════════════════════════════════
+
+// Strip HTML tags để lấy text thuần cho export
+function stripHtml(s){ return s ? s.replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&em;/g,'').replace(/"/g,'"').trim() : ''; }
+
+// --- QUIZ CHÍNH ---
+function renderQuizWrongList(){
+  const section = document.getElementById('quiz-wrong-section');
+  const list = document.getElementById('quiz-wrong-list');
+  const label = document.getElementById('quiz-wrong-label');
+  if(!section||!list) return;
+
+  if(!quizWrong.length){
+    section.style.display='none';
+    return;
+  }
+  section.style.display='block';
+  label.textContent = `📌 ${quizWrong.length} câu làm sai`;
+  list.innerHTML='';
+
+  // Header row
+  const hdr = document.createElement('div');
+  hdr.style.cssText='display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px;padding:6px 12px;font-size:.72rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.05em;';
+  hdr.innerHTML='<span>Câu hỏi</span><span style="color:#fca5a5">❌ Bạn chọn</span><span style="color:#86efac">✓ Đáp án đúng</span>';
+  list.appendChild(hdr);
+
+  quizWrong.forEach((item, i) => {
+    const card = document.createElement('div');
+    card.className = 'wrong-card';
+    card.style.animationDelay = (i*0.04)+'s';
+    card.innerHTML = `
+      <div class="wc-meta">
+        <span class="wc-badge">${item.unit}</span>
+        <span class="wc-badge">${item.type}</span>
+      </div>
+      <div class="wc-q">${item.q}</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:2px;">
+        <div class="wc-yours">❌ ${item.yourAnswer}</div>
+        <div class="wc-correct">✓ ${item.correctAnswer}</div>
+      </div>
+      <div class="wc-exp">${item.exp}</div>`;
+    list.appendChild(card);
+  });
+}
+
+function exportQuizWrong(){
+  if(!quizWrong.length){ alert('Không có câu sai để xuất!'); return; }
+  if(typeof XLSX === 'undefined'){ alert('Thư viện xuất Excel chưa tải xong, thử lại sau!'); return; }
+
+  const rows = [['STT','Unit','Loại câu','Câu hỏi','Bạn chọn','Đáp án đúng','Giải thích']];
+  quizWrong.forEach((item, i) => {
+    rows.push([
+      i+1,
+      item.unit,
+      item.type,
+      stripHtml(item.q),
+      stripHtml(item.yourAnswer),
+      stripHtml(item.correctAnswer),
+      stripHtml(item.exp)
+    ]);
+  });
+
+  const ws = XLSX.utils.aoa_to_sheet(rows);
+  // Độ rộng cột
+  ws['!cols'] = [{wch:5},{wch:12},{wch:12},{wch:60},{wch:30},{wch:30},{wch:60}];
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, ws, 'Câu sai');
+
+  const date = new Date().toISOString().slice(0,10);
+  XLSX.writeFile(wb, `cau_sai_quiz_${date}.xlsx`);
+}
+
+// --- VOCAB TEST ---
+function exportVocabWrong(){
+  if(!vtWrong||!vtWrong.length){ alert('Không có câu sai để xuất!'); return; }
+  if(typeof XLSX === 'undefined'){ alert('Thư viện xuất Excel chưa tải xong, thử lại sau!'); return; }
+
+  // Dedup
+  const seen = new Set();
+  const unique = vtWrong.filter(item => {
+    const key = item.v.w+'|'+item.type;
+    if(seen.has(key)) return false;
+    seen.add(key); return true;
+  });
+
+  const rows = [['STT','Từ','IPA','Nghĩa tiếng Việt','Loại câu','Bạn chọn','Đáp án đúng','Ví dụ','Unit']];
+  unique.forEach((item, i) => {
+    rows.push([
+      i+1,
+      item.v.w,
+      item.v.ipa,
+      item.v.vi,
+      item.type,
+      stripHtml(item.yourAnswer||''),
+      stripHtml(item.correctAnswer||''),
+      item.v.ex,
+      item.v.unit
+    ]);
+  });
+
+  const ws = XLSX.utils.aoa_to_sheet(rows);
+  ws['!cols'] = [{wch:5},{wch:20},{wch:20},{wch:25},{wch:12},{wch:25},{wch:25},{wch:40},{wch:10}];
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, ws, 'Tu vung sai');
+
+  const date = new Date().toISOString().slice(0,10);
+  XLSX.writeFile(wb, `tu_vung_sai_${date}.xlsx`);
 }
 
 function showScreen(id){
