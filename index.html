@@ -353,6 +353,46 @@ input[type=text]::placeholder{color:var(--text-dim);}
 @keyframes slideDown{from{opacity:0;transform:translateY(-6px);}to{opacity:1;transform:translateY(0);}}
 .explanation-box strong{color:#A5B4FC;}
 
+/* ── ESSAY INPUT ── */
+.essay-wrap{margin-bottom:12px;}
+.essay-label{font-size:.82rem;color:var(--text-muted);margin-bottom:6px;font-weight:600;}
+.essay-input{
+  width:100%;padding:13px 15px;
+  border-radius:var(--radius);
+  border:1.5px solid rgba(255,255,255,0.12);
+  background:rgba(255,255,255,0.06);
+  color:var(--text);font-size:1rem;font-family:var(--font-body);font-weight:500;
+  outline:none;resize:none;
+  transition:border-color .2s,background .2s,box-shadow .2s;
+  -webkit-appearance:none;min-height:52px;
+}
+.essay-input:focus{
+  border-color:var(--primary-light);
+  background:rgba(37,99,235,0.08);
+  box-shadow:0 0 0 3px rgba(37,99,235,0.18);
+}
+.essay-input.correct-ans{border-color:var(--success-light);background:rgba(22,163,74,.12);}
+.essay-input.wrong-ans{border-color:var(--danger);background:rgba(220,38,38,.12);}
+.essay-submit{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  padding:11px 20px;border-radius:var(--radius);border:none;
+  font-size:.95rem;font-weight:700;cursor:pointer;font-family:var(--font-body);
+  background:linear-gradient(135deg,var(--primary),var(--primary-dark));
+  color:#fff;width:100%;margin-top:8px;min-height:46px;
+  box-shadow:0 4px 14px rgba(37,99,235,0.35);
+  transition:opacity .15s,transform .1s;touch-action:manipulation;
+}
+.essay-submit:active{transform:scale(.96);opacity:.85;}
+.essay-submit:disabled{background:rgba(255,255,255,0.1);box-shadow:none;cursor:default;color:var(--text-muted);}
+.essay-answer-reveal{
+  background:rgba(99,102,241,.08);border:1px solid rgba(129,140,248,.25);
+  border-radius:var(--radius);padding:12px 15px;font-size:.88rem;
+  line-height:1.65;display:none;margin-top:8px;word-break:break-word;
+}
+.essay-answer-reveal.show{display:block;animation:slideDown .22s ease-out;}
+.type-transform{color:#FCD34D;}
+.type-fillin{color:#6EE7B7;}
+
 /* ── SCORE FLASH ── */
 .score-flash{
   text-align:center;font-size:1rem;height:30px;
@@ -1402,6 +1442,169 @@ const QUESTIONS = [
 {unit:"Mixed",type:"vocab",q:"<em>\"Sofa\"</em> nghĩa là gì?",opts:["cái bàn","cái ghế thường","ghế sô pha","tủ quần áo"],ans:2,exp:"<strong>Sofa</strong> /ˈsəʊfə/ = ghế sô pha (ghế dài mềm)."},
 {unit:"Mixed",type:"theory",q:"Phân biệt <em>\"in / on / at\"</em> – cái nào dùng cho ĐỊA ĐIỂM NHỎ CỤ THỂ?",opts:["in","on","at","by"],ans:2,exp:"<strong>'at'</strong> dùng cho địa điểm nhỏ cụ thể: at school, at home, at work, at the airport."},
 {unit:"Mixed",type:"apply",q:"Điền vào chỗ trống: <em>\"When is the English class? – It's _____ noon.\"</em>",opts:["in","on","at","by"],ans:2,exp:"<strong>at noon</strong> – noon là thời điểm cụ thể → 'at'. Tương tự: at midnight, at lunchtime."},
+
+// ═══════════════════════════════════════════════════════════════
+//  UNITS 5–13
+// ═══════════════════════════════════════════════════════════════
+
+// ───────── UNIT 5 · Động từ thường ở hiện tại (khẳng định) ─────────
+{unit:"Unit 5",type:"theory",q:"Động từ chia thế nào với chủ ngữ <em>She / He / It</em> ở hiện tại đơn?",opts:["Giữ nguyên","Thêm s/es","Thêm ed","Thêm ing"],ans:1,exp:"<strong>She/He/It → V + s/es</strong>. VD: He plays, She watches, It goes."},
+{unit:"Unit 5",type:"theory",q:"Động từ <em>\"go\"</em> chia thế nào với chủ ngữ số ít?",opts:["go","goes","gos","going"],ans:1,exp:"<strong>go → goes</strong>. Tương tự: do → does, have → has."},
+{unit:"Unit 5",type:"theory",q:"Động từ tận cùng là <em>'ch'</em> thêm gì khi chia với He/She/It?",opts:["s","es","ies","ed"],ans:1,exp:"Động từ tận cùng <strong>ch, sh, x, s, o</strong> → thêm <strong>es</strong>. VD: watch → watches."},
+{unit:"Unit 5",type:"theory",q:"Động từ <em>\"study\"</em> chia thế nào với She?",opts:["studys","studies","studyes","study"],ans:1,exp:"<strong>study → studies</strong>. Tận cùng 'y' trước phụ âm → đổi y→i rồi thêm es."},
+{unit:"Unit 5",type:"apply",q:"Điền đúng: <em>\"She _____ football every day.\"</em>",opts:["play","plays","played","playing"],ans:1,exp:"<strong>plays</strong> – She → V+s. play → plays."},
+{unit:"Unit 5",type:"apply",q:"Điền đúng: <em>\"They _____ to school by bus.\"</em>",opts:["goes","go","going","went"],ans:1,exp:"<strong>go</strong> – They → giữ nguyên."},
+{unit:"Unit 5",type:"apply",q:"Điền đúng: <em>\"He _____ two brothers.\"</em>",opts:["have","has","haves","having"],ans:1,exp:"<strong>has</strong> – He → have trở thành has (bất quy tắc)."},
+{unit:"Unit 5",type:"apply",q:"Điền đúng: <em>\"My sister _____ at university.\"</em>",opts:["study","studys","studies","studying"],ans:2,exp:"<strong>studies</strong> – My sister (số ít) → study → studies."},
+{unit:"Unit 5",type:"apply",q:"Điền đúng: <em>\"Jane _____ homework after lunchtime.\"</em>",opts:["do","does","did","doing"],ans:1,exp:"<strong>does</strong> – Jane (số ít) → do → does."},
+{unit:"Unit 5",type:"hard",q:"Câu nào ĐÚNG?",opts:["He go to school by bike.","She plays the guitar.","They plays chess.","My son have a dog."],ans:1,exp:"<strong>She plays the guitar.</strong> – She → plays. go/have sai ngôi, They → play."},
+{unit:"Unit 5",type:"hard",q:"Câu nào SAI ngữ pháp?",opts:["He watches TV at night.","She likes candy.","They goes to the gym.","My son rides his bike."],ans:2,exp:"<strong>They goes</strong> sai – They → go (giữ nguyên)."},
+
+// Unit 5 · tự luận
+{unit:"Unit 5",type:"fillin",q:"Cho dạng đúng của động từ: <em>\"Our son _____ (ride) his bike to school.\"</em>",ans:["rides"],exp:"<strong>rides</strong> – Our son (số ít) → ride + s."},
+{unit:"Unit 5",type:"fillin",q:"Cho dạng đúng: <em>\"My daughter _____ (play) badminton in the afternoon.\"</em>",ans:["plays"],exp:"<strong>plays</strong> – My daughter (số ít) → play + s."},
+{unit:"Unit 5",type:"fillin",q:"Cho dạng đúng: <em>\"Her sister _____ (enjoy) singing.\"</em>",ans:["enjoys"],exp:"<strong>enjoys</strong> – Her sister (số ít) → enjoy + s."},
+{unit:"Unit 5",type:"fillin",q:"Cho dạng đúng: <em>\"Tuan _____ (travel) to work by bus.\"</em>",ans:["travels"],exp:"<strong>travels</strong> – Tuan (số ít) → travel + s."},
+
+// ───────── UNIT 6 · Thể phủ định ─────────
+{unit:"Unit 6",type:"theory",q:"Phủ định với chủ ngữ <em>She / He / It</em> dùng trợ động từ nào?",opts:["do not","does not","did not","am not"],ans:1,exp:"<strong>does not (doesn't)</strong> – She/He/It → doesn't + V giữ nguyên."},
+{unit:"Unit 6",type:"theory",q:"Sau <em>\"doesn't\"</em>, động từ chia thế nào?",opts:["V+s/es","V+ed","V giữ nguyên","V+ing"],ans:2,exp:"Sau doesn't, động từ <strong>giữ nguyên</strong>. VD: He doesn't work (không phải works)."},
+{unit:"Unit 6",type:"apply",q:"Điền đúng: <em>\"John _____ like swimming.\"</em>",opts:["don't","doesn't","didn't","isn't"],ans:1,exp:"<strong>doesn't</strong> – John (số ít) → doesn't."},
+{unit:"Unit 6",type:"apply",q:"Điền đúng: <em>\"They _____ drive to work.\"</em>",opts:["doesn't","don't","didn't","aren't"],ans:1,exp:"<strong>don't</strong> – They → don't."},
+{unit:"Unit 6",type:"apply",q:"Câu nào ĐÚNG?",opts:["His daughter doesn't works.","His daughter doesn't work.","His daughter don't work.","His daughter do not works."],ans:1,exp:"<strong>doesn't work</strong> – số ít dùng doesn't, động từ giữ nguyên."},
+{unit:"Unit 6",type:"apply",q:"Điền đúng: <em>\"My father _____ these plants.\"</em>",opts:["doesn't waters","doesn't water","don't waters","do not watering"],ans:1,exp:"<strong>doesn't water</strong> – My father (số ít) → doesn't + V giữ nguyên."},
+{unit:"Unit 6",type:"hard",q:"Câu nào SAI?",opts:["I don't eat meat.","She doesn't work.","They doesn't jog.","He doesn't have free time."],ans:2,exp:"<strong>They doesn't</strong> sai – They → don't."},
+
+// Unit 6 · tự luận
+{unit:"Unit 6",type:"transform",q:"Chuyển sang thể <strong>phủ định</strong> (dùng dạng viết tắt):<br><em>\"My mother buys food at the supermarket.\"</em>",ans:["My mother doesn't buy food at the supermarket."],exp:"<strong>My mother doesn't buy food at the supermarket.</strong> – số ít → doesn't, động từ giữ nguyên."},
+{unit:"Unit 6",type:"transform",q:"Chuyển sang thể <strong>phủ định</strong>:<br><em>\"Trung likes ice cream.\"</em>",ans:["Trung doesn't like ice cream."],exp:"<strong>Trung doesn't like ice cream.</strong>"},
+{unit:"Unit 6",type:"transform",q:"Chuyển sang thể <strong>phủ định</strong>:<br><em>\"They work at this hospital.\"</em>",ans:["They don't work at this hospital."],exp:"<strong>They don't work at this hospital.</strong>"},
+{unit:"Unit 6",type:"transform",q:"Chuyển sang thể <strong>phủ định</strong>:<br><em>\"I go to the gym.\"</em>",ans:["I don't go to the gym."],exp:"<strong>I don't go to the gym.</strong>"},
+
+// ───────── UNIT 7 · Thể nghi vấn ─────────
+{unit:"Unit 7",type:"theory",q:"Cấu trúc nghi vấn với động từ thường ở hiện tại?",opts:["Do/Does + S + V-ing?","Do/Does + S + V giữ nguyên?","S + do/does?","S + V + do/does?"],ans:1,exp:"<strong>Do/Does + S + V giữ nguyên?</strong> VD: Does he like cooking?"},
+{unit:"Unit 7",type:"theory",q:"Trả lời Yes cho <em>\"Does he play football?\"</em>",opts:["Yes, he do.","Yes, he does.","Yes, he plays.","Yes, does he."],ans:1,exp:"<strong>Yes, he does.</strong> – Trả lời Yes không rút gọn."},
+{unit:"Unit 7",type:"theory",q:"Trả lời No cho <em>\"Do you phone your father?\"</em>",opts:["No, I do.","No, I don't.","No, I does not.","No, don't I."],ans:1,exp:"<strong>No, I don't.</strong>"},
+{unit:"Unit 7",type:"apply",q:"Điền đúng: <em>\"_____ he live with his parents?\"</em>",opts:["Do","Does","Did","Is"],ans:1,exp:"<strong>Does</strong> – he (số ít) → Does."},
+{unit:"Unit 7",type:"apply",q:"Điền đúng: <em>\"Does David _____ this shirt?\"</em>",opts:["wears","wearing","wore","wear"],ans:3,exp:"<strong>wear</strong> – Sau Does, động từ giữ nguyên."},
+{unit:"Unit 7",type:"apply",q:"Điền đúng: <em>\"Do you feed the cats? – No, I _____.\"</em>",opts:["do","does","don't","doesn't"],ans:2,exp:"<strong>don't</strong> – Trả lời No: No, I don't."},
+{unit:"Unit 7",type:"hard",q:"Câu nào ĐÚNG?",opts:["Does she wants a pie?","Do she want a pie?","Does she want a pie?","Does she wanting a pie?"],ans:2,exp:"<strong>Does she want a pie?</strong> – số ít → Does, động từ giữ nguyên."},
+
+// Unit 7 · tự luận
+{unit:"Unit 7",type:"transform",q:"Chuyển sang thể <strong>nghi vấn</strong>:<br><em>\"His father cleans the window.\"</em>",ans:["Does his father clean the window?"],exp:"<strong>Does his father clean the window?</strong> – số ít → Does, V giữ nguyên."},
+{unit:"Unit 7",type:"transform",q:"Chuyển sang thể <strong>nghi vấn</strong>:<br><em>\"They rent a flat.\"</em>",ans:["Do they rent a flat?"],exp:"<strong>Do they rent a flat?</strong>"},
+{unit:"Unit 7",type:"transform",q:"Chuyển sang thể <strong>nghi vấn</strong>:<br><em>\"She wants an apple pie.\"</em>",ans:["Does she want an apple pie?"],exp:"<strong>Does she want an apple pie?</strong>"},
+{unit:"Unit 7",type:"transform",q:"Chuyển sang thể <strong>nghi vấn</strong>:<br><em>\"Nam likes eating fruits.\"</em>",ans:["Does Nam like eating fruits?"],exp:"<strong>Does Nam like eating fruits?</strong>"},
+
+// ───────── UNIT 8 · Thì hiện tại đơn tổng hợp ─────────
+{unit:"Unit 8",type:"theory",q:"Dấu hiệu nào nhận biết thì hiện tại đơn?",opts:["now, at the moment","yesterday, last week","every day, always, usually","tomorrow, next week"],ans:2,exp:"<strong>every day, always, usually, often, sometimes, hardly, never</strong> là dấu hiệu của thì hiện tại đơn."},
+{unit:"Unit 8",type:"theory",q:"Trạng từ chỉ tần suất đứng ở đâu trong câu có động từ thường?",opts:["Đầu câu","Sau chủ ngữ, trước động từ","Cuối câu","Sau động từ"],ans:1,exp:"<strong>Trước động từ thường</strong>: I never watch cartoons. Nhưng đứng sau to be: He is always late."},
+{unit:"Unit 8",type:"theory",q:"Thì hiện tại đơn dùng để diễn tả điều gì?",opts:["Hành động đang xảy ra","Hành động trong quá khứ","Thói quen, sự thật hiển nhiên","Hành động trong tương lai"],ans:2,exp:"HTĐ diễn tả <strong>thói quen, sự thật hiển nhiên, lịch trình</strong>. VD: The Sun rises in the East."},
+{unit:"Unit 8",type:"apply",q:"Điền đúng: <em>\"Water _____ at 100°C.\"</em>",opts:["boil","boils","boiled","boiling"],ans:1,exp:"<strong>boils</strong> – Water (số ít) → boil + s."},
+{unit:"Unit 8",type:"apply",q:"Điền đúng: <em>\"The Sun _____ in the West.\"</em>",opts:["set","sets","setted","setting"],ans:1,exp:"<strong>sets</strong> – The Sun (số ít) → set + s."},
+{unit:"Unit 8",type:"apply",q:"Điền đúng: <em>\"My son sometimes _____ his bedroom.\"</em>",opts:["tidy","tidys","tidies","tidied"],ans:2,exp:"<strong>tidies</strong> – số ít, tidy → tidies."},
+{unit:"Unit 8",type:"apply",q:"Điền đúng: <em>\"Do trees usually turn yellow in the autumn? – Yes, they _____.\"</em>",opts:["does","do","don't","doesn't"],ans:1,exp:"<strong>Yes, they do.</strong> – Trả lời Yes."},
+{unit:"Unit 8",type:"hard",q:"Câu nào ĐÚNG?",opts:["He is usually late.","He usually is late.","He is late usually.","Usually he late is."],ans:0,exp:"<strong>He is usually late.</strong> – Trạng từ chỉ tần suất đứng SAU to be."},
+{unit:"Unit 8",type:"hard",q:"Câu nào dùng thì hiện tại đơn ĐÚNG ngữ cảnh?",opts:["The bus is leaving at 5.30 every day.","The bus leaves at 5.30 every day.","The bus left at 5.30 every day.","The bus will leave at 5.30 every day."],ans:1,exp:"<strong>The bus leaves at 5.30 every day.</strong> – Lịch trình ấn định → HTĐ."},
+
+// Unit 8 · tự luận
+{unit:"Unit 8",type:"fillin",q:"Cho dạng đúng: <em>\"The train _____ (leave) at 4.30.\"</em>",ans:["leaves"],exp:"<strong>leaves</strong> – The train (số ít) → leave + s."},
+{unit:"Unit 8",type:"fillin",q:"Cho dạng đúng: <em>\"My brother-in-law _____ (not/work) at a bank.\"</em>",ans:["doesn't work"],exp:"<strong>doesn't work</strong> – số ít, phủ định."},
+
+// ───────── UNIT 9 · Từ loại ─────────
+{unit:"Unit 9",type:"theory",q:"Từ nào là DANH TỪ?",opts:["quickly","beautiful","happiness","carefully"],ans:2,exp:"<strong>happiness</strong> – đuôi -ness là dấu hiệu danh từ. quickly/carefully là trạng từ, beautiful là tính từ."},
+{unit:"Unit 9",type:"theory",q:"Từ nào là TÍNH TỪ?",opts:["teacher","artist","beautiful","quickly"],ans:2,exp:"<strong>beautiful</strong> – đuôi -ful là dấu hiệu tính từ."},
+{unit:"Unit 9",type:"theory",q:"Từ nào là TRẠNG TỪ?",opts:["city","suitable","quickly","happiness"],ans:2,exp:"<strong>quickly</strong> – đuôi -ly là dấu hiệu trạng từ."},
+{unit:"Unit 9",type:"theory",q:"Vị trí của tính từ trong câu <em>\"She has a cute cat\"</em>?",opts:["Sau mạo từ, trước danh từ","Sau danh từ","Trước mạo từ","Sau động từ to be"],ans:0,exp:"<strong>Tính từ đứng sau mạo từ, trước danh từ</strong>: a <u>cute</u> cat."},
+{unit:"Unit 9",type:"theory",q:"Trạng từ bổ nghĩa cho gì trong câu?",opts:["Chủ ngữ","Danh từ","Động từ hoặc tính từ","Mạo từ"],ans:2,exp:"<strong>Trạng từ bổ nghĩa cho động từ hoặc tính từ</strong>. VD: He runs fast. The house is very big."},
+{unit:"Unit 9",type:"apply",q:"Chọn từ đúng: <em>\"He sings _____.\"</em>",opts:["beautiful","beautifully","beauty","beautify"],ans:1,exp:"<strong>beautifully</strong> – Sau động từ dùng trạng từ. beautiful → beautifully."},
+{unit:"Unit 9",type:"apply",q:"Chọn từ đúng: <em>\"She is a great _____.\"</em>",opts:["teach","teacher","teaching","taught"],ans:1,exp:"<strong>teacher</strong> – Sau mạo từ 'a' cần danh từ."},
+{unit:"Unit 9",type:"apply",q:"Chọn từ đúng: <em>\"My students are _____.\"</em>",opts:["friend","friendly","friendness","friendship"],ans:1,exp:"<strong>friendly</strong> – Sau to be cần tính từ. friendly = thân thiện."},
+{unit:"Unit 9",type:"apply",q:"Chọn từ đúng: <em>\"This homework is _____.\"</em>",opts:["easily","easyness","easy","easiness"],ans:2,exp:"<strong>easy</strong> – Sau to be cần tính từ."},
+{unit:"Unit 9",type:"hard",q:"Xác định từ loại của 'carefully' trong: <em>\"He drives carefully.\"</em>",opts:["Danh từ","Tính từ","Trạng từ","Động từ"],ans:2,exp:"<strong>Trạng từ</strong> – carefully bổ nghĩa cho động từ 'drives'. Đứng sau động từ thường."},
+{unit:"Unit 9",type:"hard",q:"Câu nào ĐÚNG?",opts:["She runs quick.","She runs quickly.","She runs quickness.","She runs quickful."],ans:1,exp:"<strong>She runs quickly.</strong> – Sau động từ cần trạng từ → quickly."},
+{unit:"Unit 9",type:"hard",q:"Chọn câu dùng từ loại ĐÚNG hoàn toàn.",opts:["The weather is nicely today.","The weather is nice today.","The weather is niceness today.","The weather nicely is today."],ans:1,exp:"<strong>The weather is nice today.</strong> – Sau to be cần tính từ 'nice'."},
+
+// Unit 9 · tự luận
+{unit:"Unit 9",type:"fillin",q:"Điền từ loại đúng: <em>\"He is very _____ (care) with his work.\"</em> → Dạng tính từ của 'care'?",ans:["careful"],exp:"<strong>careful</strong> – care (động từ/danh từ) → careful (tính từ), đuôi -ful."},
+{unit:"Unit 9",type:"fillin",q:"Điền từ loại đúng: <em>\"She works very _____ (careful).\"</em>",ans:["carefully"],exp:"<strong>carefully</strong> – Sau động từ cần trạng từ. careful → carefully."},
+{unit:"Unit 9",type:"fillin",q:"Điền từ loại đúng: <em>\"Music brings _____ (happy) to people.\"</em>",ans:["happiness"],exp:"<strong>happiness</strong> – Sau 'brings' (mang lại) cần danh từ. happy → happiness."},
+
+// ───────── UNIT 10 · Thì hiện tại tiếp diễn ─────────
+{unit:"Unit 10",type:"theory",q:"Cấu trúc thể khẳng định của thì HTTD là?",opts:["S + V-ed","S + be + V-ing","S + V-s/es","S + did + V"],ans:1,exp:"<strong>S + am/is/are + V-ing</strong>. VD: She is walking. They are running."},
+{unit:"Unit 10",type:"theory",q:"Dấu hiệu nhận biết thì HTTD?",opts:["every day, always","yesterday, last week","now, at the moment, right now","tomorrow, next week"],ans:2,exp:"<strong>now, right now, at the moment, at present</strong> là dấu hiệu HTTD."},
+{unit:"Unit 10",type:"theory",q:"Quy tắc thêm -ing: động từ tận cùng là 'e'?",opts:["Giữ nguyên e, thêm -ing","Bỏ e, thêm -ing","Nhân đôi e, thêm -ing","Thêm -eing"],ans:1,exp:"<strong>Bỏ e, thêm -ing</strong>. VD: type → typing, close → closing."},
+{unit:"Unit 10",type:"theory",q:"Quy tắc thêm -ing: động từ 1 phụ âm cuối, trước là 1 nguyên âm?",opts:["Thêm -ing thẳng","Bỏ phụ âm, thêm -ing","Nhân đôi phụ âm, thêm -ing","Thêm -s rồi -ing"],ans:2,exp:"<strong>Nhân đôi phụ âm cuối rồi thêm -ing</strong>. VD: run → running, sit → sitting."},
+{unit:"Unit 10",type:"apply",q:"Dạng -ing đúng của <em>\"type\"</em>?",opts:["typeing","typing","typping","types"],ans:1,exp:"<strong>typing</strong> – Bỏ 'e', thêm -ing."},
+{unit:"Unit 10",type:"apply",q:"Điền đúng: <em>\"Her baby _____ now.\"</em>",opts:["is sleeping","are sleeping","is sleepping","sleeping"],ans:0,exp:"<strong>is sleeping</strong> – Her baby (số ít) → is + V-ing."},
+{unit:"Unit 10",type:"apply",q:"Điền đúng: <em>\"My parents _____ in the living room now.\"</em>",opts:["is talking","are talking","talks","talked"],ans:1,exp:"<strong>are talking</strong> – My parents (số nhiều) → are + V-ing."},
+{unit:"Unit 10",type:"apply",q:"Điền đúng: <em>\"It _____ at the moment.\"</em>",opts:["is raining","is rainning","are raining","raining"],ans:0,exp:"<strong>is raining</strong> – It (số ít) → is + rain-ing (rain thêm thẳng)."},
+{unit:"Unit 10",type:"apply",q:"Điền đúng: <em>\"Is her friend _____ on the keyboard now?\"</em>",opts:["typeing","typing","types","type"],ans:1,exp:"<strong>typing</strong> – type → bỏ e → typing."},
+{unit:"Unit 10",type:"hard",q:"Câu nào ĐÚNG?",opts:["Look! They are builded a house.","Look! They building a house.","Look! They are building a house.","Look! They builds a house."],ans:2,exp:"<strong>They are building a house.</strong> – HTTD: S + are + V-ing."},
+{unit:"Unit 10",type:"hard",q:"Câu nào dùng HTTD SAI?",opts:["She is typing a letter.","He is closing the gate.","We are flying to Hanoi.","Is David closeing the door?"],ans:3,exp:"<strong>closeing</strong> sai – close → bỏ e → closing."},
+
+// Unit 10 · tự luận
+{unit:"Unit 10",type:"fillin",q:"Cho dạng đúng: <em>\"Tom _____ (give) his sister-in-law a letter right now.\"</em>",ans:["is giving"],exp:"<strong>is giving</strong> – Tom (số ít) → is + give-ing (giữ nguyên, give không tận cùng bằng nguyên âm đơn)."},
+{unit:"Unit 10",type:"fillin",q:"Cho dạng đúng: <em>\"Look! A man _____ (stand) in the yard.\"</em>",ans:["is standing"],exp:"<strong>is standing</strong> – A man (số ít) → is + stand-ing."},
+{unit:"Unit 10",type:"transform",q:"Chuyển sang thể <strong>phủ định</strong>:<br><em>\"She is resting on the sofa.\"</em>",ans:["She isn't resting on the sofa.","She is not resting on the sofa."],exp:"<strong>She isn't resting on the sofa.</strong>"},
+{unit:"Unit 10",type:"transform",q:"Chuyển sang thể <strong>nghi vấn</strong>:<br><em>\"They are flying to New York on Thursday.\"</em>",ans:["Are they flying to New York on Thursday?"],exp:"<strong>Are they flying to New York on Thursday?</strong>"},
+
+// ───────── UNIT 11 · Phân biệt HTĐ và HTTD ─────────
+{unit:"Unit 11",type:"theory",q:"Câu nào dùng thì HTTD đúng?",opts:["I swim every morning.","Look! He is swimming.","She swims now.","They swimming."],ans:1,exp:"<strong>Look! He is swimming.</strong> – 'Look!' là dấu hiệu HTTD."},
+{unit:"Unit 11",type:"theory",q:"Động từ nào KHÔNG chia ở dạng tiếp diễn?",opts:["swim","run","love","type"],ans:2,exp:"<strong>love</strong> là stative verb – không dùng HTTD. Tương tự: like, hate, know, want, think, believe."},
+{unit:"Unit 11",type:"theory",q:"Câu nào dùng HTĐ đúng?",opts:["She is loving music.","She loves music.","She loving music.","She is love music."],ans:1,exp:"<strong>She loves music.</strong> – love là stative verb → chỉ dùng HTĐ."},
+{unit:"Unit 11",type:"apply",q:"Chọn đúng: <em>\"We _____ a meeting at the moment.\"</em>",opts:["attend","are attending","attended","attends"],ans:1,exp:"<strong>are attending</strong> – 'at the moment' → HTTD."},
+{unit:"Unit 11",type:"apply",q:"Chọn đúng: <em>\"My son _____ to school every day.\"</em>",opts:["is cycling","are cycling","cycles","cycle"],ans:2,exp:"<strong>cycles</strong> – 'every day' → HTĐ, My son (số ít) → cycles."},
+{unit:"Unit 11",type:"apply",q:"Chọn đúng: <em>\"Look! He _____ the dishes.\"</em>",opts:["washes","is washing","wash","washed"],ans:1,exp:"<strong>is washing</strong> – 'Look!' → HTTD."},
+{unit:"Unit 11",type:"apply",q:"Chọn đúng: <em>\"My daughter _____ an ice cream.\"</em>",opts:["is wanting","are wanting","wants","want"],ans:2,exp:"<strong>wants</strong> – 'want' là stative verb → chỉ dùng HTĐ."},
+{unit:"Unit 11",type:"apply",q:"Chọn đúng: <em>\"She _____ the answer.\"</em>",opts:["is knowing","isn't knowing","doesn't know","don't know"],ans:2,exp:"<strong>doesn't know</strong> – 'know' là stative verb → HTĐ phủ định."},
+{unit:"Unit 11",type:"hard",q:"Câu nào ĐÚNG?",opts:["I am hating books.","I hate books.","I am hate books.","I hating books."],ans:1,exp:"<strong>I hate books.</strong> – hate là stative verb → không chia HTTD."},
+{unit:"Unit 11",type:"hard",q:"Câu nào dùng thì SAI?",opts:["She is wearing her new skirt now.","Listen! The boy is playing the guitar.","Her grandfather hardly is drinking tea.","Look! They are building a new house."],ans:2,exp:"<strong>hardly is drinking</strong> sai – 'hardly' + thói quen → HTĐ: Her grandfather hardly drinks tea."},
+
+// Unit 11 · tự luận
+{unit:"Unit 11",type:"fillin",q:"Điền dạng đúng: <em>\"Her cousin _____ (mop) the floor at the moment.\"</em>",ans:["is mopping"],exp:"<strong>is mopping</strong> – at the moment → HTTD. mop → nhân đôi p → mopping."},
+{unit:"Unit 11",type:"fillin",q:"Điền dạng đúng: <em>\"Nam sometimes _____ (see) his dentist.\"</em>",ans:["sees"],exp:"<strong>sees</strong> – sometimes → HTĐ. Nam (số ít) → sees."},
+{unit:"Unit 11",type:"fillin",q:"Điền dạng đúng: <em>\"____ your mother _____ (shop) at this supermarket every day?\"</em> → Điền trợ động từ + V",ans:["Does shop"],exp:"<strong>Does shop</strong> – every day → HTĐ, số ít → Does + V giữ nguyên."},
+
+// ───────── UNIT 12 · Quá khứ đơn thể khẳng định ─────────
+{unit:"Unit 12",type:"theory",q:"To be chia thế nào ở quá khứ với <em>She / He / It</em>?",opts:["is","are","was","were"],ans:2,exp:"<strong>was</strong> – I/She/He/It → was. You/We/They → were."},
+{unit:"Unit 12",type:"theory",q:"Dạng quá khứ của <em>\"go\"</em> là?",opts:["goed","goes","went","gone"],ans:2,exp:"<strong>went</strong> – go là động từ bất quy tắc → went."},
+{unit:"Unit 12",type:"theory",q:"Dấu hiệu nào nhận biết thì quá khứ đơn?",opts:["now, at the moment","every day, always","yesterday, last night, ago","tomorrow, next week"],ans:2,exp:"<strong>yesterday, last night/week/year, ... ago, in + năm quá khứ</strong>."},
+{unit:"Unit 12",type:"theory",q:"Dạng quá khứ đúng của <em>\"buy\"</em>?",opts:["buyed","buied","bought","buys"],ans:2,exp:"<strong>bought</strong> – buy là động từ bất quy tắc → bought."},
+{unit:"Unit 12",type:"apply",q:"Điền đúng: <em>\"He _____ this letter an hour ago.\"</em>",opts:["types","typing","type","typed"],ans:3,exp:"<strong>typed</strong> – an hour ago → quá khứ đơn, type → typed."},
+{unit:"Unit 12",type:"apply",q:"Điền đúng: <em>\"They _____ Nha Trang in 2020.\"</em>",opts:["visit","visits","visited","are visiting"],ans:2,exp:"<strong>visited</strong> – in 2020 → quá khứ đơn, visit → visited."},
+{unit:"Unit 12",type:"apply",q:"Điền đúng: <em>\"The English class _____ 2 hours ago.\"</em>",opts:["begins","begin","beginned","began"],ans:3,exp:"<strong>began</strong> – begin là bất quy tắc → began."},
+{unit:"Unit 12",type:"apply",q:"Điền đúng: <em>\"We _____ to New York last year.\"</em>",opts:["go","goes","goed","went"],ans:3,exp:"<strong>went</strong> – go → went (bất quy tắc)."},
+{unit:"Unit 12",type:"apply",q:"Điền đúng: <em>\"The boy _____ the vase last night.\"</em>",opts:["breaked","broke","breaks","breaking"],ans:1,exp:"<strong>broke</strong> – break → broke (bất quy tắc)."},
+{unit:"Unit 12",type:"hard",q:"Câu nào dùng quá khứ đơn ĐÚNG?",opts:["She buyed a car last week.","She buys a car last week.","She bought a car last week.","She boughts a car last week."],ans:2,exp:"<strong>She bought a car last week.</strong> – buy → bought."},
+{unit:"Unit 12",type:"hard",q:"Câu nào SAI?",opts:["He called me last night.","They left 2 hours ago.","She finded her keys.","We went to the park yesterday."],ans:2,exp:"<strong>finded</strong> sai – find là bất quy tắc → found."},
+
+// Unit 12 · tự luận
+{unit:"Unit 12",type:"fillin",q:"Cho dạng đúng: <em>\"My grandmother _____ (make) a lovely cake last night.\"</em>",ans:["made"],exp:"<strong>made</strong> – make là bất quy tắc → made."},
+{unit:"Unit 12",type:"fillin",q:"Cho dạng đúng: <em>\"They _____ (sell) their house last week.\"</em>",ans:["sold"],exp:"<strong>sold</strong> – sell → sold (bất quy tắc)."},
+{unit:"Unit 12",type:"fillin",q:"Cho dạng đúng: <em>\"I _____ (be) quite busy last night.\"</em>",ans:["was"],exp:"<strong>was</strong> – I → was."},
+{unit:"Unit 12",type:"transform",q:"Cho câu dùng đúng thì QKĐ:<br>Dịch sang tiếng Anh: <em>\"Tối qua tôi gặp anh ta.\"</em>",ans:["I met him last night."],exp:"<strong>I met him last night.</strong> – meet → met (bất quy tắc)."},
+
+// ───────── UNIT 13 · Quá khứ đơn thể phủ định và nghi vấn ─────────
+{unit:"Unit 13",type:"theory",q:"Phủ định quá khứ đơn với động từ thường dùng gì?",opts:["do not + V","does not + V","did not + V","was/were not + V"],ans:2,exp:"<strong>did not (didn't) + V giữ nguyên</strong>. VD: I didn't meet Sam yesterday."},
+{unit:"Unit 13",type:"theory",q:"Sau <em>\"didn't\"</em>, động từ chia thế nào?",opts:["V+ed","V+s","V giữ nguyên","V+ing"],ans:2,exp:"Sau didn't, động từ <strong>giữ nguyên</strong>. VD: She didn't break (không phải broke)."},
+{unit:"Unit 13",type:"theory",q:"Nghi vấn quá khứ đơn với động từ thường?",opts:["Does + S + V?","Do + S + V?","Did + S + V giữ nguyên?","Did + S + V-ed?"],ans:2,exp:"<strong>Did + S + V giữ nguyên?</strong> VD: Did she sleep well?"},
+{unit:"Unit 13",type:"theory",q:"Trả lời Yes cho <em>\"Did he pay the bill?\"</em>",opts:["Yes, he paid.","Yes, he does.","Yes, he did.","Yes, he do."],ans:2,exp:"<strong>Yes, he did.</strong> – Trả lời Yes: Yes, ngôi + did."},
+{unit:"Unit 13",type:"apply",q:"Điền đúng: <em>\"Tom _____ at school yesterday.\"</em>",opts:["wasn't","weren't","isn't","aren't"],ans:0,exp:"<strong>wasn't</strong> – Tom (số ít) → wasn't (was not)."},
+{unit:"Unit 13",type:"apply",q:"Điền đúng: <em>\"My father _____ work at this factory in 2013.\"</em>",opts:["doesn't","don't","didn't","wasn't"],ans:2,exp:"<strong>didn't</strong> – Quá khứ đơn, động từ thường → didn't + V giữ nguyên."},
+{unit:"Unit 13",type:"apply",q:"Điền đúng: <em>\"Did your family _____ abroad last summer?\"</em>",opts:["travel","travelled","travels","travelling"],ans:0,exp:"<strong>travel</strong> – Sau Did, động từ giữ nguyên."},
+{unit:"Unit 13",type:"apply",q:"Điền đúng: <em>\"My mother didn't _____ fresh fruits yesterday.\"</em>",opts:["bought","buys","buy","buying"],ans:2,exp:"<strong>buy</strong> – Sau didn't, V giữ nguyên."},
+{unit:"Unit 13",type:"apply",q:"Điền đúng: <em>\"_____ it hot yesterday?\"</em>",opts:["Is","Were","Was","Did"],ans:2,exp:"<strong>Was</strong> – it (số ít) → was. Quá khứ của is."},
+{unit:"Unit 13",type:"hard",q:"Câu nào ĐÚNG?",opts:["She didn't broke the vase.","She didn't break the vase.","She doesn't broke the vase.","She didn't breaks the vase."],ans:1,exp:"<strong>She didn't break the vase.</strong> – Sau didn't, V giữ nguyên (break, không phải broke)."},
+{unit:"Unit 13",type:"hard",q:"Câu nào SAI?",opts:["Did she wear a suit?","Was he at home last night?","They weren't at the party.","Did he went to the gym?"],ans:3,exp:"<strong>Did he went</strong> sai – Sau Did, V giữ nguyên: Did he go."},
+
+// Unit 13 · tự luận
+{unit:"Unit 13",type:"transform",q:"Chuyển sang thể <strong>phủ định</strong> (dùng dạng viết tắt):<br><em>\"My brother paid the bill last night.\"</em>",ans:["My brother didn't pay the bill last night."],exp:"<strong>My brother didn't pay the bill last night.</strong>"},
+{unit:"Unit 13",type:"transform",q:"Chuyển sang thể <strong>nghi vấn</strong>:<br><em>\"She wore her new suit yesterday.\"</em>",ans:["Did she wear her new suit yesterday?"],exp:"<strong>Did she wear her new suit yesterday?</strong> – Sau Did, V giữ nguyên: wear."},
+{unit:"Unit 13",type:"transform",q:"Chuyển sang thể <strong>nghi vấn</strong>:<br><em>\"They were at the airport last night.\"</em>",ans:["Were they at the airport last night?"],exp:"<strong>Were they at the airport last night?</strong>"},
+{unit:"Unit 13",type:"fillin",q:"Cho dạng đúng: <em>\"My friend _____ (not/win) the contest.\"</em>",ans:["didn't win"],exp:"<strong>didn't win</strong> – Phủ định QKĐ: didn't + V giữ nguyên."},
+{unit:"Unit 13",type:"fillin",q:"Cho dạng đúng: <em>\"_____ it _____ (rain) last week?\"</em> → Điền Did + V",ans:["Did rain"],exp:"<strong>Did rain</strong> – Nghi vấn QKĐ: Did + it + rain?"},
+
 ]; // end QUESTIONS
 </script>
 
@@ -1418,15 +1621,28 @@ function shuffle(arr){
 }
 
 function pickBalanced(n){
-  const byType={vocab:[],theory:[],apply:[],hard:[]};
-  QUESTIONS.forEach(q=>byType[q.type].push(q));
+  const byType={vocab:[],theory:[],apply:[],hard:[],transform:[],fillin:[]};
+  QUESTIONS.forEach(q=>{
+    if(byType[q.type]) byType[q.type].push(q);
+  });
   Object.values(byType).forEach(arr=>shuffle(arr));
-  const counts={vocab:Math.round(n*0.25),theory:Math.round(n*0.25),apply:Math.round(n*0.35),hard:Math.round(n*0.15)};
+
+  // Với n lớn: thêm essay (transform+fillin) chiếm ~20%
+  const essayCount = Math.round(n*0.10);
+  const counts={
+    vocab:    Math.round(n*0.20),
+    theory:   Math.round(n*0.20),
+    apply:    Math.round(n*0.28),
+    hard:     Math.round(n*0.12),
+    transform:Math.round(essayCount*0.5),
+    fillin:   Math.round(essayCount*0.5),
+  };
   let total=Object.values(counts).reduce((a,b)=>a+b,0);
   counts.apply+=(n-total);
+
   let picked=[];
   for(const [type,cnt] of Object.entries(counts)){
-    const pool=byType[type];
+    const pool=byType[type]||[];
     picked=picked.concat(pool.slice(0,Math.min(cnt,pool.length)));
   }
   if(picked.length<n){
@@ -1447,8 +1663,8 @@ let syncInterval=null,followerSyncInt=null,autoAdvanceTimer=null;
 let quizRunning=false;
 let _roomListener=null; // Firebase listener hiện tại
 
-const TYPE_LABEL={vocab:'📖 Từ vựng',theory:'📐 Lý thuyết',apply:'✏️ Vận dụng',hard:'🔥 Nâng cao'};
-const TYPE_CLASS={vocab:'type-vocab',theory:'type-theory',apply:'type-apply',hard:'type-hard'};
+const TYPE_LABEL={vocab:'📖 Từ vựng',theory:'📐 Lý thuyết',apply:'✏️ Vận dụng',hard:'🔥 Nâng cao',transform:'🔄 Chuyển câu',fillin:'✍️ Điền từ'};
+const TYPE_CLASS={vocab:'type-vocab',theory:'type-theory',apply:'type-apply',hard:'type-hard',transform:'type-transform',fillin:'type-fillin'};
 
 function selectMode(n,el){
   selectedCount=n;
@@ -1619,12 +1835,37 @@ function renderQuestion(){
   document.getElementById('next-btn').classList.remove('visible');
   const wi=document.getElementById('waiting-indicator');
   if(wi) wi.textContent='';
+
   const grid=document.getElementById('options-grid');grid.innerHTML='';
-  ['A','B','C','D'].forEach((lbl,i)=>{
-    const btn=document.createElement('button');btn.className='option-btn';
-    btn.innerHTML=`<span class="label">${lbl}</span><span>${q.opts[i]}</span>`;
-    btn.onclick=()=>selectAnswer(i);grid.appendChild(btn);
-  });
+
+  const isEssay = q.type==='transform' || q.type==='fillin';
+  if(isEssay){
+    // Câu tự luận
+    const timeForEssay = 60;
+    timeLeft = timeForEssay;
+    const wrap=document.createElement('div');wrap.className='essay-wrap';
+    const lbl=document.createElement('div');lbl.className='essay-label';
+    lbl.textContent=q.type==='transform'?'✍️ Viết câu trả lời vào ô bên dưới:':'✍️ Điền dạng đúng của động từ:';
+    const inp=document.createElement('textarea');
+    inp.className='essay-input';inp.id='essay-input';inp.rows=2;
+    inp.placeholder=q.type==='transform'?'Nhập câu hoàn chỉnh...':'Nhập từ cần điền...';
+    const btn=document.createElement('button');btn.className='essay-submit';btn.id='essay-submit';
+    btn.textContent='✓ Kiểm tra đáp án';
+    btn.onclick=()=>submitEssay();
+    const reveal=document.createElement('div');reveal.className='essay-answer-reveal';reveal.id='essay-reveal';
+    wrap.appendChild(lbl);wrap.appendChild(inp);wrap.appendChild(btn);wrap.appendChild(reveal);
+    grid.appendChild(wrap);
+    setTimeout(()=>inp.focus(),100);
+    inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();submitEssay();}});
+  } else {
+    // Câu trắc nghiệm
+    ['A','B','C','D'].forEach((lbl,i)=>{
+      const btn=document.createElement('button');btn.className='option-btn';
+      btn.innerHTML=`<span class="label">${lbl}</span><span>${q.opts[i]}</span>`;
+      btn.onclick=()=>selectAnswer(i);grid.appendChild(btn);
+    });
+  }
+
   renderScoreboard();startTimer();
   if(myRoom&&!isHost){startAnswerSync();}
 }
@@ -1639,11 +1880,74 @@ function startTimer(){
 }
 
 function updateTimerUI(){
-  const pct=(timeLeft/30)*100;
+  const q=questions[currentQ];
+  const isEssay = q && (q.type==='transform'||q.type==='fillin');
+  const maxTime = isEssay ? 60 : 30;
+  const pct=(timeLeft/maxTime)*100;
   const bar=document.getElementById('timer-bar');
   bar.style.width=pct+'%';
   bar.className='timer-bar'+(timeLeft<=10?(timeLeft<=5?' danger':' warning'):'');
   document.getElementById('timer-text').textContent=timeLeft+'s';
+}
+
+// Normalize đáp án tự luận: lowercase, trim, bỏ dấu chấm cuối
+function normalizeEssay(s){
+  return s.toLowerCase().trim().replace(/[.!?]+$/,'').replace(/\s+/g,' ');
+}
+
+function submitEssay(){
+  if(answered) return;
+  const q=questions[currentQ];
+  const inp=document.getElementById('essay-input');
+  const submitBtn=document.getElementById('essay-submit');
+  if(!inp) return;
+  const userAns=normalizeEssay(inp.value);
+  if(!userAns){inp.focus();return;}
+
+  answered=true;
+  clearInterval(timerInterval);
+  if(submitBtn) submitBtn.disabled=true;
+  inp.disabled=true;
+
+  // Chấp nhận nhiều đáp án đúng (mảng ans hoặc string)
+  const correctList = Array.isArray(q.ans) ? q.ans : [q.ans];
+  const ok = correctList.some(a => normalizeEssay(a)===userAns);
+
+  const spd=Math.round((timeLeft/60)*400);
+  const pts=ok?(400+spd):0;
+  if(!scores[myName]) scores[myName]={pts:0,correct:0,wrong:0};
+  scores[myName].pts+=pts;
+  if(ok) scores[myName].correct++;else scores[myName].wrong++;
+
+  inp.classList.add(ok?'correct-ans':'wrong-ans');
+
+  const reveal=document.getElementById('essay-reveal');
+  if(reveal){
+    const correctShow = Array.isArray(q.ans) ? q.ans[0] : q.ans;
+    reveal.innerHTML=ok
+      ?`<strong style="color:#4ade80">✓ Chính xác! +${pts} điểm</strong><br>${q.exp||''}`
+      :`<strong style="color:#f87171">✗ Đáp án đúng:</strong> <em style="color:#a5b4fc">${correctShow}</em><br>${q.exp||''}`;
+    reveal.classList.add('show');
+  }
+
+  document.getElementById('score-flash').innerHTML=ok
+    ?`<span style="color:#4ade80;font-weight:800">+${pts} điểm${spd>0?' ⚡':''}</span>`
+    :`<span style="color:var(--danger)">✗ Sai rồi — 0 điểm</span>`;
+
+  if(myRoom){
+    const patch={};
+    patch[`scores/${myName}`]={...scores[myName]};
+    patch[`answeredQ/${currentQ}/${myName}`]=true;
+    window._fbUpdate(dbRef('rooms/'+myRoom), patch).then(()=>{
+      if(isHost){checkReveal(-1);}else{startWaitForReveal(-1);}
+    });
+  }
+
+  renderScoreboard();
+  setTimeout(()=>{
+    document.getElementById('next-btn').classList.add('visible');
+    if(!myRoom) {clearTimeout(autoAdvanceTimer);autoAdvanceTimer=setTimeout(_advanceQuestion,10000);}
+  },300);
 }
 
 let answerSyncInt=null;
