@@ -6,7 +6,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>🇬🇧 English Grammar Quiz – Units 1–4</title>
+<title>🇬🇧 English Grammar Quiz – Units 1–13</title>
 <!-- UI/UX Pro Max · Typography Pair #6: Playful Creative (Fredoka + Nunito) -->
 <!-- Color: Trivia & Quiz Game #121 (#2563EB primary, #7C3AED secondary, #F59E0B gold) -->
 <!-- Style: Glassmorphism + Vibrant dark-first per skill data -->
@@ -217,6 +217,26 @@ input[type=text]::placeholder{color:var(--text-dim);}
 .mode-card .mode-icon{font-size:1.5rem;margin-bottom:5px;}
 .mode-card .mode-name{font-weight:700;font-size:.9rem;font-family:var(--font-heading);}
 .mode-card .mode-desc{font-size:.73rem;color:var(--text-muted);margin-top:3px;}
+
+/* ── UNIT FILTER QUIZ ── */
+.unit-filter-quiz{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;}
+.uq-btn{
+  background:rgba(255,255,255,0.06);
+  border:1.5px solid rgba(255,255,255,0.1);
+  border-radius:var(--radius-sm);padding:6px 12px;font-size:.8rem;
+  color:var(--text-muted);cursor:pointer;touch-action:manipulation;
+  min-height:34px;font-family:var(--font-body);font-weight:600;
+  transition:border-color .15s,background .15s,color .15s,transform .1s;
+  display:inline-flex;align-items:center;justify-content:center;
+}
+.uq-btn:active{transform:scale(.95);}
+.uq-btn.active{
+  border-color:var(--primary-light);
+  color:#93C5FD;
+  background:rgba(37,99,235,0.12);
+  font-weight:700;
+}
+.uq-btn:hover:not(.active){background:rgba(255,255,255,0.1);}
 
 /* ── PLAYERS ── */
 .player-list{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px;}
@@ -787,8 +807,8 @@ input[type=text]::placeholder{color:var(--text-dim);}
 ══════════════════════════════════════════════════════════ -->
 <div id="lobby" class="screen active">
   <div class="logo">🇬🇧</div>
-  <h1>English Grammar Quiz<br><span>Units 1 – 4</span></h1>
-  <p class="subtitle">Luyện từ vựng · Ngữ pháp · Vận dụng · 30s/câu · Càng nhanh càng nhiều điểm</p>
+  <h1>English Grammar Quiz<br><span>Units 1 – 13</span></h1>
+  <p class="subtitle">Luyện từ vựng · Ngữ pháp · Vận dụng · 30s/câu · Chọn Unit để ôn riêng hoặc "Tất cả" để ôn tổng hợp</p>
 
   <div class="card">
     <div class="sec-label">Tên của bạn</div>
@@ -817,6 +837,28 @@ input[type=text]::placeholder{color:var(--text-dim);}
         <div class="mode-desc">200 câu · ~100 phút</div>
       </div>
     </div>
+
+    <div class="sec-label" style="margin-top:16px;">Lọc theo Unit / Chủ đề</div>
+    <div class="unit-filter-quiz" id="unitFilterQuiz">
+      <div class="uq-btn active" onclick="selectUnitFilter('all',this)">Tất cả</div>
+      <div class="uq-btn" onclick="selectUnitFilter('Unit 1',this)">Unit 1</div>
+      <div class="uq-btn" onclick="selectUnitFilter('Unit 2',this)">Unit 2</div>
+      <div class="uq-btn" onclick="selectUnitFilter('Unit 3',this)">Unit 3</div>
+      <div class="uq-btn" onclick="selectUnitFilter('Unit 4',this)">Unit 4</div>
+      <div class="uq-btn" onclick="selectUnitFilter('Unit 5',this)">Unit 5</div>
+      <div class="uq-btn" onclick="selectUnitFilter('Unit 6',this)">Unit 6</div>
+      <div class="uq-btn" onclick="selectUnitFilter('Unit 7',this)">Unit 7</div>
+      <div class="uq-btn" onclick="selectUnitFilter('Unit 8',this)">Unit 8</div>
+      <div class="uq-btn" onclick="selectUnitFilter('Unit 9',this)">Unit 9</div>
+      <div class="uq-btn" onclick="selectUnitFilter('Unit 10',this)">Unit 10</div>
+      <div class="uq-btn" onclick="selectUnitFilter('Unit 11',this)">Unit 11</div>
+      <div class="uq-btn" onclick="selectUnitFilter('Unit 12',this)">Unit 12</div>
+      <div class="uq-btn" onclick="selectUnitFilter('Unit 13',this)">Unit 13</div>
+      <div class="uq-btn" onclick="selectUnitFilter('Mixed',this)">Mixed</div>
+      <div class="uq-btn" onclick="selectUnitFilter('Irregular Verbs',this)">Irregular Verbs</div>
+      <div class="uq-btn" onclick="selectUnitFilter('Pronunciation',this)">Phat am</div>
+    </div>
+    <div id="unit-filter-info" style="font-size:.78rem;color:var(--text-muted);margin-top:5px;min-height:18px;"></div>
 
     <button class="btn btn-primary btn-block" onclick="playSolo()">🎮 Chơi một mình</button>
     <button class="vocab-btn" onclick="showVocabMode()">📚 Luyện từ vựng (Flashcard + Test)</button>
@@ -1890,8 +1932,23 @@ function shuffle(arr){
 }
 
 function pickBalanced(n){
+  // Lọc câu hỏi theo Unit trước
+  let pool = QUESTIONS;
+  if(selectedUnitFilter !== 'all'){
+    pool = QUESTIONS.filter(q => q.unit === selectedUnitFilter);
+    if(pool.length === 0){
+      alert(`Không có câu hỏi nào cho ${selectedUnitFilter}!`);
+      return [];
+    }
+    // Nếu số câu yêu cầu lớn hơn số câu có sẵn, giới hạn lại
+    if(n > pool.length){
+      alert(`${selectedUnitFilter} chỉ có ${pool.length} câu. Sẽ lấy tất cả.`);
+      n = pool.length;
+    }
+  }
+  
   const byType={vocab:[],theory:[],apply:[],hard:[],transform:[],fillin:[]};
-  QUESTIONS.forEach(q=>{
+  pool.forEach(q=>{
     if(byType[q.type]) byType[q.type].push(q);
   });
   Object.values(byType).forEach(arr=>shuffle(arr));
@@ -1926,6 +1983,7 @@ function pickBalanced(n){
 // ═══════════════════════════════════════════════════════════════
 const LS_KEY='eq_room_'; // giữ cho solo fallback
 let myName='',myRoom='',isHost=false,selectedCount=30;
+let selectedUnitFilter='all'; // Bộ lọc Unit
 let questions=[],currentQ=0,scores={};
 let answered=false,timerInterval=null,timeLeft=30;
 let syncInterval=null,followerSyncInt=null,autoAdvanceTimer=null;
@@ -1939,6 +1997,24 @@ function selectMode(n,el){
   selectedCount=n;
   document.querySelectorAll('.mode-card').forEach(c=>c.classList.remove('selected'));
   el.classList.add('selected');
+}
+
+function selectUnitFilter(unit,el){
+  selectedUnitFilter=unit;
+  document.querySelectorAll('.uq-btn').forEach(c=>c.classList.remove('active'));
+  el.classList.add('active');
+  
+  // Hiển thị thông tin số lượng câu hỏi
+  const info=document.getElementById('unit-filter-info');
+  if(unit==='all'){
+    info.textContent=`Tất cả ${QUESTIONS.length} câu hỏi`;
+  } else {
+    const count=QUESTIONS.filter(q=>q.unit===unit).length;
+    info.textContent=`${count} câu hỏi từ ${unit}`;
+    if(count===0){
+      info.textContent=`⚠️ Chưa có câu hỏi cho ${unit}`;
+    }
+  }
 }
 
 // ── Firebase helpers ──
