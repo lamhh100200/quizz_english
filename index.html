@@ -729,6 +729,23 @@ input[type=text]::placeholder{color:var(--text-dim);}
 .sound-toggle:active{transform:scale(.88);}
 .sound-toggle:hover{background:rgba(37,99,235,0.3);box-shadow:0 4px 20px rgba(37,99,235,0.4);}
 
+/* ── SNOW TOGGLE ── */
+.snow-toggle{
+  position:fixed;bottom:76px;right:16px;z-index:999;
+  background:rgba(255,255,255,0.1);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  border:1px solid var(--glass-border);
+  border-radius:50%;width:48px;height:48px;font-size:1.2rem;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 16px rgba(0,0,0,0.5);
+  transition:background .2s,transform .1s,box-shadow .2s;
+  touch-action:manipulation;
+}
+.snow-toggle:active{transform:scale(.88);}
+.snow-toggle:hover{background:rgba(100,200,255,0.25);box-shadow:0 4px 20px rgba(100,200,255,0.3);}
+.snow-toggle.off{opacity:.45;}
+
 /* ── EXPORT BUTTON ── */
 .export-btn{
   display:inline-flex;align-items:center;justify-content:center;gap:8px;
@@ -831,8 +848,7 @@ input[type=text]::placeholder{color:var(--text-dim);}
    🎄 CHRISTMAS THEME
 ══════════════════════════════════════════════ */
 
-/* ── Đèn Giáng Sinh (ẩn) ── */
-.xmas-lights{ display:none; }
+  /* ── Đèn Giáng Sinh (đã xoá) ── */
 
 /* ── Tuyết rơi ── */
 #snow-canvas{
@@ -910,9 +926,6 @@ input[type=text]::placeholder{color:var(--text-dim);}
 
 <!-- 🎄 Christmas deco -->
 <canvas id="snow-canvas"></canvas>
-<div class="xmas-lights" id="xmas-lights">
-  <div class="wire"></div>
-</div>
 
 <!-- ══════════════════════════════════════════════════════════
      LOBBY
@@ -3628,6 +3641,7 @@ function showVtResults(){
 <audio id="bg-music" src="bg-music.mp3" loop preload="auto"></audio>
 <audio id="ding-sound" src="ding.mp3" preload="auto"></audio>
 <button class="sound-toggle" id="sound-toggle" onclick="toggleSound()" title="Bật/tắt âm thanh">🔊</button>
+<button class="snow-toggle" id="snow-toggle" onclick="toggleSnow()" title="Bật/tắt tuyết rơi">❄️</button>
 
 <script>
 // ── SOUND ──
@@ -3708,6 +3722,7 @@ document.addEventListener('touchend',ensureBgStarted,{once:false});
   const canvas=document.getElementById('snow-canvas');
   const ctx2=canvas.getContext('2d');
   let W,H,flakes=[];
+  let snowOn=true;
   function resize(){
     W=canvas.width=window.innerWidth;
     H=canvas.height=window.innerHeight;
@@ -3739,24 +3754,37 @@ document.addEventListener('touchend',ensureBgStarted,{once:false});
   function drawSnow(ts){
     const dt=Math.min(ts-lastTime,50);lastTime=ts;
     ctx2.clearRect(0,0,W,H);
-    for(const f of flakes){
-      f.y+=f.speed*(dt/16);
-      f.x+=f.drift*(dt/16);
-      f.angle+=f.spin;
-      if(f.y>H+10||f.x<-20||f.x>W+20){
-        Object.assign(f,makeFlake(false));f.x=Math.random()*W;
+    if(snowOn){
+      for(const f of flakes){
+        f.y+=f.speed*(dt/16);
+        f.x+=f.drift*(dt/16);
+        f.angle+=f.spin;
+        if(f.y>H+10||f.x<-20||f.x>W+20){
+          Object.assign(f,makeFlake(false));f.x=Math.random()*W;
+        }
+        ctx2.save();
+        ctx2.globalAlpha=f.opacity;
+        ctx2.fillStyle='#ffffff';
+        ctx2.beginPath();
+        ctx2.arc(f.x,f.y,f.r,0,Math.PI*2);
+        ctx2.fill();
+        ctx2.restore();
       }
-      ctx2.save();
-      ctx2.globalAlpha=f.opacity;
-      ctx2.fillStyle='#ffffff';
-      ctx2.beginPath();
-      ctx2.arc(f.x,f.y,f.r,0,Math.PI*2);
-      ctx2.fill();
-      ctx2.restore();
     }
     requestAnimationFrame(drawSnow);
   }
   requestAnimationFrame(drawSnow);
+
+  window.toggleSnow=function(){
+    snowOn=!snowOn;
+    const btn=document.getElementById('snow-toggle');
+    if(btn){
+      btn.textContent=snowOn?'❄️':'🌤️';
+      btn.classList.toggle('off',!snowOn);
+      btn.title=snowOn?'Tắt tuyết rơi':'Bật tuyết rơi';
+    }
+    if(!snowOn) ctx2.clearRect(0,0,W,H);
+  };
 })();
 </script>
 </body>
