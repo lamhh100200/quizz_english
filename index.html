@@ -883,6 +883,7 @@ input[type=text]::placeholder{color:var(--text-dim);}
       <div class="uq-btn" onclick="selectUnitFilter('Unit 12',this)">Unit 12</div>
       <div class="uq-btn" onclick="selectUnitFilter('Unit 13',this)">Unit 13</div>
       <div class="uq-btn" onclick="selectUnitFilter('Mixed',this)">Mixed</div>
+      <div class="uq-btn" onclick="selectUnitFilter('Unit 14',this)">Unit 14</div>
       <div class="uq-btn" onclick="selectUnitFilter('Irregular Verbs',this)">Irregular Verbs</div>
       <div class="uq-btn" onclick="selectUnitFilter('Pronunciation',this)">Phát âm</div>
     </div>
@@ -1000,6 +1001,7 @@ input[type=text]::placeholder{color:var(--text-dim);}
       <div class="uf-btn" onclick="setFcFilter('Unit 11',this)">Unit 11</div>
       <div class="uf-btn" onclick="setFcFilter('Unit 12',this)">Unit 12</div>
       <div class="uf-btn" onclick="setFcFilter('Unit 13',this)">Unit 13</div>
+      <div class="uf-btn" onclick="setFcFilter('Unit 14',this)">Unit 14</div>
       <div class="uf-btn" onclick="setFcFilter('Extra',this)">Extra</div>
     </div>
     <div class="flashcard" id="flashcard" onclick="flipCard()">
@@ -1461,6 +1463,23 @@ const VOCAB_BANK = [
 {w:"strange",ipa:"/streɪndʒ/",vi:"lạ / kỳ lạ",unit:"Unit 13",ex:"She heard a strange sound last night."},
 {w:"yesterday",ipa:"/ˈjestədeɪ/",vi:"hôm qua",unit:"Unit 13",ex:"Did he wear his new suit yesterday?"},
 {w:"last night",ipa:"/lɑːst naɪt/",vi:"tối qua",unit:"Unit 13",ex:"Did you watch TV last night?"},
+
+// ── Unit 14: Thì quá khứ tiếp diễn ──
+{w:"chat",ipa:"/tʃæt/",vi:"tán gẫu / trò chuyện",unit:"Unit 14",ex:"They were chatting when I arrived."},
+{w:"fix",ipa:"/fɪks/",vi:"sửa chữa",unit:"Unit 14",ex:"He was fixing his bicycle when it started to rain."},
+{w:"stop",ipa:"/stɒp/",vi:"dừng lại",unit:"Unit 14",ex:"The police stopped him when he was driving too fast."},
+{w:"arrive",ipa:"/əˈraɪv/",vi:"đến / tới nơi",unit:"Unit 14",ex:"When did they arrive at the station?"},
+{w:"change",ipa:"/tʃeɪndʒ/",vi:"thay / thay đổi",unit:"Unit 14",ex:"He was changing his clothes when his father came home."},
+{w:"follow",ipa:"/ˈfɒləʊ/",vi:"theo dõi / lắng nghe",unit:"Unit 14",ex:"They were following the story when she came in."},
+{w:"bicycle",ipa:"/ˈbaɪsɪkl/",vi:"xe đạp",unit:"Unit 14",ex:"I was cycling to school when I saw the accident."},
+{w:"accident",ipa:"/ˈæksɪdənt/",vi:"vụ tai nạn",unit:"Unit 14",ex:"He saw an accident when he was walking to work."},
+{w:"clothes",ipa:"/kləʊðz/",vi:"quần áo",unit:"Unit 14",ex:"She was hanging the clothes when it rained."},
+{w:"game",ipa:"/ɡeɪm/",vi:"trò chơi / game",unit:"Unit 14",ex:"He was playing a game when his mother called."},
+{w:"while",ipa:"/waɪl/",vi:"trong khi",unit:"Unit 14",ex:"She fell asleep while she was reading."},
+{w:"when",ipa:"/wen/",vi:"khi / lúc",unit:"Unit 14",ex:"When I arrived, they were having dinner."},
+{w:"still",ipa:"/stɪl/",vi:"vẫn còn",unit:"Unit 14",ex:"She was still sleeping at 10.00 this morning."},
+{w:"at the time",ipa:"/æt ðə taɪm/",vi:"vào thời điểm đó",unit:"Unit 14",ex:"At the time, he was living in London."},
+{w:"suddenly",ipa:"/ˈsʌdənli/",vi:"đột nhiên",unit:"Unit 14",ex:"Suddenly, the phone rang while I was cooking."},
 ];
 </script>
 
@@ -2012,6 +2031,54 @@ const QUESTIONS = [
 {unit:"Pronunciation",type:"ipa",word:"chose",q:"Phiên âm đúng của <strong>\"chose\"</strong> (choose → chose) là?",opts:["/tʃɒz/","/tʃəʊz/","/tʃuːz/","/tʃɔːz/"],ans:1,exp:"<strong>/tʃəʊz/</strong> – 'o' phát âm /əʊ/."},
 {unit:"Pronunciation",type:"ipa",word:"factory",q:"Phiên âm đúng của <strong>\"factory\"</strong> là?",opts:["/ˈfæktɔːri/","/ˈfæktəri/","/ˈfɑːktəri/","/ˈfæktɪri/"],ans:1,exp:"<strong>/ˈfæktəri/</strong> – 3 âm tiết, trọng âm đầu."},
 {unit:"Pronunciation",type:"ipa",word:"abroad",q:"Phiên âm đúng của <strong>\"abroad\"</strong> là?",opts:["/ˈæbrɔːd/","/əˈbrɔːd/","/æˈbrɒd/","/əˈbrɒd/"],ans:1,exp:"<strong>/əˈbrɔːd/</strong> – trọng âm âm tiết 2."},
+
+// ───────── UNIT 14 · Thì quá khứ tiếp diễn ─────────
+// THEORY
+{unit:"Unit 14",type:"theory",q:"Cấu trúc thì quá khứ tiếp diễn với chủ ngữ <em>She / He / It</em> là:",opts:["was + V-ing","were + V-ing","was + V","did + V-ing"],ans:0,exp:"<strong>was + V-ing</strong> – I / He / She / It dùng was. VD: She was sleeping."},
+{unit:"Unit 14",type:"theory",q:"Cấu trúc thì quá khứ tiếp diễn với chủ ngữ <em>They / We / You</em> là:",opts:["was + V-ing","were + V-ing","did + V-ing","were + V"],ans:1,exp:"<strong>were + V-ing</strong> – You / We / They dùng were. VD: They were working."},
+{unit:"Unit 14",type:"theory",q:"Thì quá khứ tiếp diễn thường dùng để:",opts:["Diễn tả thói quen trong quá khứ","Diễn tả hành động đang xảy ra tại một thời điểm trong quá khứ","Diễn tả hành động sẽ xảy ra trong tương lai","Diễn tả sự thật hiển nhiên"],ans:1,exp:"Dùng để diễn tả <strong>hành động đang xảy ra tại một thời điểm trong quá khứ</strong>. VD: I was watching TV at 7.30 last night."},
+{unit:"Unit 14",type:"theory",q:"Dấu hiệu nào thường xuất hiện trong câu dùng thì quá khứ tiếp diễn?",opts:["every day, usually, often","at 8.00 yesterday, at 9.30 last night","tomorrow, next week","now, at the moment"],ans:1,exp:"<strong>at [giờ] yesterday / last night</strong> là dấu hiệu của quá khứ tiếp diễn. VD: at 7.00 yesterday."},
+{unit:"Unit 14",type:"theory",q:"Khi dùng <em>\"when\"</em> để nối hai hành động trong quá khứ, hành động nào chia ở quá khứ tiếp diễn?",opts:["Hành động ngắn xen vào","Hành động đang diễn ra khi hành động kia xảy ra","Cả hai hành động","Không hành động nào"],ans:1,exp:"Hành động <strong>đang diễn ra</strong> → quá khứ tiếp diễn. Hành động <strong>xen vào</strong> → quá khứ đơn. VD: I was cooking when he called."},
+{unit:"Unit 14",type:"theory",q:"Thể phủ định của quá khứ tiếp diễn với <em>\"She\"</em> là:",opts:["She didn't watching","She wasn't watching","She weren't watching","She not was watching"],ans:1,exp:"<strong>She wasn't watching</strong> = was not watching. Phủ định: was/were + not + V-ing."},
+{unit:"Unit 14",type:"theory",q:"Chọn câu nghi vấn ĐÚNG:",opts:["Did he was running?","Was he running?","Were he running?","He was running?"],ans:1,exp:"<strong>Was he running?</strong> – Was/Were đảo lên trước chủ ngữ. VD: Was she sleeping at 8.00?"},
+// APPLY
+{unit:"Unit 14",type:"apply",q:"Điền đúng: <em>\"Tom _____ at 5.30 yesterday.\"</em>",opts:["was running","were running","is running","ran"],ans:0,exp:"<strong>was running</strong> – Tom (số ít) → was + V-ing. Dấu hiệu: at 5.30 yesterday."},
+{unit:"Unit 14",type:"apply",q:"Điền đúng: <em>\"They _____ football when it started to rain.\"</em>",opts:["were playing","was playing","played","are playing"],ans:0,exp:"<strong>were playing</strong> – They → were + V-ing. Hành động đang diễn ra khi mưa (started) xen vào."},
+{unit:"Unit 14",type:"apply",q:"Điền đúng: <em>\"When I arrived, she _____ dinner.\"</em>",opts:["was cooking","were cooking","cooked","is cooking"],ans:0,exp:"<strong>was cooking</strong> – She → was + V-ing. Hành động đang diễn ra khi I arrived xen vào."},
+{unit:"Unit 14",type:"apply",q:"Điền đúng: <em>\"He _____ his homework at 8.30 last night.\"</em>",opts:["wasn't doing","weren't doing","didn't do","doesn't do"],ans:0,exp:"<strong>wasn't doing</strong> – He → was not + V-ing (phủ định). Dấu hiệu: at 8.30 last night."},
+{unit:"Unit 14",type:"apply",q:"Điền đúng: <em>\"_____ you studying when she called?\"</em>",opts:["Was","Were","Did","Do"],ans:1,exp:"<strong>Were</strong> – you → Were + chủ ngữ + V-ing? VD: Were you watching TV?"},
+{unit:"Unit 14",type:"apply",q:"Điền đúng: <em>\"I was cycling to school when I _____ an accident.\"</em>",opts:["was seeing","were seeing","see","saw"],ans:3,exp:"<strong>saw</strong> – Hành động xen vào ngắn → quá khứ đơn (saw). Hành động đang diễn ra → quá khứ tiếp diễn (was cycling)."},
+{unit:"Unit 14",type:"apply",q:"Điền đúng: <em>\"The police stopped him when he _____ too fast.\"</em>",opts:["was driving","were driving","drove","drives"],ans:0,exp:"<strong>was driving</strong> – He → was + V-ing. Hành động đang diễn ra khi police stopped xen vào."},
+{unit:"Unit 14",type:"apply",q:"Điền đúng: <em>\"Sam _____ her dog at 4.30 yesterday.\"</em>",opts:["wasn't feeding","weren't feeding","didn't feed","doesn't feed"],ans:0,exp:"<strong>wasn't feeding</strong> – Sam (số ít) → was not + V-ing."},
+{unit:"Unit 14",type:"apply",q:"Điền đúng: <em>\"When he was playing games, his mother _____.\"</em>",opts:["was calling","were calling","calls","called"],ans:3,exp:"<strong>called</strong> – Hành động ngắn xen vào → quá khứ đơn. Hành động đang diễn ra → was playing."},
+{unit:"Unit 14",type:"apply",q:"Điền đúng: <em>\"At 2.00 yesterday, I _____ the kitchen.\"</em>",opts:["wasn't cleaning","weren't cleaning","didn't clean","don't clean"],ans:0,exp:"<strong>wasn't cleaning</strong> – I → was not + V-ing. Dấu hiệu: at 2.00 yesterday."},
+{unit:"Unit 14",type:"apply",q:"Điền đúng: <em>\"Last night, we _____ when they arrived.\"</em>",opts:["were singing","was singing","sang","are singing"],ans:0,exp:"<strong>were singing</strong> – We → were + V-ing. Hành động đang diễn ra khi they arrived xen vào."},
+// HARD – câu nâng cao và mix kiến thức
+{unit:"Unit 14",type:"hard",q:"Câu nào ĐÚNG ngữ pháp?",opts:["He was driving when the police stopped him.","He was driving when the police was stopping him.","He drove when the police stopped him.","He were driving when the police stopped him."],ans:0,exp:"<strong>He was driving when the police stopped him.</strong> – Hành động đang diễn ra → was driving. Hành động xen vào ngắn → stopped (QKĐ)."},
+{unit:"Unit 14",type:"hard",q:"Câu nào SAI ngữ pháp?",opts:["She was chatting when he arrived.","They were having dinner at 7.00 last night.","He were fixing the bicycle when it rained.","I was sleeping when my phone rang."],ans:2,exp:"<strong>He were fixing</strong> sai – He (số ít) → <strong>was</strong> fixing, không phải were."},
+{unit:"Unit 14",type:"hard",q:"Câu nào dùng thì ĐÚNG và phù hợp ngữ cảnh?",opts:["I was cooking when he called me – I didn't answer.","I cooked when he was calling me.","I was cooking when he was calling me – that's why I didn't hear.","I cook when he called me."],ans:2,exp:"<strong>was cooking / was calling</strong> – Hai hành động cùng đang diễn ra song song → cả hai dùng quá khứ tiếp diễn. Nối bằng 'when'."},
+{unit:"Unit 14",type:"hard",q:"Chọn câu ĐÚNG (kết hợp quá khứ tiếp diễn + quá khứ đơn):",opts:["While she was reading, the baby slept.","While she was reading, the baby was sleeping suddenly.","While she read, the baby was sleeping.","While she was reading, the baby suddenly cried."],ans:3,exp:"<strong>While she was reading, the baby suddenly cried.</strong> – 'While' nối hành động đang diễn ra (was reading) và hành động ngắn xen vào (cried – QKĐ). 'Suddenly' nhấn mạnh hành động bất ngờ."},
+{unit:"Unit 14",type:"hard",q:"Chọn câu ĐÚNG (mix quá khứ đơn và quá khứ tiếp diễn):",opts:["He didn't hear the phone because he listened to music.","He didn't hear the phone because he was listening to music.","He wasn't hear the phone because he listened to music.","He didn't heard the phone because he was listened to music."],ans:1,exp:"<strong>He didn't hear … because he was listening to music.</strong> – 'didn't hear' là QKĐ (hành động không xảy ra). 'was listening' là quá khứ tiếp diễn (hành động đang diễn ra tại thời điểm đó)."},
+{unit:"Unit 14",type:"hard",q:"Câu hỏi đuôi đúng cho <em>\"She was sleeping at midnight, _____?\"</em> là:",opts:["wasn't she?","was she?","didn't she?","weren't she?"],ans:0,exp:"<strong>wasn't she?</strong> – Câu khẳng định dùng 'was' → câu hỏi đuôi dùng 'wasn't'. Chủ ngữ 'she' giữ nguyên."},
+{unit:"Unit 14",type:"hard",q:"Chọn câu ĐÚNG – phân biệt QKĐ và QKTD:",opts:["I was read a book when he called.","I read a book when he was calling.","I was reading a book when he called.","I read a book when he calls."],ans:2,exp:"<strong>I was reading a book when he called.</strong> – 'was reading' = hành động đang diễn ra. 'called' = hành động ngắn xen vào (QKĐ)."},
+{unit:"Unit 14",type:"hard",q:"Câu nào MÔ TẢ ĐÚNG bức tranh: hai người đang nói chuyện thì đèn tắt?",opts:["They talked when the light went out.","They were talking when the light went out.","They were talking when the light was going out.","They talk when the light went out."],ans:1,exp:"<strong>They were talking when the light went out.</strong> – Hành động đang diễn ra → were talking. Hành động đột ngột xen vào → went out (QKĐ)."},
+{unit:"Unit 14",type:"hard",q:"Câu nào ĐÚNG (mix HTTD + QKTD)?",opts:["She is usually cooking when I arrived.","She was usually cooking when I arrive.","She usually cooks, but yesterday she was baking a cake at that time.","She usually was cooking when I arrived."],ans:2,exp:"<strong>She usually cooks</strong> (thói quen → HTĐ), <strong>but yesterday she was baking</strong> (hành động đang diễn ra tại thời điểm cụ thể → QKTD)."},
+// FILLIN
+{unit:"Unit 14",type:"fillin",q:"Cho dạng đúng: <em>\"She _____ (chat) with her friend at 8.00 last night.\"</em>",ans:["was chatting"],exp:"<strong>was chatting</strong> – She → was + V-ing. Dấu hiệu: at 8.00 last night."},
+{unit:"Unit 14",type:"fillin",q:"Cho dạng đúng: <em>\"They _____ (not/work) at 10.00 yesterday.\"</em>",ans:["weren't working","were not working"],exp:"<strong>weren't working</strong> – They → were not + V-ing (phủ định)."},
+{unit:"Unit 14",type:"fillin",q:"Cho dạng đúng: <em>\"When she arrived, he _____ (fix) his bicycle.\"</em>",ans:["was fixing"],exp:"<strong>was fixing</strong> – He → was + V-ing. Hành động đang diễn ra khi she arrived xen vào."},
+{unit:"Unit 14",type:"fillin",q:"Cho dạng đúng: <em>\"I _____ (walk) to school when I _____ (see) an accident.\"</em> → Điền cả hai dạng, cách nhau dấu phẩy.",ans:["was walking, saw"],exp:"<strong>was walking</strong> (đang diễn ra) + <strong>saw</strong> (hành động xen vào – QKĐ của see)."},
+{unit:"Unit 14",type:"fillin",q:"Cho dạng đúng: <em>\"_____ he _____ (drive) when the accident happened?\"</em> → Điền Was + V-ing",ans:["Was he driving"],exp:"<strong>Was he driving</strong> – Nghi vấn QKTD: Was + S + V-ing?"},
+{unit:"Unit 14",type:"fillin",q:"Cho dạng đúng: <em>\"The baby _____ (cry) while his mother _____ (cook).\"</em> → Điền cả hai, cách nhau dấu phẩy.",ans:["was crying, was cooking","cried, was cooking"],exp:"<strong>was crying / was cooking</strong> – Hai hành động diễn ra song song → cả hai dùng QKTD. Có thể 'cried' (QKĐ) nếu coi là xen vào, nhưng 'was crying' tự nhiên hơn với 'while'."},
+// TRANSFORM
+{unit:"Unit 14",type:"transform",q:"Chuyển sang thể <strong>phủ định</strong> (dùng dạng viết tắt):<br><em>\"He was watching TV at 9.00 last night.\"</em>",ans:["He wasn't watching TV at 9.00 last night."],exp:"<strong>He wasn't watching TV at 9.00 last night.</strong> – was → wasn't, giữ nguyên V-ing."},
+{unit:"Unit 14",type:"transform",q:"Chuyển sang thể <strong>nghi vấn</strong>:<br><em>\"They were having dinner when I called.\"</em>",ans:["Were they having dinner when I called?"],exp:"<strong>Were they having dinner when I called?</strong> – Were đảo lên đầu câu."},
+{unit:"Unit 14",type:"transform",q:"Chuyển sang thể <strong>nghi vấn</strong>:<br><em>\"She was changing her clothes at that time.\"</em>",ans:["Was she changing her clothes at that time?"],exp:"<strong>Was she changing her clothes at that time?</strong> – Was đảo lên trước she."},
+// IPA – phát âm từ Unit 14
+{unit:"Unit 14",type:"ipa",word:"accident",q:"Phiên âm đúng của <strong>\"accident\"</strong> là?",opts:["/ˈæksɪdənt/","/ækˈsɪdənt/","/ˈæksɪdent/","/ˈæksɪdnt/"],ans:0,exp:"<strong>/ˈæksɪdənt/</strong> – 3 âm tiết, trọng âm đầu, âm tiết cuối /dənt/."},
+{unit:"Unit 14",type:"ipa",word:"bicycle",q:"Phiên âm đúng của <strong>\"bicycle\"</strong> là?",opts:["/ˈbaɪsɪkl/","/ˈbaɪsɪkəl/","/baɪˈsɪkl/","/ˈbɪsɪkl/"],ans:0,exp:"<strong>/ˈbaɪsɪkl/</strong> – 3 âm tiết, trọng âm đầu, âm tiết cuối /kl/ không có schwa."},
+{unit:"Unit 14",type:"ipa",word:"arrive",q:"Phiên âm đúng của <strong>\"arrive\"</strong> là?",opts:["/ˈæraɪv/","/əˈraɪv/","/æˈrɪv/","/ˈɑːraɪv/"],ans:1,exp:"<strong>/əˈraɪv/</strong> – trọng âm âm tiết 2, âm tiết đầu là schwa /ə/."},
+{unit:"Unit 14",type:"ipa",word:"suddenly",q:"Phiên âm đúng của <strong>\"suddenly\"</strong> là?",opts:["/ˈsʌdnli/","/ˈsʌdənli/","/sʌdˈenli/","/ˈsʌdɪnli/"],ans:1,exp:"<strong>/ˈsʌdənli/</strong> – 3 âm tiết, trọng âm đầu."},
 
 ]; // end QUESTIONS
 </script>
