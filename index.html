@@ -16,25 +16,25 @@
 <style>
 /* ── DESIGN TOKENS (UI/UX Pro Max — Trivia & Quiz Game palette) ── */
 :root {
-  /* Core palette #121 */
-  --primary:       #2563EB;
-  --primary-light: #3B82F6;
-  --primary-dark:  #1D4ED8;
-  --secondary:     #7C3AED;
-  --secondary-light:#8B5CF6;
-  --gold:          #F59E0B;
-  --gold-dark:     #D97706;
-  /* Language Learning green accents #78 */
-  --success:       #16A34A;
-  --success-light: #22C55E;
-  --danger:        #DC2626;
-  --warning:       #F59E0B;
-  /* Background layers — dark-first glassmorphism */
-  --bg:            #0A0E1A;
-  --bg-mid:        #0F1629;
+  /* 🎄 Christmas Theme */
+  --primary:       #C41E3A;
+  --primary-light: #E8273F;
+  --primary-dark:  #9B1530;
+  --secondary:     #165B33;
+  --secondary-light:#1D7A44;
+  --gold:          #FFD700;
+  --gold-dark:     #E5B800;
+  /* Status colors */
+  --success:       #165B33;
+  --success-light: #1D7A44;
+  --danger:        #C41E3A;
+  --warning:       #FFD700;
+  /* Background layers */
+  --bg:            #0C1A0E;
+  --bg-mid:        #111F13;
   --surface:       rgba(255,255,255,0.07);
   --surface-hover: rgba(255,255,255,0.11);
-  --surface-solid: #141B2D;
+  --surface-solid: #152018;
   --surface2:      rgba(255,255,255,0.12);
   --glass-border:  rgba(255,255,255,0.14);
   --glass-blur:    15px;
@@ -50,9 +50,9 @@
   --radius-lg:     20px;
   --radius-xl:     28px;
   /* Shadows */
-  --shadow-card:   0 8px 32px rgba(0,0,0,0.4);
-  --shadow-glow:   0 0 24px rgba(37,99,235,0.35);
-  --shadow-gold:   0 0 20px rgba(245,158,11,0.4);
+  --shadow-card:   0 8px 32px rgba(0,0,0,0.5);
+  --shadow-glow:   0 0 24px rgba(196,30,58,0.4);
+  --shadow-gold:   0 0 20px rgba(255,215,0,0.5);
 }
 
 /* ── RESET ── */
@@ -75,9 +75,9 @@ body::before{
   content:'';
   position:fixed;inset:0;z-index:0;pointer-events:none;
   background:
-    radial-gradient(ellipse 80% 60% at 15% 10%, rgba(37,99,235,0.18) 0%, transparent 60%),
-    radial-gradient(ellipse 60% 50% at 85% 80%, rgba(124,58,237,0.16) 0%, transparent 55%),
-    radial-gradient(ellipse 50% 40% at 50% 50%, rgba(245,158,11,0.06) 0%, transparent 65%);
+    radial-gradient(ellipse 80% 60% at 15% 10%, rgba(196,30,58,0.22) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 85% 80%, rgba(22,91,51,0.22) 0%, transparent 55%),
+    radial-gradient(ellipse 50% 40% at 50% 50%, rgba(255,215,0,0.07) 0%, transparent 65%);
   animation: bgDrift 20s ease-in-out infinite alternate;
 }
 @keyframes bgDrift{
@@ -826,16 +826,129 @@ input[type=text]::placeholder{color:var(--text-dim);}
 ::-webkit-scrollbar-track{background:transparent;}
 ::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.15);border-radius:999px;}
 ::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,0.25);}
+
+/* ══════════════════════════════════════════════
+   🎄 CHRISTMAS THEME
+══════════════════════════════════════════════ */
+
+/* ── Đèn Giáng Sinh ── */
+.xmas-lights{
+  position:fixed;top:0;left:0;right:0;z-index:9999;
+  display:flex;justify-content:space-around;align-items:flex-start;
+  padding:0 8px;pointer-events:none;
+}
+.xmas-lights .wire{
+  position:absolute;top:10px;left:0;right:0;height:2px;
+  background:rgba(255,255,255,0.18);
+}
+.bulb-wrap{display:flex;flex-direction:column;align-items:center;position:relative;}
+.bulb-string{width:1px;height:14px;background:rgba(255,255,255,0.25);}
+.bulb{
+  width:12px;height:16px;border-radius:50% 50% 45% 45%;
+  position:relative;animation:bulbBlink 2s ease-in-out infinite;
+  box-shadow:0 0 8px 3px currentColor;
+}
+.bulb::after{
+  content:'';position:absolute;top:-4px;left:50%;transform:translateX(-50%);
+  width:5px;height:5px;background:rgba(255,255,255,0.4);border-radius:1px;
+}
+.bulb.red  {background:#ff2020;color:#ff2020;}
+.bulb.green{background:#00e620;color:#00e620;animation-delay:.3s;}
+.bulb.gold {background:#ffd700;color:#ffd700;animation-delay:.6s;}
+.bulb.blue {background:#4fc3f7;color:#4fc3f7;animation-delay:.9s;}
+.bulb.pink {background:#ff80ab;color:#ff80ab;animation-delay:1.2s;}
+@keyframes bulbBlink{
+  0%,100%{opacity:1;filter:brightness(1);}
+  50%     {opacity:.35;filter:brightness(.4);}
+}
+
+/* ── Tuyết rơi ── */
+#snow-canvas{
+  position:fixed;inset:0;z-index:9998;pointer-events:none;
+  opacity:.85;
+}
+
+/* ── Countdown Giáng Sinh ── */
+.xmas-countdown{
+  text-align:center;font-size:.78rem;font-weight:700;
+  color:#FFD700;letter-spacing:.06em;
+  margin-bottom:10px;text-shadow:0 0 10px rgba(255,215,0,.5);
+  animation:countdownPulse 3s ease-in-out infinite;
+}
+@keyframes countdownPulse{
+  0%,100%{opacity:1;} 50%{opacity:.6;}
+}
+
+/* ── Score flash thêm animation ── */
+.score-flash .pts{
+  animation:ptsPop .4s cubic-bezier(0.16,1,0.3,1) both;
+}
+@keyframes ptsPop{
+  0%  {transform:scale(0.6);opacity:0;}
+  60% {transform:scale(1.15);}
+  100%{transform:scale(1);opacity:1;}
+}
+
+/* ── Flashcard viền Giáng Sinh ── */
+.flashcard{
+  border:2px solid rgba(196,30,58,0.4) !important;
+  box-shadow:0 0 30px rgba(196,30,58,0.15), 0 0 60px rgba(22,91,51,0.1) !important;
+}
+.flashcard.flipped{
+  border-color:rgba(255,215,0,0.4) !important;
+  box-shadow:0 0 30px rgba(255,215,0,0.2) !important;
+}
+
+/* ── Option đúng flash màu Giáng Sinh ── */
+.option-btn.correct{
+  background:linear-gradient(135deg,rgba(22,91,51,.35),rgba(29,122,68,.25)) !important;
+  border-color:#1D7A44 !important;
+  box-shadow:0 0 16px rgba(22,91,51,.5) !important;
+}
+
+/* ── Mode card selected ── */
+.mode-card.selected{
+  border-color:var(--gold) !important;
+  box-shadow:0 0 20px rgba(255,215,0,0.3) !important;
+}
+
+/* ── Nút primary đỏ Giáng Sinh ── */
+.btn-primary{
+  background:linear-gradient(135deg,#C41E3A,#9B1530) !important;
+  box-shadow:0 4px 20px rgba(196,30,58,0.45) !important;
+}
+.btn-primary:hover{
+  background:linear-gradient(135deg,#E8273F,#C41E3A) !important;
+}
+
+/* ── Timer bar ── */
+.timer-bar{background:linear-gradient(90deg,#C41E3A,#E8273F) !important;}
+.timer-bar.warning{background:linear-gradient(90deg,#FFD700,#FFA500) !important;}
+.timer-bar.danger {background:linear-gradient(90deg,#ff2020,#ff6060) !important;}
+
+/* ── Podium vàng ── */
+.podium-item.p1 .podium-box{
+  background:linear-gradient(180deg,#FFD700,#E5B800) !important;
+  box-shadow:0 0 20px rgba(255,215,0,0.5) !important;
+}
+
 </style>
 </head>
 <body>
+
+<!-- 🎄 Christmas deco -->
+<canvas id="snow-canvas"></canvas>
+<div class="xmas-lights" id="xmas-lights">
+  <div class="wire"></div>
+</div>
 
 <!-- ══════════════════════════════════════════════════════════
      LOBBY
 ══════════════════════════════════════════════════════════ -->
 <div id="lobby" class="screen active">
-  <div class="logo">🇬🇧</div>
-  <h1>English Grammar Quiz<br><span>Units 1 – 13</span></h1>
+  <div class="logo">🎄</div>
+  <h1>English Grammar Quiz<br><span>Units 1 – 14 &nbsp;🎅</span></h1>
+  <div class="xmas-countdown" id="xmas-countdown"></div>
   <p class="subtitle">Luyện từ vựng · Ngữ pháp · Vận dụng · 30s/câu<br>💡 Chọn nhiều Unit cùng lúc để tạo bài test tổng hợp</p>
 
   <div class="card">
@@ -3574,6 +3687,105 @@ function ensureBgStarted(){
 }
 document.addEventListener('click',ensureBgStarted,{once:false});
 document.addEventListener('touchend',ensureBgStarted,{once:false});
+</script>
+
+<!-- 🎄 Christmas JS -->
+<script>
+(function(){
+  /* ── Countdown ── */
+  function updateCountdown(){
+    const el=document.getElementById('xmas-countdown');
+    if(!el) return;
+    const now=new Date();
+    const year=now.getFullYear();
+    const xmas=new Date(year,11,25); // Dec 25
+    if(now>xmas) xmas.setFullYear(year+1);
+    const diff=xmas-now;
+    const days=Math.floor(diff/864e5);
+    const hrs=Math.floor((diff%864e5)/36e5);
+    const mins=Math.floor((diff%36e5)/6e4);
+    if(days===0 && hrs===0){
+      el.textContent='🎅 Merry Christmas! Ho Ho Ho! 🎁';
+    } else if(days===0){
+      el.textContent=`🎅 Còn ${hrs} giờ ${mins} phút nữa là Giáng Sinh! ⛄`;
+    } else {
+      el.textContent=`🎄 Còn ${days} ngày ${hrs} giờ nữa đến Giáng Sinh! ❄️`;
+    }
+  }
+  updateCountdown();
+  setInterval(updateCountdown,60000);
+
+  /* ── Đèn Giáng Sinh ── */
+  const colors=['red','green','gold','blue','pink','green','red','gold','pink','blue'];
+  const container=document.getElementById('xmas-lights');
+  const count=Math.floor(window.innerWidth/55)+2;
+  for(let i=0;i<count;i++){
+    const wrap=document.createElement('div');
+    wrap.className='bulb-wrap';
+    const str=document.createElement('div');
+    str.className='bulb-string';
+    const b=document.createElement('div');
+    b.className='bulb '+colors[i%colors.length];
+    b.style.animationDelay=(i*0.18)+'s';
+    wrap.appendChild(str);
+    wrap.appendChild(b);
+    container.appendChild(wrap);
+  }
+
+  /* ── Tuyết rơi ── */
+  const canvas=document.getElementById('snow-canvas');
+  const ctx2=canvas.getContext('2d');
+  let W,H,flakes=[];
+  function resize(){
+    W=canvas.width=window.innerWidth;
+    H=canvas.height=window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize',()=>{resize();initFlakes();});
+
+  function initFlakes(){
+    flakes=[];
+    const n=Math.min(80,Math.floor(W*H/14000));
+    for(let i=0;i<n;i++) flakes.push(makeFlake(true));
+  }
+  function makeFlake(rand){
+    const r=Math.random()*2.5+0.8;
+    return {
+      x: Math.random()*W,
+      y: rand ? Math.random()*H : -r*2,
+      r,
+      speed: Math.random()*0.6+0.3,
+      drift: (Math.random()-0.5)*0.3,
+      opacity: Math.random()*0.5+0.4,
+      angle: Math.random()*Math.PI*2,
+      spin: (Math.random()-0.5)*0.02
+    };
+  }
+  initFlakes();
+
+  let lastTime=0;
+  function drawSnow(ts){
+    const dt=Math.min(ts-lastTime,50);lastTime=ts;
+    ctx2.clearRect(0,0,W,H);
+    for(const f of flakes){
+      f.y+=f.speed*(dt/16);
+      f.x+=f.drift*(dt/16);
+      f.angle+=f.spin;
+      if(f.y>H+10||f.x<-20||f.x>W+20){
+        Object.assign(f,makeFlake(false));f.x=Math.random()*W;
+      }
+      ctx2.save();
+      ctx2.globalAlpha=f.opacity;
+      ctx2.fillStyle='#ffffff';
+      ctx2.beginPath();
+      ctx2.arc(f.x,f.y,f.r,0,Math.PI*2);
+      ctx2.fill();
+      ctx2.restore();
+    }
+    requestAnimationFrame(drawSnow);
+  }
+  requestAnimationFrame(drawSnow);
+})();
 </script>
 </body>
 </html>
