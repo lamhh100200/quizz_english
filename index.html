@@ -139,8 +139,28 @@ h1 span{
   width:100%;max-width:500px;
   box-shadow:var(--shadow-card);
   transition:border-color .2s;
+  position:relative;overflow:hidden;
 }
 .card:hover{border-color:rgba(255,255,255,0.2);}
+
+/* ── [4] Tuyết nhỏ trong card ── */
+.card-snow{
+  position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden;
+  border-radius:var(--radius-lg);
+}
+.card-snow i{
+  position:absolute;top:-10px;
+  width:5px;height:5px;border-radius:50%;
+  background:rgba(255,255,255,0.7);
+  animation:cardSnowFall linear infinite;
+}
+@keyframes cardSnowFall{
+  0%  {transform:translateY(0) translateX(0);   opacity:.8;}
+  80% {opacity:.5;}
+  100%{transform:translateY(620px) translateX(var(--drift)); opacity:0;}
+}
+/* Đảm bảo nội dung card nằm trên lớp tuyết */
+.card > *:not(.card-snow){position:relative;z-index:1;}
 
 /* ── SECTION LABEL ── */
 .sec-label{
@@ -207,12 +227,26 @@ input[type=text]::placeholder{color:var(--text-dim);}
   cursor:pointer;
   transition:border-color .15s,background .15s,transform .12s,box-shadow .15s;
   touch-action:manipulation;
+  position:relative;overflow:hidden;
+}
+/* [2] Shimmer vàng khi hover */
+.mode-card::after{
+  content:'';
+  position:absolute;top:0;left:-75%;width:50%;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(255,215,0,0.18),transparent);
+  transform:skewX(-20deg);
+  transition:none;
+  pointer-events:none;
+}
+.mode-card:hover::after{
+  left:130%;
+  transition:left .5s ease;
 }
 .mode-card:active{transform:scale(.96);}
 .mode-card.selected{
-  border-color:var(--primary-light);
-  background:rgba(37,99,235,0.15);
-  box-shadow:0 0 16px rgba(37,99,235,0.25);
+  border-color:var(--gold);
+  background:rgba(196,30,58,0.18);
+  box-shadow:0 0 18px rgba(255,215,0,0.25);
 }
 .mode-card:hover:not(.selected){background:rgba(255,255,255,0.08);}
 .mode-card .mode-icon{font-size:1.5rem;margin-bottom:5px;}
@@ -978,12 +1012,36 @@ input[type=text]::placeholder{color:var(--text-dim);}
   box-shadow:0 0 20px rgba(255,215,0,0.5) !important;
 }
 
+/* ── [1] Santa chạy ngang ── */
+#santa-run{
+  position:fixed;top:38%;z-index:10000;pointer-events:none;
+  font-size:2.4rem;line-height:1;
+  animation:santaRun 4s cubic-bezier(0.4,0,0.6,1) forwards;
+  white-space:nowrap;
+}
+@keyframes santaRun{
+  0%  {right:-80px;opacity:0;}
+  8%  {opacity:1;}
+  92% {opacity:1;}
+  100%{right:calc(100% + 80px);opacity:0;}
+}
+
+/* ── [3] Nút Chơi một mình pulse ── */
+#lobby .btn-primary.btn-block{
+  animation:soloGlow 2.4s ease-in-out infinite;
+}
+@keyframes soloGlow{
+  0%,100%{box-shadow:0 4px 20px rgba(196,30,58,0.45);}
+  50%{box-shadow:0 4px 32px rgba(196,30,58,0.85),0 0 0 4px rgba(196,30,58,0.18);}
+}
+
 </style>
 </head>
 <body>
 
 <!-- 🎄 Christmas deco -->
 <canvas id="snow-canvas"></canvas>
+<div id="santa-run">🎅🛷🦌🦌</div>
 
 <!-- ══════════════════════════════════════════════════════════
      LOBBY
@@ -995,6 +1053,7 @@ input[type=text]::placeholder{color:var(--text-dim);}
   <p class="subtitle">Luyện từ vựng · Ngữ pháp · Vận dụng · 30s/câu<br>💡 Chọn nhiều Unit cùng lúc để tạo bài test tổng hợp</p>
 
   <div class="card">
+    <div class="card-snow" id="card-snow-lobby"></div>
     <div class="sec-label">Tên của bạn</div>
     <input id="nameInput" type="text" placeholder="Nhập tên..." maxlength="20" autocomplete="off"/>
 
@@ -3758,6 +3817,37 @@ document.addEventListener('touchend',ensureBgStarted,{once:false});
 <!-- 🎄 Christmas JS -->
 <script>
 (function(){
+  /* ── [1] Santa chạy qua 1 lần lúc load ── */
+  // Santa đã có sẵn trong DOM, animation CSS tự chạy
+  // Sau 4s ẩn hẳn để không chiếm z-index
+  setTimeout(()=>{
+    const s=document.getElementById('santa-run');
+    if(s) s.style.display='none';
+  }, 4200);
+
+  /* ── [4] Tuyết nhỏ trong card lobby ── */
+  const cardSnow=document.getElementById('card-snow-lobby');
+  if(cardSnow){
+    const flakeCount=18;
+    for(let i=0;i<flakeCount;i++){
+      const el=document.createElement('i');
+      const size=Math.random()*3+2;
+      const left=Math.random()*100;
+      const delay=Math.random()*8;
+      const dur=Math.random()*6+6;
+      const drift=(Math.random()-0.5)*60;
+      el.style.cssText=`
+        left:${left}%;
+        width:${size}px;height:${size}px;
+        --drift:${drift}px;
+        animation-duration:${dur}s;
+        animation-delay:-${delay}s;
+        opacity:${Math.random()*0.4+0.2};
+      `;
+      cardSnow.appendChild(el);
+    }
+  }
+
   /* ── Countdown ── */
   function updateCountdown(){
     const el=document.getElementById('xmas-countdown');
