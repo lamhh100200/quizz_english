@@ -746,6 +746,22 @@ input[type=text]::placeholder{color:var(--text-dim);}
 .snow-toggle:hover{background:rgba(100,200,255,0.25);box-shadow:0 4px 20px rgba(100,200,255,0.3);}
 .snow-toggle.off{opacity:.45;}
 
+/* ── MUSIC PICK TOGGLE ── */
+.music-pick-toggle{
+  position:fixed;bottom:132px;right:16px;z-index:999;
+  background:rgba(255,255,255,0.1);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  border:1px solid var(--glass-border);
+  border-radius:50%;width:48px;height:48px;font-size:1.2rem;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 16px rgba(0,0,0,0.5);
+  transition:background .2s,transform .1s,box-shadow .2s;
+  touch-action:manipulation;
+}
+.music-pick-toggle:active{transform:scale(.88);}
+.music-pick-toggle:hover{background:rgba(255,215,0,0.2);box-shadow:0 4px 20px rgba(255,215,0,0.3);}
+
 /* ── EXPORT BUTTON ── */
 .export-btn{
   display:inline-flex;align-items:center;justify-content:center;gap:8px;
@@ -3638,27 +3654,49 @@ function showVtResults(){
 </script>
 
 <!-- ── AUDIO ── -->
-<audio id="bg-music" src="bg-music.mp3" loop preload="auto"></audio>
+<audio id="bg-music" src="xmas-music.mp3" loop preload="auto"></audio>
+<audio id="bg-music-2" src="bg-music.mp3" loop preload="auto"></audio>
 <audio id="ding-sound" src="ding.mp3" preload="auto"></audio>
 <button class="sound-toggle" id="sound-toggle" onclick="toggleSound()" title="Bật/tắt âm thanh">🔊</button>
 <button class="snow-toggle" id="snow-toggle" onclick="toggleSnow()" title="Bật/tắt tuyết rơi">❄️</button>
+<button class="music-pick-toggle" id="music-pick-toggle" onclick="toggleMusicTrack()" title="Đang phát: Nhạc Giáng Sinh — Nhấn để đổi">🎄</button>
 
 <script>
 // ── SOUND ──
 let soundOn=true;
-const bgMusic=document.getElementById('bg-music');
+let currentTrackIdx=0;
+const TRACKS=[
+  {el:null,label:'🎄',title:'Nhạc Giáng Sinh'},
+  {el:null,label:'🎮',title:'Nhạc gốc'}
+];
+function initTracks(){
+  TRACKS[0].el=document.getElementById('bg-music');
+  TRACKS[1].el=document.getElementById('bg-music-2');
+  TRACKS[0].el.volume=0.35;
+  TRACKS[1].el.volume=0.35;
+}
+initTracks();
 const dingSound=document.getElementById('ding-sound');
-bgMusic.volume=0.35;
+Object.defineProperty(window,'bgMusic',{get:()=>TRACKS[currentTrackIdx].el});
 dingSound.volume=0.8;
 
 function toggleSound(){
   soundOn=!soundOn;
   document.getElementById('sound-toggle').textContent=soundOn?'🔊':'🔇';
-  if(soundOn){tryPlayBg();}else{bgMusic.pause();}
+  if(soundOn){tryPlayBg();}else{TRACKS.forEach(t=>t.el.pause());}
 }
 function tryPlayBg(){
   if(!soundOn) return;
-  bgMusic.play().catch(()=>{});
+  TRACKS[currentTrackIdx].el.play().catch(()=>{});
+}
+function toggleMusicTrack(){
+  TRACKS[currentTrackIdx].el.pause();
+  TRACKS[currentTrackIdx].el.currentTime=0;
+  currentTrackIdx=(currentTrackIdx+1)%TRACKS.length;
+  const btn=document.getElementById('music-pick-toggle');
+  btn.textContent=TRACKS[currentTrackIdx].label;
+  btn.title='Đang phát: '+TRACKS[currentTrackIdx].title+' — Nhấn để đổi';
+  if(soundOn&&bgStarted) tryPlayBg();
 }
 function playDing(){
   if(!soundOn) return;
