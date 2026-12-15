@@ -831,36 +831,8 @@ input[type=text]::placeholder{color:var(--text-dim);}
    🎄 CHRISTMAS THEME
 ══════════════════════════════════════════════ */
 
-/* ── Đèn Giáng Sinh ── */
-.xmas-lights{
-  position:fixed;top:0;left:0;right:0;z-index:9999;
-  display:flex;justify-content:space-around;align-items:flex-start;
-  padding:0 8px;pointer-events:none;
-}
-.xmas-lights .wire{
-  position:absolute;top:10px;left:0;right:0;height:2px;
-  background:rgba(255,255,255,0.18);
-}
-.bulb-wrap{display:flex;flex-direction:column;align-items:center;position:relative;}
-.bulb-string{width:1px;height:14px;background:rgba(255,255,255,0.25);}
-.bulb{
-  width:12px;height:16px;border-radius:50% 50% 45% 45%;
-  position:relative;animation:bulbBlink 2s ease-in-out infinite;
-  box-shadow:0 0 8px 3px currentColor;
-}
-.bulb::after{
-  content:'';position:absolute;top:-4px;left:50%;transform:translateX(-50%);
-  width:5px;height:5px;background:rgba(255,255,255,0.4);border-radius:1px;
-}
-.bulb.red  {background:#ff2020;color:#ff2020;}
-.bulb.green{background:#00e620;color:#00e620;animation-delay:.3s;}
-.bulb.gold {background:#ffd700;color:#ffd700;animation-delay:.6s;}
-.bulb.blue {background:#4fc3f7;color:#4fc3f7;animation-delay:.9s;}
-.bulb.pink {background:#ff80ab;color:#ff80ab;animation-delay:1.2s;}
-@keyframes bulbBlink{
-  0%,100%{opacity:1;filter:brightness(1);}
-  50%     {opacity:.35;filter:brightness(.4);}
-}
+/* ── Đèn Giáng Sinh (ẩn) ── */
+.xmas-lights{ display:none; }
 
 /* ── Tuyết rơi ── */
 #snow-canvas{
