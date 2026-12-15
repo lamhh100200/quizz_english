@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+﻿﻿<!DOCTYPE html>
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
@@ -884,7 +884,7 @@ input[type=text]::placeholder{color:var(--text-dim);}
       <div class="uq-btn" onclick="selectUnitFilter('Unit 13',this)">Unit 13</div>
       <div class="uq-btn" onclick="selectUnitFilter('Mixed',this)">Mixed</div>
       <div class="uq-btn" onclick="selectUnitFilter('Irregular Verbs',this)">Irregular Verbs</div>
-      <div class="uq-btn" onclick="selectUnitFilter('Pronunciation',this)">Phat am</div>
+      <div class="uq-btn" onclick="selectUnitFilter('Pronunciation',this)">Phát âm</div>
     </div>
     <div id="unit-filter-info" style="font-size:.78rem;color:var(--text-muted);margin-top:5px;min-height:18px;"></div>
 
@@ -918,6 +918,9 @@ input[type=text]::placeholder{color:var(--text-dim);}
 ══════════════════════════════════════════════════════════ -->
 <div id="quiz-screen" class="screen">
   <div class="quiz-wrapper">
+    <div style="text-align:right;margin-bottom:6px;">
+      <button class="btn btn-glass" onclick="quitQuiz()" style="padding:6px 12px;font-size:.78rem;">✕ Thoát</button>
+    </div>
     <div class="quiz-header">
       <div class="q-counter" id="q-counter">Câu 1 / 30</div>
       <div class="q-tags">
@@ -1014,6 +1017,10 @@ input[type=text]::placeholder{color:var(--text-dim);}
       <button onclick="fcMove(1)">Tiếp →</button>
     </div>
     <div class="fc-known" id="fc-known-count">Đã thuộc: 0 từ</div>
+    <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:6px;">
+      <button onclick="toggleHideKnown()" id="hide-known-btn" style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);color:var(--text-muted);border-radius:6px;padding:3px 10px;font-size:.75rem;cursor:pointer;font-family:var(--font-body);font-weight:600;">Ẩn từ đã thuộc: TẮT</button>
+      <button onclick="resetKnown()" style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);color:var(--text-muted);border-radius:6px;padding:3px 10px;font-size:.75rem;cursor:pointer;font-family:var(--font-body);font-weight:600;">Xoá danh sách đã thuộc</button>
+    </div>
     <div style="font-size:.8rem;color:var(--text-muted);text-align:center;margin-top:8px;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;">
       <span>← → chuyển · Space lật · <kbd style="background:rgba(255,255,255,0.1);padding:1px 5px;border-radius:3px;">S</kbd> phát âm</span>
       <button onclick="toggleAutoSpeak()" id="auto-speak-btn" style="background:rgba(37,99,235,0.2);border:1px solid rgba(37,99,235,0.35);color:#93C5FD;border-radius:6px;padding:3px 10px;font-size:.75rem;cursor:pointer;font-family:var(--font-body);font-weight:600;">🔊 Tự động: BẬT</button>
@@ -1026,6 +1033,9 @@ input[type=text]::placeholder{color:var(--text-dim);}
 ══════════════════════════════════════════════════════════ -->
 <div id="vocab-test-screen" class="screen">
   <div class="vt-wrapper">
+    <div style="text-align:right;margin-bottom:6px;">
+      <button class="btn btn-glass" onclick="quitVocabTest()" style="padding:6px 12px;font-size:.78rem;">✕ Thoát</button>
+    </div>
     <div class="vt-header">
       <div>
         <div style="font-size:.82rem;color:var(--text-muted);font-weight:600;" id="vt-counter">Câu 1 / 40</div>
@@ -1443,6 +1453,14 @@ const VOCAB_BANK = [
 {w:"cold",ipa:"/kəʊld/",vi:"lạnh",unit:"Unit 13",ex:"Was it cold last year?"},
 {w:"fresh",ipa:"/freʃ/",vi:"tươi / mới",unit:"Unit 13",ex:"My mother didn't buy fresh fruits yesterday."},
 {w:"abroad",ipa:"/əˈbrɔːd/",vi:"nước ngoài",unit:"Unit 13",ex:"Did your family travel abroad last summer?"},
+{w:"vase",ipa:"/vɑːz/",vi:"cái bình hoa",unit:"Unit 13",ex:"The boy broke the vase last night."},
+{w:"meeting",ipa:"/ˈmiːtɪŋ/",vi:"cuộc họp",unit:"Unit 13",ex:"They held a meeting last Monday."},
+{w:"message",ipa:"/ˈmesɪdʒ/",vi:"tin nhắn",unit:"Unit 13",ex:"She sent him a message last night."},
+{w:"photo",ipa:"/ˈfəʊtəʊ/",vi:"bức ảnh",unit:"Unit 13",ex:"She took a photo last week."},
+{w:"story",ipa:"/ˈstɔːri/",vi:"câu chuyện",unit:"Unit 13",ex:"He told me a funny story."},
+{w:"strange",ipa:"/streɪndʒ/",vi:"lạ / kỳ lạ",unit:"Unit 13",ex:"She heard a strange sound last night."},
+{w:"yesterday",ipa:"/ˈjestədeɪ/",vi:"hôm qua",unit:"Unit 13",ex:"Did he wear his new suit yesterday?"},
+{w:"last night",ipa:"/lɑːst naɪt/",vi:"tối qua",unit:"Unit 13",ex:"Did you watch TV last night?"},
 ];
 </script>
 
@@ -1526,7 +1544,7 @@ const QUESTIONS = [
 // ───────── UNIT 2 · HARD ─────────
 {unit:"Unit 2",type:"hard",q:"Câu nào ĐÚNG ngữ pháp?",opts:["Are this your room?","Is these your rooms?","Is this your room?","Are that your room?"],ans:2,exp:"<strong>Is this your room?</strong> – 'this' + danh từ số ít → Is."},
 {unit:"Unit 2",type:"hard",q:"Điền vào chỗ trống: <em>\"Is his son busy? – No, _______.\"</em>",opts:["he aren't","he isn't","his isn't","she isn't"],ans:1,exp:"<strong>No, he isn't.</strong> – Trả lời No + chủ ngữ + to be phủ định."},
-{unit:"Unit 2",type:"hard",q:"Chọn câu ĐÚNG: <em>\"Những bác sĩ đó có bận rộn không?\"</em>",opts:["Is those doctors busy?","Are those doctor busy?","Are those doctors busy?","Is those doctors busy?"],ans:2,exp:"<strong>Are those doctors busy?</strong> – 'those' + danh từ số nhiều → Are."},
+{unit:"Unit 2",type:"hard",q:"Chọn câu ĐÚNG: <em>\"Những bác sĩ đó có bận rộn không?\"</em>",opts:["Is those doctors busy?","Are those doctor busy?","Are those doctors busy?","Is those doctor busy?"],ans:2,exp:"<strong>Are those doctors busy?</strong> – 'those' + danh từ số nhiều → Are."},
 {unit:"Unit 2",type:"hard",q:"<em>\"My jeans are on the floor.\"</em> – Tại sao dùng 'are'?",opts:["Vì 'my' là chủ ngữ","Vì 'jeans' là danh từ luôn số nhiều","Vì 'floor' gần đó","Vì câu ở thể khẳng định"],ans:1,exp:"<strong>Jeans</strong> là danh từ luôn ở dạng số nhiều (plural-only noun) → dùng 'are'."},
 {unit:"Unit 2",type:"hard",q:"Câu nào dịch ĐÚNG: <em>\"Đây có phải chó của bạn không?\"</em>",opts:["Is this your dog?","Are this your dog?","Is that your dog?","This is your dog?"],ans:0,exp:"<strong>Is this your dog?</strong> – 'đây' = this (gần); 'chó' = dog (số ít) → Is."},
 // ───────── UNIT 3 · VOCAB ─────────
@@ -1658,7 +1676,7 @@ const QUESTIONS = [
 {unit:"Unit 1",type:"apply",q:"Điền vào chỗ trống: <em>\"She _____ my mother.\"</em>",opts:["am not","isn't","are not","aren't"],ans:1,exp:"<strong>She isn't my mother.</strong> She → is; isn't = is not."},
 {unit:"Unit 1",type:"hard",q:"Chọn câu dịch ĐÚNG: <em>\"Con mèo của chúng tôi không nhỏ.\"</em>",opts:["Our cat aren't small.","Our cat isn't small.","Our cat not is small.","Our cat am not small."],ans:1,exp:"<strong>Our cat isn't small.</strong> cat (số ít) → is; isn't = is not."},
 {unit:"Unit 2",type:"apply",q:"Dạng nghi vấn của <em>\"This is his dog.\"</em> là?",opts:["Is this his dog?","Are this his dog?","This is his dog?","Do this is his dog?"],ans:0,exp:"<strong>Is this his dog?</strong> – Đảo to be lên trước: Is + this + his dog?"},
-{unit:"Unit 2",type:"hard",q:"Chọn câu ĐÚNG ngữ pháp: <em>\"Những người lính cứu hoả đó có bận rộn không?\"</em>",opts:["Is those firefighters busy?","Are those firefighter busy?","Are those firefighters busy?","Is those firefighters busy?"],ans:2,exp:"<strong>Are those firefighters busy?</strong> – 'those' + danh từ số nhiều 'firefighters' → Are."},
+{unit:"Unit 2",type:"hard",q:"Chọn câu ĐÚNG ngữ pháp: <em>\"Những người lính cứu hoả đó có bận rộn không?\"</em>",opts:["Is those firefighters busy?","Are those firefighter busy?","Are those firefighters busy?","Is those firefighter busy?"],ans:2,exp:"<strong>Are those firefighters busy?</strong> – 'those' + danh từ số nhiều 'firefighters' → Are."},
 {unit:"Unit 3",type:"vocab",q:"<em>\"Hat\"</em> nghĩa là gì?",opts:["cái tất","áo sơ mi","cái mũ","cái túi"],ans:2,exp:"<strong>Hat</strong> /hæt/ = cái mũ. sock = cái tất; shirt = áo sơ mi; bag = cái túi."},
 {unit:"Unit 3",type:"theory",q:"Cấu trúc hỏi <em>\"What\"</em> với <em>\"it\"</em>?",opts:["What it is?","What is it?","What are it?","It what is?"],ans:1,exp:"<strong>What is it?</strong> – 'it' số ít → is. Trả lời: It is + danh từ số ít."},
 {unit:"Unit 4",type:"vocab",q:"<em>\"Noon\"</em> nghĩa là gì?",opts:["buổi sáng","buổi tối","nửa đêm","12 giờ trưa"],ans:3,exp:"<strong>Noon</strong> /nuːn/ = 12 giờ trưa. Tương tự: midday = 12 giờ trưa."},
@@ -1814,6 +1832,43 @@ const QUESTIONS = [
 {unit:"Unit 12",type:"fillin",q:"Cho dạng đúng: <em>\"I _____ (be) quite busy last night.\"</em>",ans:["was"],exp:"<strong>was</strong> – I → was."},
 {unit:"Unit 12",type:"transform",q:"Cho câu dùng đúng thì QKĐ:<br>Dịch sang tiếng Anh: <em>\"Tối qua tôi gặp anh ta.\"</em>",ans:["I met him last night."],exp:"<strong>I met him last night.</strong> – meet → met (bất quy tắc)."},
 
+// ───────── Câu hỏi bổ sung Unit 5 · 6 · 7 · 8 ─────────
+{unit:"Unit 5",type:"apply",q:"Điền đúng: <em>\"He _____ English very well.\"</em>",opts:["speak","speaks","speaking","spoke"],ans:1,exp:"<strong>speaks</strong> – He (số ít) → speak + s."},
+{unit:"Unit 5",type:"apply",q:"Điền đúng: <em>\"My parents _____ me on Tuesdays.\"</em>",opts:["visits","visit","visiting","visited"],ans:1,exp:"<strong>visit</strong> – My parents (số nhiều) → giữ nguyên."},
+{unit:"Unit 5",type:"apply",q:"Điền đúng: <em>\"She _____ her hands before dinner.\"</em>",opts:["wash","washs","washes","washing"],ans:2,exp:"<strong>washes</strong> – She (số ít), wash tận cùng 'sh' → thêm es."},
+{unit:"Unit 5",type:"theory",q:"Động từ tận cùng là <em>'o'</em> (go, do) thêm gì với He/She/It?",opts:["s","es","ies","ed"],ans:1,exp:"<strong>go → goes, do → does</strong> – tận cùng 'o' thêm es."},
+{unit:"Unit 5",type:"theory",q:"Chọn câu ĐÚNG ngữ pháp:",opts:["My brother watch TV every night.","My brother watches TV every night.","My brother watchs TV every night.","My brother watching TV every night."],ans:1,exp:"<strong>My brother watches TV every night.</strong> – số ít, watch tận cùng 'ch' → watches."},
+{unit:"Unit 5",type:"hard",q:"Câu nào SAI ngữ pháp?",opts:["She studies in the library.","He fly a kite.","We play badminton.","The cat drinks milk."],ans:1,exp:"<strong>He fly</strong> sai – He (số ít) → flies (đổi y→ies)."},
+{unit:"Unit 5",type:"hard",q:"Câu nào ĐÚNG?",opts:["The children plays in the park.","The children play in the park.","The children is playing in the park.","The children playing in the park."],ans:1,exp:"<strong>The children play in the park.</strong> – children là số nhiều → play (giữ nguyên)."},
+{unit:"Unit 5",type:"fillin",q:"Cho dạng đúng: <em>\"Mai _____ (do) housework every Saturday.\"</em>",ans:["does"],exp:"<strong>does</strong> – Mai (số ít) → do → does."},
+{unit:"Unit 5",type:"fillin",q:"Cho dạng đúng: <em>\"My grandfather _____ (watch) the news every evening.\"</em>",ans:["watches"],exp:"<strong>watches</strong> – số ít, watch + es."},
+{unit:"Unit 6",type:"theory",q:"Dạng viết tắt của <em>\"does not\"</em> là gì?",opts:["don't","doesn't","didn't","isn't"],ans:1,exp:"<strong>does not = doesn't</strong>, dùng với He/She/It và danh từ số ít."},
+{unit:"Unit 6",type:"theory",q:"Chọn câu phủ định ĐÚNG:",opts:["She doesn't likes tea.","She don't like tea.","She doesn't like tea.","She not like tea."],ans:2,exp:"<strong>She doesn't like tea.</strong> – doesn't + V giữ nguyên."},
+{unit:"Unit 6",type:"apply",q:"Điền đúng: <em>\"I _____ drink coffee in the evening.\"</em>",opts:["doesn't","don't","didn't","isn't"],ans:1,exp:"<strong>don't</strong> – I → don't."},
+{unit:"Unit 6",type:"apply",q:"Điền đúng: <em>\"My brother _____ jog in the morning.\"</em>",opts:["don't","doesn't","isn't","not"],ans:1,exp:"<strong>doesn't</strong> – My brother (số ít) → doesn't."},
+{unit:"Unit 6",type:"apply",q:"Điền đúng: <em>\"We _____ share a flat.\"</em>",opts:["doesn't","don't","aren't","didn't"],ans:1,exp:"<strong>don't</strong> – We → don't."},
+{unit:"Unit 6",type:"hard",q:"Câu nào ĐÚNG?",opts:["He doesn't gets up early.","He don't get up early.","He doesn't get up early.","He doesn't getting up early."],ans:2,exp:"<strong>He doesn't get up early.</strong> – doesn't + V giữ nguyên."},
+{unit:"Unit 6",type:"fillin",q:"Cho dạng đúng: <em>\"She _____ (not/drive) to work.\"</em>",ans:["doesn't drive","does not drive"],exp:"<strong>doesn't drive</strong> – She (số ít) → doesn't + V."},
+{unit:"Unit 6",type:"fillin",q:"Cho dạng đúng: <em>\"They _____ (not/eat) meat.\"</em>",ans:["don't eat","do not eat"],exp:"<strong>don't eat</strong> – They → don't + V."},
+{unit:"Unit 6",type:"transform",q:"Chuyển sang thể <strong>phủ định</strong> (dùng dạng viết tắt):<br><em>\"He swims every morning.\"</em>",ans:["He doesn't swim every morning."],exp:"<strong>He doesn't swim every morning.</strong> – số ít → doesn't, V giữ nguyên."},
+{unit:"Unit 7",type:"theory",q:"Trả lời Yes cho <em>\"Does she play the violin?\"</em>",opts:["Yes, she does.","Yes, she do.","Yes, she plays.","Yes, she is."],ans:0,exp:"<strong>Yes, she does.</strong>"},
+{unit:"Unit 7",type:"theory",q:"Chọn câu ĐÚNG:",opts:["Do your grandmother drink tea?","Does your grandmother drinks tea?","Does your grandmother drink tea?","Is your grandmother drink tea?"],ans:2,exp:"<strong>Does your grandmother drink tea?</strong> – Does + S số ít + V giữ nguyên."},
+{unit:"Unit 7",type:"apply",q:"Điền đúng: <em>\"_____ they go to the cinema on Sundays?\"</em>",opts:["Does","Do","Is","Are"],ans:1,exp:"<strong>Do</strong> – they → Do."},
+{unit:"Unit 7",type:"apply",q:"Điền đúng: <em>\"Does it _____ in the summer?\"</em>",opts:["snows","snowing","snow","snowed"],ans:2,exp:"<strong>snow</strong> – Sau Does, động từ giữ nguyên."},
+{unit:"Unit 7",type:"apply",q:"Điền đúng: <em>\"Does your class _____ at 5.00?\"</em>",opts:["finishes","finish","finishing","finished"],ans:1,exp:"<strong>finish</strong> – Sau Does, động từ giữ nguyên."},
+{unit:"Unit 7",type:"hard",q:"Câu nào SAI ngữ pháp?",opts:["Do you sleep early?","Does he sleeps late?","Does she clean the window?","Do they rent a flat?"],ans:1,exp:"<strong>Does he sleeps</strong> sai – sau Does, V giữ nguyên: Does he sleep late?"},
+{unit:"Unit 7",type:"fillin",q:"Cho dạng đúng: <em>\"_____ they _____ (feed) the cats?\"</em> → Điền Do + chủ ngữ + V",ans:["Do they feed"],exp:"<strong>Do they feed</strong> – they → Do + V giữ nguyên."},
+{unit:"Unit 7",type:"transform",q:"Chuyển sang thể <strong>nghi vấn</strong>:<br><em>\"Her mother wears a hat.\"</em>",ans:["Does her mother wear a hat?"],exp:"<strong>Does her mother wear a hat?</strong> – số ít → Does, V giữ nguyên."},
+{unit:"Unit 8",type:"theory",q:"Nghĩa của <em>\"hardly\"</em> trong <em>\"She hardly cries.\"</em> là gì?",opts:["Thường xuyên","Hiếm khi","Luôn luôn","Chưa bao giờ"],ans:1,exp:"<strong>hardly = hiếm khi</strong>. Mức độ: always > usually > often > sometimes > hardly > never."},
+{unit:"Unit 8",type:"apply",q:"Điền đúng: <em>\"The Sun _____ in the East.\"</em>",opts:["rise","rises","rose","rising"],ans:1,exp:"<strong>rises</strong> – The Sun (số ít) → rise + s."},
+{unit:"Unit 8",type:"apply",q:"Điền đúng: <em>\"Leaves _____ yellow in autumn.\"</em>",opts:["turns","turn","turned","turning"],ans:1,exp:"<strong>turn</strong> – Leaves (số nhiều) → giữ nguyên."},
+{unit:"Unit 8",type:"apply",q:"Điền đúng: <em>\"Does your mother usually _____ breakfast at 7.00?\"</em>",opts:["has","have","having","had"],ans:1,exp:"<strong>have</strong> – Sau Does, động từ giữ nguyên."},
+{unit:"Unit 8",type:"apply",q:"Điền đúng: <em>\"My brother-in-law _____ a teacher.\"</em>",opts:["are","be","is","do"],ans:2,exp:"<strong>is</strong> – My brother-in-law (số ít) → is."},
+{unit:"Unit 8",type:"hard",q:"Câu nào ĐÚNG?",opts:["He never leaves food on the table.","He leaves never food on the table.","He never leave food on the table.","He doesn't never leaves food on the table."],ans:0,exp:"<strong>He never leaves food on the table.</strong> – never đứng trước động từ thường, động từ chia số ít."},
+{unit:"Unit 8",type:"fillin",q:"Cho dạng đúng: <em>\"The baby _____ (cry) at night.\"</em>",ans:["cries"],exp:"<strong>cries</strong> – số ít, cry → cries (đổi y→ies)."},
+{unit:"Unit 8",type:"fillin",q:"Cho dạng đúng: <em>\"She _____ (cycle) to school every day.\"</em>",ans:["cycles"],exp:"<strong>cycles</strong> – She (số ít) → cycle + s."},
+{unit:"Unit 8",type:"transform",q:"Chuyển sang thể <strong>nghi vấn</strong>:<br><em>\"She usually cycles to school.\"</em>",ans:["Does she usually cycle to school?"],exp:"<strong>Does she usually cycle to school?</strong> – trạng từ tần suất đứng sau chủ ngữ, V giữ nguyên."},
+
 // ───────── UNIT 13 · Quá khứ đơn thể phủ định và nghi vấn ─────────
 {unit:"Unit 13",type:"theory",q:"Chọn câu phủ định QKĐ ĐÚNG:",opts:["She didn't broke the vase.","She doesn't break the vase.","She didn't break the vase.","She not break the vase yesterday."],ans:2,exp:"<strong>She didn't break the vase.</strong> – Phủ định QKĐ: didn't + V giữ nguyên (break, không phải broke). 'yesterday' là dấu hiệu QKĐ nên không dùng doesn't."},
 {unit:"Unit 13",type:"theory",q:"Sau <em>\"didn't\"</em>, động từ chia thế nào? Chọn câu áp dụng ĐÚNG:",opts:["She didn't attended the meeting.","She didn't attending the meeting.","She didn't attends the meeting.","She didn't attend the meeting."],ans:3,exp:"<strong>She didn't attend the meeting.</strong> – Sau didn't, V giữ nguyên dạng nguyên thể (attend, không phải attended/attending/attends)."},
@@ -1900,7 +1955,7 @@ const QUESTIONS = [
 {unit:"Irregular Verbs",type:"hard",q:"<em>\"My daughter _____ a portrait of our family last Sunday.\"</em> Chọn đúng:",opts:["draws","drawed","drawn","drew"],ans:3,exp:"<strong>drew</strong> – draw → drew (V2). 'drawn' là V3 dùng với have. 'last Sunday' → QKĐ."},
 {unit:"Irregular Verbs",type:"hard",q:"Tìm câu dùng động từ bất quy tắc SAI:",opts:["Last night she went to the gym.","He brought flowers for his mum.","They spended 3 hours at the mall.","She felt tired after work."],ans:2,exp:"<strong>spended</strong> sai – spend → spent (bất quy tắc). Các câu kia: go→went, bring→brought, feel→felt đều đúng."},
 {unit:"Irregular Verbs",type:"hard",q:"Tìm câu SAI sau didn't:",opts:["She didn't go to work.","He didn't make dinner.","They didn't bought a house.","She didn't feel well."],ans:2,exp:"<strong>didn't bought</strong> sai – Sau didn't, V giữ nguyên: didn't buy. 'bought' là V2 dùng trong câu khẳng định: They bought a house."},
-{unit:"Irregular Verbs",type:"hard",q:"<em>\"She finally _____ the difficult question after 10 minutes.\"</em> Chọn đúng:",opts:["understanded","understandied","understood","understandied"],ans:2,exp:"<strong>understood</strong> – understand → understood (bất quy tắc). Tương tự: stand → stood, withstand → withstood."},
+{unit:"Irregular Verbs",type:"hard",q:"<em>\"She finally _____ the difficult question after 10 minutes.\"</em> Chọn đúng:",opts:["understanded","understandied","understood","understooded"],ans:2,exp:"<strong>understood</strong> – understand → understood (bất quy tắc). Tương tự: stand → stood, withstand → withstood."},
 {unit:"Irregular Verbs",type:"hard",q:"Tìm câu dùng thì ĐÚNG với 'wear':",opts:["She weared her new coat yesterday.","She wore her new coat yesterday.","She weard her new coat yesterday.","She wored her new coat yesterday."],ans:1,exp:"<strong>wore</strong> – wear → wore (V2 bất quy tắc). 'yesterday' → QKĐ."},
 
 
@@ -1982,42 +2037,36 @@ function pickBalanced(n){
       alert(`Không có câu hỏi nào cho các unit đã chọn!`);
       return [];
     }
-    // Nếu số câu yêu cầu lớn hơn số câu có sẵn, giới hạn lại
     if(n > pool.length){
-      const unitList=selectedUnits.length>3 ? `${selectedUnits.length} units` : selectedUnits.join(', ');
       alert(`Các unit đã chọn chỉ có ${pool.length} câu. Sẽ lấy tất cả.`);
-      n = pool.length;
     }
   }
-  
-  const byType={vocab:[],theory:[],apply:[],hard:[],transform:[],fillin:[]};
-  pool.forEach(q=>{
-    if(byType[q.type]) byType[q.type].push(q);
-  });
+  n = Math.min(n, pool.length);
+
+  const byType={vocab:[],theory:[],apply:[],hard:[],transform:[],fillin:[],ipa:[]};
+  pool.forEach(q=>{ if(byType[q.type]) byType[q.type].push(q); });
   Object.values(byType).forEach(arr=>shuffle(arr));
 
-  // Với n lớn: thêm essay (transform+fillin) chiếm ~20%
-  const essayCount = Math.round(n*0.10);
-  const counts={
-    vocab:    Math.round(n*0.20),
-    theory:   Math.round(n*0.20),
-    apply:    Math.round(n*0.28),
-    hard:     Math.round(n*0.12),
-    transform:Math.round(essayCount*0.5),
-    fillin:   Math.round(essayCount*0.5),
-  };
-  let total=Object.values(counts).reduce((a,b)=>a+b,0);
-  counts.apply+=(n-total);
+  // Tỉ lệ mong muốn theo loại câu. Chỉ chia cho các loại thực sự có trong pool.
+  const W={vocab:.20,theory:.20,apply:.33,hard:.12,transform:.05,fillin:.05,ipa:.05};
+  const types=Object.keys(byType).filter(t=>byType[t].length>0);
+  const totalW=types.reduce((a,t)=>a+W[t],0);
+  const take={};
+  types.forEach(t=>{ take[t]=Math.min(byType[t].length, Math.floor(n*W[t]/totalW)); });
+
+  // Phân phần còn thiếu cho các loại còn câu (vẫn chỉ trong pool đã lọc)
+  let missing = n - types.reduce((a,t)=>a+take[t],0);
+  while(missing>0){
+    let progressed=false;
+    for(const t of types){
+      if(missing<=0) break;
+      if(take[t]<byType[t].length){ take[t]++; missing--; progressed=true; }
+    }
+    if(!progressed) break;
+  }
 
   let picked=[];
-  for(const [type,cnt] of Object.entries(counts)){
-    const pool=byType[type]||[];
-    picked=picked.concat(pool.slice(0,Math.min(cnt,pool.length)));
-  }
-  if(picked.length<n){
-    const extra=shuffle(QUESTIONS.filter(q=>!picked.includes(q)));
-    picked=picked.concat(extra.slice(0,n-picked.length));
-  }
+  types.forEach(t=>{ picked=picked.concat(byType[t].slice(0,take[t])); });
   return shuffle(picked).slice(0,n);
 }
 
@@ -2034,7 +2083,28 @@ let quizRunning=false;
 let quizWrong=[]; // lưu câu sai trong quiz chính
 let _roomListener=null; // Firebase listener hiện tại
 
-const TYPE_LABEL={vocab:'Tư vựng',theory:'Ly thuyet',apply:'Van dung',hard:'Nang cao',transform:'Chuyen cau',fillin:'Dien tu',ipa:'Phat am'};
+let forceRevealTimer=null; // host: tự reveal nếu có người chơi bỏ đi
+let revealedFor=-1;        // chỉ số câu đã reveal, tránh reveal 2 lần
+let myAnswerIdx=null;      // lựa chọn của mình ở câu hiện tại
+
+// Escape HTML cho dữ liệu do người dùng nhập (tên, câu trả lời tự luận)
+function esc(s){
+  return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+// Tên dùng làm key Firebase: bỏ ký tự . $ # [ ] / và ký tự điều khiển
+function sanitizeName(s){
+  return String(s||'').replace(/[.$#\[\]\/\u0000-\u001f]/g,'').trim().slice(0,20);
+}
+// Firebase có thể trả players dưới dạng object hoặc mảng
+function plist(d){ return Object.values((d&&d.players)||{}); }
+function isEssayQ(q){ return !!q && (q.type==='transform'||q.type==='fillin'); }
+function correctText(q){
+  if(!q) return '';
+  if(isEssayQ(q)) return Array.isArray(q.ans)?q.ans[0]:q.ans;
+  return q.opts[q.ans];
+}
+
+const TYPE_LABEL={vocab:'Từ vựng',theory:'Lý thuyết',apply:'Vận dụng',hard:'Nâng cao',transform:'Chuyển câu',fillin:'Điền từ',ipa:'Phát âm'};
 const TYPE_CLASS={vocab:'type-vocab',theory:'type-theory',apply:'type-apply',hard:'type-hard',transform:'type-transform',fillin:'type-fillin',ipa:'type-ipa'};
 
 function selectMode(n,el){
@@ -2119,30 +2189,33 @@ function stopListenRoom(){
 
 // SOLO
 function playSolo(){
-  const name=document.getElementById('nameInput').value.trim()||'Bạn';
+  const name=sanitizeName(document.getElementById('nameInput').value)||'Bạn';
   myName=name;myRoom='';isHost=false;
   scores={};scores[myName]={pts:0,correct:0,wrong:0};
   quizWrong=[];
-  questions=pickBalanced(selectedCount);currentQ=0;quizRunning=true;
+  questions=pickBalanced(selectedCount);
+  if(!questions.length) return;
+  currentQ=0;quizRunning=true;
   ensureBgStarted();
   showScreen('quiz-screen');renderQuestion();
 }
 
 // MULTIPLAYER
 function joinRoom(){
-  const name=document.getElementById('nameInput').value.trim();
-  if(!name){alert('Vui lòng nhập tên!');return;}
+  const name=sanitizeName(document.getElementById('nameInput').value);
+  if(!name){alert('Vui lòng nhập tên (không dùng các ký tự . $ # [ ] /)!');return;}
   if(!window._fbReady){alert('Đang kết nối Firebase, thử lại sau 2 giây!');return;}
   myName=name;
-  let code=document.getElementById('roomInput').value.trim().toUpperCase();
+  let code=document.getElementById('roomInput').value.trim().toUpperCase().replace(/[^A-Z0-9]/g,'');
 
   if(!code){
     // Tạo phòng mới
+    const qs=pickBalanced(selectedCount);
+    if(!qs.length) return;
     code=Math.random().toString(36).substr(2,5).toUpperCase();
     isHost=true; myRoom=code;
-    const qs=pickBalanced(selectedCount);
-    const roomData={host:myName,players:[{name:myName,isHost:true}],questions:qs,
-      state:'lobby',currentQ:0,scores:{},events:[]};
+    const players={}; players[myName]={name:myName,isHost:true};
+    const roomData={host:myName,players,questions:qs,state:'lobby',currentQ:0,scores:{}};
     setRoomData(roomData);
     scores={}; scores[myName]={pts:0,correct:0,wrong:0};
     document.getElementById('room-code-display').textContent=myRoom;
@@ -2153,21 +2226,25 @@ function joinRoom(){
   } else {
     // Tham gia phòng
     myRoom=code; isHost=false;
+    document.getElementById('room-card').style.display='block';
+    document.getElementById('start-btn').style.display='none';
     const wi=document.getElementById('wait-label');
     wi.textContent='Đang tìm phòng...';
     getRoomData().then(d=>{
-      if(!d){alert('Không tìm thấy phòng!');myRoom='';return;}
-      if(d.state!=='lobby'){alert('Phòng đã bắt đầu.');myRoom='';return;}
-      // Thêm player
-      const players=d.players||[];
-      if(!players.find(p=>p.name===myName)) players.push({name:myName,isHost:false});
+      const fail=(msg)=>{
+        alert(msg);myRoom='';
+        document.getElementById('room-card').style.display='none';
+      };
+      if(!d){fail('Không tìm thấy phòng!');return;}
+      if(d.state!=='lobby'){fail('Phòng đã bắt đầu.');return;}
+      if(plist(d).some(p=>p.name===myName)){fail('Tên này đã có người dùng trong phòng, hãy chọn tên khác!');return;}
       scores={}; scores[myName]={pts:0,correct:0,wrong:0};
-      window._fbUpdate(dbRef('rooms/'+myRoom),{players}).then(()=>{
+      // Ghi riêng node của mình để nhiều người vào cùng lúc không ghi đè nhau
+      window._fbSet(dbRef('rooms/'+myRoom+'/players/'+myName),{name:myName,isHost:false}).then(()=>{
         document.getElementById('room-code-display').textContent=myRoom;
-        document.getElementById('room-card').style.display='block';
         document.getElementById('wait-label').textContent='Đang chờ host bắt đầu...';
         startLobbyListener();
-      });
+      }).catch(e=>fail('Không thể tham gia phòng: '+e.message));
     });
   }
 }
@@ -2188,23 +2265,26 @@ function renderPlayerList(){
 }
 function renderPlayerListFromData(d){
   const list=document.getElementById('player-list'); list.innerHTML='';
-  (d.players||[]).forEach(p=>{
+  plist(d).forEach(p=>{
     const c=document.createElement('div');
     c.className='player-chip'+(p.isHost?' host':'');
-    c.innerHTML=`<span class="dot"></span>${p.name}${p.isHost?'<span class="host-badge">HOST</span>':''}`;
+    c.innerHTML=`<span class="dot"></span>${esc(p.name)}${p.isHost?'<span class="host-badge">HOST</span>':''}`;
     list.appendChild(c);
   });
 }
 
-function lobbySync(){ /* không dùng nữa, giữ để tương thích */ }
-
-function copyCode(){navigator.clipboard.writeText(myRoom).then(()=>alert('Đã copy: '+myRoom));}
+function copyCode(){
+  if(!myRoom) return;
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(myRoom).then(()=>alert('Đã copy: '+myRoom)).catch(()=>alert('Mã phòng: '+myRoom));
+  } else alert('Mã phòng: '+myRoom);
+}
 
 function startQuiz(){
   getRoomData().then(d=>{
     if(!d) return;
     const initScores={};
-    (d.players||[]).forEach(p=>{initScores[p.name]={pts:0,correct:0,wrong:0};});
+    plist(d).forEach(p=>{initScores[p.name]={pts:0,correct:0,wrong:0};});
     window._fbUpdate(dbRef('rooms/'+myRoom),{
       state:'playing', currentQ:0, scores:initScores
     }).then(()=>{
@@ -2225,17 +2305,35 @@ function _startGame(d){
   showScreen('quiz-screen'); renderQuestion();
 }
 
+function clearQuizTimers(){
+  clearInterval(timerInterval);clearInterval(followerSyncInt);clearInterval(syncInterval);
+  clearTimeout(autoAdvanceTimer);autoAdvanceTimer=null;
+  clearTimeout(forceRevealTimer);forceRevealTimer=null;
+}
+
+// Thoát giữa chừng
+function quitQuiz(){
+  if(!confirm('Thoát bài quiz hiện tại? Kết quả sẽ không được lưu.')) return;
+  clearQuizTimers();
+  stopListenRoom();
+  if(window.speechSynthesis) window.speechSynthesis.cancel();
+  if(myRoom){
+    if(isHost) window._fbUpdate(dbRef('rooms/'+myRoom),{state:'finished'}).catch(()=>{});
+    else window._fbSet(dbRef('rooms/'+myRoom+'/players/'+myName),null).catch(()=>{});
+  }
+  myRoom='';isHost=false;quizRunning=false;
+  document.getElementById('room-card').style.display='none';
+  showScreen('lobby');
+}
+
 // ═══════════════════════════════════════════════════════════════
 //  QUIZ CORE
 // ═══════════════════════════════════════════════════════════════
 function renderQuestion(){
-  answered=false;timeLeft=30;
+  answered=false;myAnswerIdx=null;revealedFor=-1;timeLeft=30;
   clearTimeout(autoAdvanceTimer);autoAdvanceTimer=null;
+  clearTimeout(forceRevealTimer);forceRevealTimer=null;
   clearInterval(timerInterval);clearInterval(followerSyncInt);
-  if(myRoom){
-    const d=getRoomData();
-    if(d&&d.scores) Object.keys(d.scores).forEach(n=>{if(n!==myName) scores[n]=d.scores[n];});
-  }
   const q=questions[currentQ];
   if(!q){showResults();return;}
   document.getElementById('q-counter').textContent=`Câu ${currentQ+1} / ${questions.length}`;
@@ -2260,11 +2358,9 @@ function renderQuestion(){
 
   const grid=document.getElementById('options-grid');grid.innerHTML='';
 
-  const isEssay = q.type==='transform' || q.type==='fillin';
-  if(isEssay){
+  if(isEssayQ(q)){
     // Câu tự luận
-    const timeForEssay = 60;
-    timeLeft = timeForEssay;
+    timeLeft = 60;
     const wrap=document.createElement('div');wrap.className='essay-wrap';
     const lbl=document.createElement('div');lbl.className='essay-label';
     lbl.textContent=q.type==='transform'?'✍️ Viết câu trả lời vào ô bên dưới:':'✍️ Điền dạng đúng của động từ:';
@@ -2296,20 +2392,18 @@ function startTimer(){
   clearInterval(timerInterval);updateTimerUI();
   timerInterval=setInterval(()=>{
     timeLeft--;updateTimerUI();
-    if(myRoom&&!isHost){updateWaitingUI();}
     if(timeLeft<=0){clearInterval(timerInterval);timeUp();}
   },1000);
 }
 
 function updateTimerUI(){
   const q=questions[currentQ];
-  const isEssay = q && (q.type==='transform'||q.type==='fillin');
-  const maxTime = isEssay ? 60 : 30;
-  const pct=(timeLeft/maxTime)*100;
+  const maxTime = isEssayQ(q) ? 60 : 30;
+  const pct=Math.max(0,(timeLeft/maxTime)*100);
   const bar=document.getElementById('timer-bar');
   bar.style.width=pct+'%';
   bar.className='timer-bar'+(timeLeft<=10?(timeLeft<=5?' danger':' warning'):'');
-  document.getElementById('timer-text').textContent=timeLeft+'s';
+  document.getElementById('timer-text').textContent=Math.max(0,timeLeft)+'s';
 }
 
 // Normalize đáp án tự luận: lowercase, trim, bỏ dấu chấm cuối
@@ -2317,16 +2411,48 @@ function normalizeEssay(s){
   return s.toLowerCase().trim().replace(/[.!?]+$/,'').replace(/\s+/g,' ');
 }
 
+// Ghi điểm của mình lên Firebase và đánh dấu đã trả lời câu hiện tại
+function syncMyAnswer(){
+  const patch={};
+  patch[`scores/${myName}`]={...scores[myName]};
+  patch[`answeredQ/${currentQ}/${myName}`]=true;
+  return window._fbUpdate(dbRef('rooms/'+myRoom), patch);
+}
+
+// Sau khi trả lời trong phòng nhiều người
+function afterAnswerMultiplayer(idx){
+  const qi=currentQ;
+  syncMyAnswer().catch(e=>console.error('syncMyAnswer',e)).then(()=>{
+    if(qi!==currentQ) return;
+    if(isHost){
+      // Nếu có người chơi bỏ đi/không phản hồi, host vẫn tự reveal khi hết giờ
+      clearTimeout(forceRevealTimer);
+      forceRevealTimer=setTimeout(()=>hostForceReveal(idx,qi),(Math.max(0,timeLeft)+3)*1000);
+      checkReveal(idx);
+    } else {
+      startWaitForReveal(idx);
+    }
+  });
+}
+
+function hostForceReveal(idx,qi){
+  if(qi!==currentQ||revealedFor===currentQ) return;
+  stopListenRoom();
+  window._fbUpdate(dbRef('rooms/'+myRoom),{revealQ:currentQ}).catch(()=>{});
+  revealAnswer(idx);
+}
+
 function submitEssay(){
   if(answered) return;
   const q=questions[currentQ];
   const inp=document.getElementById('essay-input');
   const submitBtn=document.getElementById('essay-submit');
-  if(!inp) return;
+  if(!inp||!isEssayQ(q)) return;
+  const rawAns=inp.value.trim();
   const userAns=normalizeEssay(inp.value);
   if(!userAns){inp.focus();return;}
 
-  answered=true;
+  answered=true;myAnswerIdx=-1;
   clearInterval(timerInterval);
   if(submitBtn) submitBtn.disabled=true;
   inp.disabled=true;
@@ -2334,21 +2460,31 @@ function submitEssay(){
   // Chấp nhận nhiều đáp án đúng (mảng ans hoặc string)
   const correctList = Array.isArray(q.ans) ? q.ans : [q.ans];
   const ok = correctList.some(a => normalizeEssay(a)===userAns);
+  const correctShow = correctList[0];
 
   const spd=Math.round((timeLeft/60)*400);
   const pts=ok?(400+spd):0;
   if(!scores[myName]) scores[myName]={pts:0,correct:0,wrong:0};
   scores[myName].pts+=pts;
-  if(ok) scores[myName].correct++;else scores[myName].wrong++;
+  if(ok) scores[myName].correct++;
+  else{
+    scores[myName].wrong++;
+    quizWrong.push({
+      q:q.q, unit:q.unit, type:q.type,
+      yourAnswer:esc(rawAns),
+      correctAnswer:esc(correctShow),
+      exp:q.exp
+    });
+  }
 
   inp.classList.add(ok?'correct-ans':'wrong-ans');
+  if(ok) playDing();
 
   const reveal=document.getElementById('essay-reveal');
   if(reveal){
-    const correctShow = Array.isArray(q.ans) ? q.ans[0] : q.ans;
     reveal.innerHTML=ok
       ?`<strong style="color:#4ade80">✓ Chính xác! +${pts} điểm</strong><br>${q.exp||''}`
-      :`<strong style="color:#f87171">✗ Đáp án đúng:</strong> <em style="color:#a5b4fc">${correctShow}</em><br>${q.exp||''}`;
+      :`<strong style="color:#f87171">✗ Đáp án đúng:</strong> <em style="color:#a5b4fc">${esc(correctShow)}</em><br>${q.exp||''}`;
     reveal.classList.add('show');
   }
 
@@ -2356,38 +2492,58 @@ function submitEssay(){
     ?`<span style="color:#4ade80;font-weight:800">+${pts} điểm${spd>0?' ⚡':''}</span>`
     :`<span style="color:var(--danger)">✗ Sai rồi — 0 điểm</span>`;
 
-  if(myRoom){
-    const patch={};
-    patch[`scores/${myName}`]={...scores[myName]};
-    patch[`answeredQ/${currentQ}/${myName}`]=true;
-    window._fbUpdate(dbRef('rooms/'+myRoom), patch).then(()=>{
-      if(isHost){checkReveal(-1);}else{startWaitForReveal(-1);}
-    });
-  }
-
   renderScoreboard();
-  setTimeout(()=>{
-    document.getElementById('next-btn').classList.add('visible');
-    if(!myRoom) {clearTimeout(autoAdvanceTimer);autoAdvanceTimer=setTimeout(_advanceQuestion,10000);}
-  },300);
+  if(myRoom){
+    afterAnswerMultiplayer(-1);
+  }
+  if(!myRoom){
+    setTimeout(()=>{
+      document.getElementById('next-btn').classList.add('visible');
+      clearTimeout(autoAdvanceTimer);autoAdvanceTimer=setTimeout(_advanceQuestion,10000);
+    },300);
+  }
 }
 
-let answerSyncInt=null;
+// Ghi nhận câu chưa trả lời (hết giờ hoặc bị host reveal trước)
+function recordTimeout(){
+  if(answered) return false;
+  answered=true;
+  const q=questions[currentQ];
+  if(!scores[myName]) scores[myName]={pts:0,correct:0,wrong:0};
+  scores[myName].wrong++;
+  if(q) quizWrong.push({
+    q:q.q, unit:q.unit, type:q.type,
+    yourAnswer:'⏰ Hết giờ',
+    correctAnswer:esc(correctText(q)),
+    exp:q.exp
+  });
+  const inp=document.getElementById('essay-input');
+  if(inp) inp.disabled=true;
+  const sb=document.getElementById('essay-submit');
+  if(sb) sb.disabled=true;
+  return true;
+}
+
 function startAnswerSync(){
-  // Dùng Firebase onValue thay polling
-  clearInterval(answerSyncInt);
+  // Lắng nghe Firebase khi người chơi (không phải host) đang trả lời
   listenRoom(d=>{
     if(!d) return;
     // Sync điểm người khác
     if(d.scores) Object.keys(d.scores).forEach(n=>{if(n!==myName) scores[n]=d.scores[n];});
     if(d.revealQ===currentQ && !answered){
-      stopListenRoom(); revealAnswer(null);
+      stopListenRoom();
+      clearInterval(timerInterval);
+      recordTimeout();
+      syncMyAnswer().catch(()=>{});
+      revealAnswer(null);
+      return;
     }
     if(d.currentQ > currentQ){
       stopListenRoom(); clearInterval(timerInterval);
       currentQ=d.currentQ; renderQuestion();
+      return;
     }
-    if(d.state==='finished'){ stopListenRoom(); showResults(); }
+    if(d.state==='finished'){ stopListenRoom(); showResults(); return; }
     updateWaitingUI(d);
   });
 }
@@ -2397,16 +2553,15 @@ function updateWaitingUI(d){
   if(!d||!d.answeredQ) return;
   if(d.revealQ===currentQ) return;
   const ans=d.answeredQ[currentQ]||{};
-  const players=d.players||[];
+  const total=plist(d).length;
   const doneCount=Object.keys(ans).length;
-  const total=players.length;
   const wi=document.getElementById('waiting-indicator');
   if(wi&&doneCount<total){wi.textContent=`⏳ Đã trả lời: ${doneCount}/${total} người`;}
 }
 
 function selectAnswer(idx){
   if(answered) return;
-  answered=true;clearInterval(timerInterval);clearInterval(answerSyncInt);
+  answered=true;myAnswerIdx=idx;clearInterval(timerInterval);
   const q=questions[currentQ];
   const ok=idx===q.ans;
   const spd=Math.round((timeLeft/30)*500);
@@ -2432,83 +2587,90 @@ function selectAnswer(idx){
   document.getElementById('score-flash').innerHTML=
     `<span style="color:var(--text-muted)">Bạn chọn: <strong style="color:#A5B4FC">${labels[idx]}</strong></span>`;
   if(myRoom){
-    // Ghi điểm + đánh dấu đã trả lời lên Firebase
-    const patch={};
-    patch[`scores/${myName}`]={...scores[myName]};
-    patch[`answeredQ/${currentQ}/${myName}`]=true;
-    window._fbUpdate(dbRef('rooms/'+myRoom), patch).then(()=>{
-      if(isHost){ checkReveal(idx); }
-      else { startWaitForReveal(idx); }
-    });
+    afterAnswerMultiplayer(idx);
   } else {
     revealAnswer(idx);
   }
 }
 
 function checkReveal(myIdx){
+  const qi=currentQ;
   getRoomData().then(d=>{
-    if(!d||!isHost) return;
-    const players=d.players||[];
+    if(!d||!isHost||qi!==currentQ||revealedFor===currentQ) return;
+    const total=plist(d).length;
     const ans=(d.answeredQ&&d.answeredQ[currentQ])||{};
     const doneCount=Object.keys(ans).length;
-    if(doneCount>=players.length){
-      window._fbUpdate(dbRef('rooms/'+myRoom),{revealQ:currentQ})
-        .then(()=>revealAnswer(myIdx));
+    if(doneCount>=total){
+      window._fbUpdate(dbRef('rooms/'+myRoom),{revealQ:currentQ}).catch(()=>{});
+      revealAnswer(myIdx);
     } else {
       const wi=document.getElementById('waiting-indicator');
-      if(wi) wi.textContent=`✅ Bạn đã trả lời! Đang chờ ${players.length-doneCount} người còn lại...`;
-      // Listener đang chạy từ startAnswerSync sẽ tự trigger khi đủ người
+      if(wi) wi.textContent=`✅ Bạn đã trả lời! Đang chờ ${total-doneCount} người còn lại...`;
       listenRoom(d2=>{
-        if(!d2) return;
+        if(!d2||qi!==currentQ) return;
         if(d2.scores) Object.keys(d2.scores).forEach(n=>{if(n!==myName) scores[n]=d2.scores[n];});
         const ans2=(d2.answeredQ&&d2.answeredQ[currentQ])||{};
         const done=Object.keys(ans2).length;
+        const total2=plist(d2).length;
         const wi2=document.getElementById('waiting-indicator');
-        if(wi2) wi2.textContent=`✅ Bạn đã trả lời! Đang chờ ${d2.players.length-done} người còn lại...`;
-        if(done>=d2.players.length){
+        if(wi2) wi2.textContent=`✅ Bạn đã trả lời! Đang chờ ${Math.max(0,total2-done)} người còn lại...`;
+        renderScoreboard();
+        if(done>=total2){
           stopListenRoom();
-          window._fbUpdate(dbRef('rooms/'+myRoom),{revealQ:currentQ})
-            .then(()=>revealAnswer(myIdx));
+          window._fbUpdate(dbRef('rooms/'+myRoom),{revealQ:currentQ}).catch(()=>{});
+          revealAnswer(myIdx);
         }
-        if(d2.currentQ>currentQ){stopListenRoom();clearInterval(timerInterval);currentQ=d2.currentQ;renderQuestion();}
-        if(d2.state==='finished'){stopListenRoom();showResults();}
       });
     }
   });
 }
 
 function startWaitForReveal(myIdx){
+  const qi=currentQ;
+  const prefix = myIdx===null ? '⏰ Hết giờ!' : '✅ Bạn đã trả lời!';
   const wi=document.getElementById('waiting-indicator');
-  if(wi) wi.textContent=`✅ Bạn đã trả lời! Đang chờ người còn lại...`;
+  if(wi) wi.textContent=`${prefix} Đang chờ người còn lại...`;
   listenRoom(d=>{
-    if(!d) return;
+    if(!d||qi!==currentQ) return;
     if(d.scores) Object.keys(d.scores).forEach(n=>{if(n!==myName) scores[n]=d.scores[n];});
     const ans=(d.answeredQ&&d.answeredQ[currentQ])||{};
     const done=Object.keys(ans).length;
-    const total=(d.players||[]).length;
+    const total=plist(d).length;
     const wi2=document.getElementById('waiting-indicator');
-    if(wi2&&d.revealQ!==currentQ) wi2.textContent=`✅ Bạn đã trả lời! Đang chờ ${total-done} người còn lại...`;
-    if(d.revealQ===currentQ){stopListenRoom();revealAnswer(myIdx);}
-    if(d.currentQ>currentQ){stopListenRoom();clearInterval(timerInterval);currentQ=d.currentQ;renderQuestion();}
+    if(wi2&&d.revealQ!==currentQ) wi2.textContent=`${prefix} Đang chờ ${Math.max(0,total-done)} người còn lại...`;
+    if(d.revealQ===currentQ){stopListenRoom();revealAnswer(myIdx);return;}
+    if(d.currentQ>currentQ){stopListenRoom();clearInterval(timerInterval);currentQ=d.currentQ;renderQuestion();return;}
     if(d.state==='finished'){stopListenRoom();showResults();}
   });
 }
 
 function revealAnswer(myChoiceIdx){
-  clearInterval(timerInterval);clearInterval(answerSyncInt);
+  if(revealedFor===currentQ) return;
+  revealedFor=currentQ;
+  clearInterval(timerInterval);
+  clearTimeout(forceRevealTimer);forceRevealTimer=null;
   const q=questions[currentQ];
+  if(!q) return;
+  const essay=isEssayQ(q);
   const wi=document.getElementById('waiting-indicator');
   if(wi) wi.textContent='';
-  document.querySelectorAll('.option-btn').forEach((b,i)=>{
-    b.disabled=true;
-    b.classList.remove('selected');
-    if(i===q.ans) b.classList.add('correct');
-    else if(i===myChoiceIdx&&myChoiceIdx!==null&&myChoiceIdx!==q.ans) b.classList.add('wrong');
-  });
+  if(essay){
+    const inp=document.getElementById('essay-input');
+    if(inp) inp.disabled=true;
+    const sb=document.getElementById('essay-submit');
+    if(sb) sb.disabled=true;
+  } else {
+    document.querySelectorAll('.option-btn').forEach((b,i)=>{
+      b.disabled=true;
+      b.classList.remove('selected');
+      if(i===q.ans) b.classList.add('correct');
+      else if(i===myChoiceIdx&&myChoiceIdx!==null&&myChoiceIdx!==q.ans) b.classList.add('wrong');
+    });
+  }
   const flash=document.getElementById('score-flash');
-  if(!answered){
+  if(myChoiceIdx===null){
     flash.innerHTML=`<span style="color:var(--warning)">⏰ Hết giờ!</span>`;
-  } else if(myChoiceIdx!==null){
+  } else if(!essay){
     const ok=myChoiceIdx===q.ans;
     if(ok){
       playDing();
@@ -2519,10 +2681,12 @@ function revealAnswer(myChoiceIdx){
     }
   }
   const exp=document.getElementById('explanation-box');
-  exp.innerHTML=`<strong>Đáp án đúng: ${q.opts[q.ans]}</strong><br>${q.exp}`;
+  exp.innerHTML=`<strong>Đáp án đúng: ${essay?esc(correctText(q)):correctText(q)}</strong><br>${q.exp||''}`;
   exp.classList.add('show');
   renderScoreboard();
+  const qi=currentQ;
   setTimeout(()=>{
+    if(qi!==currentQ) return;
     document.getElementById('next-btn').classList.add('visible');
     if(myRoom&&isHost){startNextVoteCheck();}
     else if(myRoom&&!isHost){startWaitForNext();}
@@ -2531,38 +2695,34 @@ function revealAnswer(myChoiceIdx){
 }
 
 function timeUp(){
+  if(!recordTimeout()) return;
   if(!myRoom){
-    if(answered) return;
-    answered=true;
-    // Ghi câu sai do hết giờ (mọi chế độ)
-    const q=questions[currentQ];
-    if(q) quizWrong.push({
-      q: q.q, unit: q.unit, type: q.type,
-      yourAnswer: '⏰ Hết giờ',
-      correctAnswer: q.opts[q.ans],
-      exp: q.exp
-    });
     revealAnswer(null);return;
   }
-  if(isHost){
-    if(!answered){answered=true;}
-    window._fbUpdate(dbRef('rooms/'+myRoom),{revealQ:currentQ})
-      .then(()=>{ stopListenRoom(); revealAnswer(null); });
-  } else {
-    if(!answered){
-      answered=true;
+  const qi=currentQ;
+  syncMyAnswer().catch(e=>console.error('syncMyAnswer',e)).then(()=>{
+    if(qi!==currentQ) return;
+    if(isHost){
+      // Host hết giờ: reveal ngay cho cả phòng
+      stopListenRoom();
+      window._fbUpdate(dbRef('rooms/'+myRoom),{revealQ:currentQ}).catch(()=>{});
+      revealAnswer(null);
+    } else {
       document.getElementById('score-flash').innerHTML=`<span style="color:var(--warning)">⏰ Hết giờ!</span>`;
+      startWaitForReveal(null);
     }
-  }
+  });
 }
 
+const NEXT_WAIT_MS=20000; // thời gian tối đa chờ cả phòng bấm "Câu tiếp theo"
 function startNextVoteCheck(){
   clearTimeout(autoAdvanceTimer);
-  autoAdvanceTimer=setTimeout(()=>{ stopListenRoom(); _advanceQuestion(); },8000);
+  const qi=currentQ;
+  autoAdvanceTimer=setTimeout(()=>{ if(qi!==currentQ) return; stopListenRoom(); _advanceQuestion(); },NEXT_WAIT_MS);
   listenRoom(d=>{
-    if(!d) return;
+    if(!d||qi!==currentQ) return;
     const votes=(d.nextVotes&&d.nextVotes[currentQ])||{};
-    if(Object.keys(votes).length>=(d.players||[]).length){
+    if(Object.keys(votes).length>=plist(d).length){
       clearTimeout(autoAdvanceTimer); stopListenRoom(); _advanceQuestion();
     }
   });
@@ -2571,7 +2731,7 @@ function startNextVoteCheck(){
 function startWaitForNext(){
   listenRoom(d=>{
     if(!d) return;
-    if(d.currentQ>currentQ){stopListenRoom();currentQ=d.currentQ;renderQuestion();}
+    if(d.currentQ>currentQ){stopListenRoom();currentQ=d.currentQ;renderQuestion();return;}
     if(d.state==='finished'){stopListenRoom();showResults();}
   });
 }
@@ -2592,12 +2752,13 @@ function nextQuestion(){
     window._fbUpdate(dbRef('rooms/'+myRoom),patch).then(()=>{
       getRoomData().then(d=>{
         if(!d) return;
+        const total=plist(d).length;
         const votes=Object.keys((d.nextVotes&&d.nextVotes[currentQ])||{}).length;
-        if(votes>=(d.players||[]).length){clearTimeout(autoAdvanceTimer);stopListenRoom();_advanceQuestion();}
+        if(votes>=total){clearTimeout(autoAdvanceTimer);stopListenRoom();_advanceQuestion();}
         else{
           document.getElementById('next-btn').classList.remove('visible');
           const wi=document.getElementById('waiting-indicator');
-          if(wi) wi.textContent=`✅ Bạn đã sẵn sàng! Đang chờ ${(d.players||[]).length-votes} người...`;
+          if(wi) wi.textContent=`✅ Bạn đã sẵn sàng! Đang chờ ${total-votes} người...`;
         }
       });
     });
@@ -2607,8 +2768,9 @@ function nextQuestion(){
 }
 
 function _advanceQuestion(){
-  clearInterval(timerInterval);clearInterval(followerSyncInt);clearInterval(answerSyncInt);
+  clearInterval(timerInterval);clearInterval(followerSyncInt);
   clearTimeout(autoAdvanceTimer);autoAdvanceTimer=null;
+  clearTimeout(forceRevealTimer);forceRevealTimer=null;
   document.getElementById('next-btn').classList.remove('visible');
   currentQ++;
   if(currentQ>=questions.length){
@@ -2624,14 +2786,13 @@ function renderScoreboard(){
   const sorted=Object.entries(scores).map(([n,s])=>({name:n,...s})).sort((a,b)=>b.pts-a.pts);
   sorted.forEach((p,i)=>{
     const row=document.createElement('div');row.className='sb-row';
-    row.innerHTML=`<span class="sb-rank">${i+1}</span><span class="sb-name">${p.name}${p.name===myName?' <small style="color:var(--text-muted)">(bạn)</small>':''}</span><span class="sb-score">${p.pts}</span>`;
+    row.innerHTML=`<span class="sb-rank">${i+1}</span><span class="sb-name">${esc(p.name)}${p.name===myName?' <small style="color:var(--text-muted)">(bạn)</small>':''}</span><span class="sb-score">${p.pts}</span>`;
     list.appendChild(row);
   });
 }
 
 function showResults(){
-  clearInterval(timerInterval);clearInterval(followerSyncInt);
-  clearTimeout(autoAdvanceTimer);stopListenRoom();quizRunning=false;
+  clearQuizTimers();stopListenRoom();quizRunning=false;
   if(typeof bgMusic!=='undefined'){
     const fade=setInterval(()=>{if(bgMusic.volume>0.05)bgMusic.volume-=0.05;else{bgMusic.pause();bgMusic.volume=0.35;clearInterval(fade);}},80);
   }
@@ -2642,7 +2803,7 @@ function showResults(){
       if(!sorted[rank]) return;
       const p=sorted[rank];
       const item=document.createElement('div');item.className=`podium-item ${cls}`;
-      item.innerHTML=`<div class="podium-name">${p.name}</div><div class="podium-box">${medal}</div><div class="podium-pts">${p.pts} pts</div>`;
+      item.innerHTML=`<div class="podium-name">${esc(p.name)}</div><div class="podium-box">${medal}</div><div class="podium-pts">${p.pts} pts</div>`;
       podium.appendChild(item);
     });
     const me=all[myName]||{pts:0,correct:0,wrong:0};
@@ -2657,7 +2818,7 @@ function showResults(){
     sorted.forEach((p,i)=>{
       const tr=document.createElement('tr');
       if(p.name===myName) tr.className='me-row';
-      tr.innerHTML=`<td>${i+1}</td><td>${p.name}</td><td>${p.pts}</td><td>${p.correct||0}/${total}</td>`;
+      tr.innerHTML=`<td>${i+1}</td><td>${esc(p.name)}</td><td>${p.pts}</td><td>${p.correct||0}/${total}</td>`;
       tbody.appendChild(tr);
     });
     // Render câu sai (chỉ solo)
@@ -2672,22 +2833,31 @@ function showResults(){
 }
 
 function restartQuiz(){
-  clearInterval(timerInterval);clearInterval(followerSyncInt);
-  clearInterval(syncInterval);clearTimeout(autoAdvanceTimer);
+  clearQuizTimers();
   stopListenRoom();
-  scores={};currentQ=0;quizRunning=false;bgStarted=false;quizWrong=[];
+  scores={};currentQ=0;quizRunning=false;bgStarted=false;quizWrong=[];revealedFor=-1;
   if(!myRoom){
     scores[myName]={pts:0,correct:0,wrong:0};
-    questions=pickBalanced(selectedCount);quizRunning=true;
+    questions=pickBalanced(selectedCount);
+    if(!questions.length){showScreen('lobby');return;}
+    quizRunning=true;
     showScreen('quiz-screen');renderQuestion();return;
   }
   if(isHost){
     const qs=pickBalanced(selectedCount);
-    setRoomData({host:myName,players:[{name:myName,isHost:true}],questions:qs,state:'lobby',currentQ:0,scores:{},events:[]});
+    if(!qs.length){showScreen('lobby');return;}
+    const players={};players[myName]={name:myName,isHost:true};
+    scores[myName]={pts:0,correct:0,wrong:0};
+    setRoomData({host:myName,players,questions:qs,state:'lobby',currentQ:0,scores:{}});
+    document.getElementById('room-code-display').textContent=myRoom;
     document.getElementById('room-card').style.display='block';
     document.getElementById('start-btn').style.display='block';
-    document.getElementById('wait-label').textContent='Chia sẻ mã phòng, rồi nhấn Bắt đầu.';
+    document.getElementById('wait-label').textContent='Chia sẻ mã phòng, rồi nhấn Bắt đầu. Người chơi khác cần nhập lại mã phòng để vào lại.';
     startLobbyListener();
+  } else {
+    // Người chơi (không phải host) rời phòng cũ; nhập lại mã phòng để vào ván mới
+    myRoom='';
+    document.getElementById('room-card').style.display='none';
   }
   showScreen('lobby');
 }
@@ -2697,7 +2867,11 @@ function restartQuiz(){
 // ═══════════════════════════════════════════════════════════════
 
 // Strip HTML tags để lấy text thuần cho export
-function stripHtml(s){ return s ? s.replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&em;/g,'').replace(/"/g,'"').trim() : ''; }
+function stripHtml(s){
+  if(!s) return '';
+  return String(s).replace(/<[^>]+>/g,'').replace(/&nbsp;/g,' ').replace(/&lt;/g,'<').replace(/&gt;/g,'>')
+    .replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&amp;/g,'&').trim();
+}
 
 // --- QUIZ CHÍNH ---
 function renderQuizWrongList(){
@@ -2727,7 +2901,7 @@ function renderQuizWrongList(){
     card.innerHTML = `
       <div class="wc-meta">
         <span class="wc-badge">${item.unit}</span>
-        <span class="wc-badge">${item.type}</span>
+        <span class="wc-badge">${TYPE_LABEL[item.type]||item.type}</span>
       </div>
       <div class="wc-q">${item.q}</div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:2px;">
@@ -2748,7 +2922,7 @@ function exportQuizWrong(){
     rows.push([
       i+1,
       item.unit,
-      item.type,
+      TYPE_LABEL[item.type]||item.type,
       stripHtml(item.q),
       stripHtml(item.yourAnswer),
       stripHtml(item.correctAnswer),
@@ -2812,6 +2986,15 @@ function showScreen(id){
 //  VOCAB FLASHCARD
 // ═══════════════════════════════════════════════════════════════
 let fcList=[],fcIdx=0,fcFilter='all',fcKnown=new Set();
+let hideKnown=false;
+try{ fcKnown=new Set(JSON.parse(localStorage.getItem('eq_known')||'[]')); }catch(e){}
+function saveKnown(){ try{ localStorage.setItem('eq_known',JSON.stringify([...fcKnown])); }catch(e){} }
+
+// Một từ có thể xuất hiện ở nhiều unit; khi gộp "Tất cả" chỉ giữ một lần
+function dedupeVocab(arr){
+  const seen=new Set();
+  return arr.filter(v=>{const k=v.w.toLowerCase(); if(seen.has(k)) return false; seen.add(k); return true;});
+}
 
 function showVocabMode(){
   fcFilter='all';
@@ -2826,12 +3009,32 @@ function setFcFilter(unit,el){
   el.classList.add('active');
   buildFcList();fcIdx=0;renderFlashcard();
 }
+function updateHideKnownBtn(){
+  const btn=document.getElementById('hide-known-btn');
+  if(btn) btn.textContent='Ẩn từ đã thuộc: '+(hideKnown?'BẬT':'TẮT');
+}
 function buildFcList(){
-  fcList=fcFilter==='all'?[...VOCAB_BANK]:VOCAB_BANK.filter(v=>v.unit===fcFilter);
+  let base=fcFilter==='all'?dedupeVocab(VOCAB_BANK):dedupeVocab(VOCAB_BANK.filter(v=>v.unit===fcFilter));
+  if(hideKnown){
+    const rest=base.filter(v=>!fcKnown.has(v.w));
+    if(rest.length) base=rest;
+    else { hideKnown=false; updateHideKnownBtn(); alert('Bạn đã thuộc hết từ trong mục này! Đã tắt "Ẩn từ đã thuộc".'); }
+  }
+  fcList=[...base];
   for(let i=fcList.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[fcList[i],fcList[j]]=[fcList[j],fcList[i]];}
+}
+function toggleHideKnown(){
+  hideKnown=!hideKnown;updateHideKnownBtn();
+  buildFcList();fcIdx=0;renderFlashcard();
+}
+function resetKnown(){
+  if(!fcKnown.size||!confirm('Xoá toàn bộ danh sách từ đã thuộc?')) return;
+  fcKnown=new Set();saveKnown();
+  buildFcList();fcIdx=0;renderFlashcard();
 }
 function renderFlashcard(){
   if(!fcList.length) return;
+  if(fcIdx>=fcList.length) fcIdx=0;
   const v=fcList[fcIdx];
   document.getElementById('flashcard').classList.remove('flipped');
   document.getElementById('fc-unit').textContent=v.unit;
@@ -2840,7 +3043,7 @@ function renderFlashcard(){
   document.getElementById('fc-vi').textContent=v.vi;
   document.getElementById('fc-example').textContent='📌 '+v.ex;
   document.getElementById('fc-progress').textContent=`${fcIdx+1} / ${fcList.length}${fcKnown.size>0?' · ✓ '+fcKnown.size:''}`;
-  document.getElementById('fc-known-count').textContent=`Đã thuộc: ${fcKnown.size} / ${VOCAB_BANK.length} từ`;
+  document.getElementById('fc-known-count').textContent=`Đã thuộc: ${fcKnown.size} / ${dedupeVocab(VOCAB_BANK).length} từ`;
   // Tự động phát âm sau 300ms (chờ animation xong)
   if(autoSpeak) setTimeout(speakWord, 300);
 }
@@ -2849,26 +3052,6 @@ function fcMove(dir){fcIdx=(fcIdx+dir+fcList.length)%fcList.length;renderFlashca
 
 // ── PHÁT ÂM ──
 let autoSpeak = true; // tự động phát âm khi chuyển card
-
-function speakWord(){
-  if(!fcList.length) return;
-  if(!window.speechSynthesis){
-    alert('Trình duyệt không hỗ trợ phát âm. Hãy dùng Chrome/Edge.');
-    return;
-  }
-  const word = fcList[fcIdx].w;
-  window.speechSynthesis.cancel();
-  const utter = new SpeechSynthesisUtterance(word);
-  utter.lang = 'en-GB'; utter.rate = 0.88; utter.pitch = 1;
-  const voices = window.speechSynthesis.getVoices();
-  const enGB = voices.find(v => v.lang === 'en-GB') || voices.find(v => v.lang.startsWith('en'));
-  if(enGB) utter.voice = enGB;
-  const btn = document.getElementById('fc-speak-btn');
-  if(btn) btn.classList.add('speaking');
-  utter.onend = () => { if(btn) btn.classList.remove('speaking'); };
-  utter.onerror = () => { if(btn) btn.classList.remove('speaking'); };
-  window.speechSynthesis.speak(utter);
-}
 
 // Phát âm từ trong câu hỏi quiz (loại IPA)
 function speakQuizWord(word, btn){
@@ -2890,7 +3073,7 @@ function speakQuizWord(word, btn){
 function speakWord(){
   if(!fcList.length) return;
   if(!window.speechSynthesis){
-    alert('Trinh duyet khong ho tro phat am. Hay dung Chrome/Edge.');
+    alert('Trình duyệt không hỗ trợ phát âm. Hãy dùng Chrome/Edge.');
     return;
   }
   const word = fcList[fcIdx].w;
@@ -2898,7 +3081,6 @@ function speakWord(){
   const utter = new SpeechSynthesisUtterance(word);
   utter.lang = 'en-GB';
   utter.rate = 0.88;
-  utter.pitch = 1;
   utter.pitch = 1;
 
   // Chọn giọng en-GB nếu có
@@ -2920,7 +3102,16 @@ if(window.speechSynthesis){
   window.speechSynthesis.getVoices();
   window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
 }
-function fcMarkKnown(){if(!fcList.length) return;fcKnown.add(fcList[fcIdx].w);fcMove(1);}
+function fcMarkKnown(){
+  if(!fcList.length) return;
+  fcKnown.add(fcList[fcIdx].w);saveKnown();
+  if(hideKnown){
+    fcList.splice(fcIdx,1);
+    if(!fcList.length){buildFcList();fcIdx=0;}
+    else if(fcIdx>=fcList.length) fcIdx=0;
+    renderFlashcard();
+  } else fcMove(1);
+}
 
 function toggleAutoSpeak(){
   autoSpeak = !autoSpeak;
@@ -2969,27 +3160,31 @@ function startVocabTest(unit){
   unit = unit || 'all';
   vtCurrentUnit = unit;
 
-  // Lọc pool theo unit
-  const sourcePool = unit === 'all'
+  // Lọc pool theo unit (mỗi từ chỉ xuất hiện một lần)
+  const sourcePool = dedupeVocab(unit === 'all'
     ? VOCAB_BANK
-    : VOCAB_BANK.filter(v => v.unit === unit);
+    : VOCAB_BANK.filter(v => v.unit === unit));
 
   if(sourcePool.length < 4){
     alert('Unit này chưa có đủ từ để tạo bài test!');
     return;
   }
 
-  const pool = shuffle([...sourcePool]);
+  // Nếu đang bật "Ẩn từ đã thuộc" thì chỉ hỏi các từ chưa thuộc (đáp án nhiễu vẫn lấy từ cả unit)
+  let askPool = sourcePool;
+  if(hideKnown){
+    const rest = sourcePool.filter(v => !fcKnown.has(v.w));
+    if(rest.length) askPool = rest;
+  }
 
-  // Số câu: tối đa 40, tối thiểu bằng số từ trong pool (nhân vòng nếu cần)
-  const targetCount = Math.min(40, pool.length);
+  // Số câu: tối đa 40, tối thiểu bằng số từ trong pool
+  const targetCount = Math.min(40, askPool.length);
   const types=['en_vi','vi_en','ipa','fill'];
 
   vtQuestions=[];
-  // Nếu pool < targetCount, lặp vòng
   const extended = [];
   while(extended.length < targetCount){
-    extended.push(...shuffle([...sourcePool]));
+    extended.push(...shuffle([...askPool]));
   }
   extended.slice(0, targetCount).forEach((v,i)=>{
     vtQuestions.push(buildVtQ(v, types[i%4], sourcePool));
@@ -3012,13 +3207,70 @@ function startVocabTest(unit){
   renderVtQ();
 }
 
+function quitVocabTest(){
+  if(!confirm('Thoát bài test từ vựng hiện tại?')) return;
+  clearInterval(vtTimer);clearTimeout(vtAutoTimer);
+  showScreen('vocab-screen');
+}
+
+// Các dạng biến đổi bất quy tắc thường gặp trong câu ví dụ
+const VT_IRREGULAR={
+  begin:['began'],break:['broke'],bring:['brought'],come:['came'],draw:['drew'],find:['found'],
+  get:['got'],hear:['heard'],hold:['held'],keep:['kept'],pay:['paid'],say:['said'],sell:['sold'],
+  send:['sent'],spend:['spent'],take:['took'],tell:['told'],win:['won'],buy:['bought'],go:['went'],
+  see:['saw'],write:['wrote'],make:['made'],give:['gave'],run:['ran'],sit:['sat'],stand:['stood'],
+  meet:['met'],speak:['spoke'],ride:['rode'],sing:['sang'],swim:['swam'],fly:['flew'],think:['thought'],
+  leave:['left'],build:['built'],teach:['taught'],eat:['ate'],drink:['drank'],wear:['wore'],child:['children']
+};
+function vtWordForms(w){
+  const lw=w.toLowerCase();
+  const f=new Set([lw,lw+'s',lw+'es',lw+'ed',lw+'d',lw+'ing']);
+  (VT_IRREGULAR[lw]||[]).forEach(x=>f.add(x));
+  if(lw.endsWith('e')) f.add(lw.slice(0,-1)+'ing');
+  if(lw.endsWith('y')){f.add(lw.slice(0,-1)+'ies');f.add(lw.slice(0,-1)+'ied');}
+  const last=lw.slice(-1);
+  f.add(lw+last+'ing');f.add(lw+last+'ed');
+  return [...f].sort((a,b)=>b.length-a.length);
+}
+// Trả về {html, form} hoặc null nếu không tìm thấy từ trong câu ví dụ
+function vtBlankSentence(v){
+  const forms=vtWordForms(v.w).map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'));
+  const re=new RegExp('(?<![A-Za-z])('+forms.join('|')+')(?![A-Za-z])','i');
+  const m=v.ex.match(re);
+  if(!m) return null;
+  return {html:v.ex.replace(re,'<strong>_____</strong>'), form:m[1]};
+}
+
+// Chọn 3 đáp án nhiễu: khác từ, khác nghĩa, khác phiên âm, và không trùng nhau
+function pickDistractors(v, sourcePool){
+  const out=[];
+  const usedW=new Set([v.w.toLowerCase()]), usedVi=new Set([v.vi]), usedIpa=new Set([v.ipa]);
+  const tryAdd=list=>{
+    for(const x of shuffle([...list])){
+      if(out.length>=3) break;
+      const lw=x.w.toLowerCase();
+      if(usedW.has(lw)||usedVi.has(x.vi)||usedIpa.has(x.ipa)) continue;
+      out.push(x);usedW.add(lw);usedVi.add(x.vi);usedIpa.add(x.ipa);
+    }
+  };
+  tryAdd(sourcePool);
+  if(out.length<3) tryAdd(VOCAB_BANK);
+  return out;
+}
+
 function buildVtQ(v, type, sourcePool){
-  // Distractors: ưu tiên từ cùng unit, bổ sung từ toàn bộ nếu thiếu
-  const pool = sourcePool || VOCAB_BANK;
-  const sameUnit = pool.filter(x => x.w !== v.w);
-  const fallback = VOCAB_BANK.filter(x => x.w !== v.w && !sameUnit.find(s => s.w === x.w));
-  const distPool = sameUnit.length >= 3 ? sameUnit : [...sameUnit, ...fallback];
-  const rands = shuffle([...distPool]).slice(0,3);
+  const rands = pickDistractors(v, sourcePool || VOCAB_BANK);
+  if(type==='fill'){
+    const bl=vtBlankSentence(v);
+    if(!bl) type='en_vi'; // không tìm được từ trong câu ví dụ -> đổi sang dạng khác để không lộ đáp án
+    else {
+      const opts=shuffle([v.w,rands[0].w,rands[1].w,rands[2].w]);
+      const hint = bl.form.toLowerCase()!==v.w.toLowerCase()
+        ? `<br><span style="color:var(--text-muted);font-size:.8rem">(Chọn từ gốc, câu có thể cần chia dạng: ${esc(v.vi)})</span>`
+        : `<br><span style="color:var(--text-muted);font-size:.8rem">(${esc(v.vi)})</span>`;
+      return {v,type:'fill',q:`Điền từ thích hợp:<br><em>${bl.html}</em>${hint}`,opts,ans:opts.indexOf(v.w)};
+    }
+  }
   if(type==='en_vi'){
     const opts=shuffle([v.vi,rands[0].vi,rands[1].vi,rands[2].vi]);
     return {v,type,q:`<em>"${v.w}"</em> &nbsp;<span style="color:var(--text-muted);font-size:.88rem">${v.ipa}</span><br>Nghĩa tiếng Việt là?`,opts,ans:opts.indexOf(v.vi)};
@@ -3027,14 +3279,8 @@ function buildVtQ(v, type, sourcePool){
     const opts=shuffle([v.w,rands[0].w,rands[1].w,rands[2].w]);
     return {v,type,q:`<em>"${v.vi}"</em><br>Từ tiếng Anh là?`,opts,ans:opts.indexOf(v.w)};
   }
-  if(type==='ipa'){
-    const opts=shuffle([v.ipa,rands[0].ipa,rands[1].ipa,rands[2].ipa]);
-    return {v,type,q:`Phiên âm đúng của <em>"${v.w}"</em>?`,opts,ans:opts.indexOf(v.ipa)};
-  }
-  const re=new RegExp('(?<![\\w])('+v.w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')(?![\\w])','i');
-  const sentence=v.ex.replace(re,'<strong>_____</strong>');
-  const opts=shuffle([v.w,rands[0].w,rands[1].w,rands[2].w]);
-  return {v,type:'fill',q:`Điền từ thích hợp:<br><em>${sentence}</em>`,opts,ans:opts.indexOf(v.w)};
+  const opts=shuffle([v.ipa,rands[0].ipa,rands[1].ipa,rands[2].ipa]);
+  return {v,type:'ipa',q:`Phiên âm đúng của <em>"${v.w}"</em>?`,opts,ans:opts.indexOf(v.ipa)};
 }
 
 function renderVtQ(){
