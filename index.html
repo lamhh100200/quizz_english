@@ -875,13 +875,54 @@ input[type=text]::placeholder{color:var(--text-dim);}
 
 /* ── Countdown Giáng Sinh ── */
 .xmas-countdown{
-  text-align:center;font-size:.78rem;font-weight:700;
-  color:#FFD700;letter-spacing:.06em;
-  margin-bottom:10px;text-shadow:0 0 10px rgba(255,215,0,.5);
+  text-align:center;
+  margin-bottom:14px;
+  user-select:none;
+}
+.xmas-countdown-banner{
+  display:inline-flex;align-items:center;gap:6px;
+  background:linear-gradient(135deg,rgba(196,30,58,0.25),rgba(22,91,51,0.25));
+  border:1px solid rgba(255,215,0,0.3);
+  border-radius:999px;
+  padding:6px 16px;
+  font-size:.78rem;font-weight:700;
+  color:#FFD700;letter-spacing:.04em;
+  text-shadow:0 0 10px rgba(255,215,0,.5);
+  box-shadow:0 0 16px rgba(255,215,0,0.12);
   animation:countdownPulse 3s ease-in-out infinite;
 }
+.xmas-countdown-banner .cd-time{
+  font-size:.92rem;font-weight:800;color:#fff;
+  text-shadow:0 0 8px rgba(255,255,255,0.4);
+  letter-spacing:.06em;
+}
+.xmas-countdown-banner .cd-label{
+  font-size:.68rem;font-weight:600;color:rgba(255,215,0,0.8);
+  text-transform:uppercase;letter-spacing:.08em;
+}
+.cd-unit{display:inline-flex;flex-direction:column;align-items:center;line-height:1;}
+.cd-sep{font-size:1rem;font-weight:800;color:#FFD700;margin:0 1px;padding-bottom:6px;}
+.xmas-chars{
+  display:flex;justify-content:center;align-items:flex-end;
+  gap:4px;margin-top:4px;font-size:1.5rem;
+  line-height:1;
+}
+.xmas-chars span{
+  display:inline-block;
+  animation:charFloat 3s ease-in-out infinite;
+}
+.xmas-chars span:nth-child(1){animation-delay:0s;}
+.xmas-chars span:nth-child(2){animation-delay:.4s;}
+.xmas-chars span:nth-child(3){animation-delay:.8s;}
+.xmas-chars span:nth-child(4){animation-delay:1.2s;}
+.xmas-chars span:nth-child(5){animation-delay:1.6s;}
+@keyframes charFloat{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-5px);}
+}
 @keyframes countdownPulse{
-  0%,100%{opacity:1;} 50%{opacity:.6;}
+  0%,100%{opacity:1;box-shadow:0 0 16px rgba(255,215,0,0.12);}
+  50%{opacity:.8;box-shadow:0 0 24px rgba(255,215,0,0.28);}
 }
 
 /* ── Score flash thêm animation ── */
@@ -3723,22 +3764,25 @@ document.addEventListener('touchend',ensureBgStarted,{once:false});
     if(!el) return;
     const now=new Date();
     const year=now.getFullYear();
-    const xmas=new Date(year,11,25); // Dec 25
-    if(now>xmas) xmas.setFullYear(year+1);
+    const xmas=new Date(year,11,25,0,0,0);
+    if(now>=xmas) xmas.setFullYear(year+1);
     const diff=xmas-now;
     const days=Math.floor(diff/864e5);
     const hrs=Math.floor((diff%864e5)/36e5);
     const mins=Math.floor((diff%36e5)/6e4);
-    if(days===0 && hrs===0){
-      el.textContent='🎅 Merry Christmas! Ho Ho Ho! 🎁';
+    const secs=Math.floor((diff%6e4)/1000);
+    const pad=n=>String(n).padStart(2,'0');
+    const chars='<div class="xmas-chars"><span>🎅</span><span>🦌</span><span>⛄</span><span>🎁</span><span>🔔</span></div>';
+    if(days===0&&hrs===0&&mins===0){
+      el.innerHTML=chars+'<div class="xmas-countdown-banner">🎄 Merry Christmas! Ho Ho Ho! 🎁</div>';
     } else if(days===0){
-      el.textContent=`🎅 Còn ${hrs} giờ ${mins} phút nữa là Giáng Sinh! ⛄`;
+      el.innerHTML=chars+`<div class="xmas-countdown-banner">🎅&nbsp;<span class="cd-unit"><span class="cd-time">${pad(hrs)}</span><span class="cd-label">giờ</span></span><span class="cd-sep">:</span><span class="cd-unit"><span class="cd-time">${pad(mins)}</span><span class="cd-label">phút</span></span><span class="cd-sep">:</span><span class="cd-unit"><span class="cd-time">${pad(secs)}</span><span class="cd-label">giây</span></span>&nbsp;nữa là Giáng Sinh! 🎁</div>`;
     } else {
-      el.textContent=`🎄 Còn ${days} ngày ${hrs} giờ nữa đến Giáng Sinh! ❄️`;
+      el.innerHTML=chars+`<div class="xmas-countdown-banner">🎄&nbsp;<span class="cd-unit"><span class="cd-time">${days}</span><span class="cd-label">ngày</span></span><span class="cd-sep">:</span><span class="cd-unit"><span class="cd-time">${pad(hrs)}</span><span class="cd-label">giờ</span></span><span class="cd-sep">:</span><span class="cd-unit"><span class="cd-time">${pad(mins)}</span><span class="cd-label">phút</span></span><span class="cd-sep">:</span><span class="cd-unit"><span class="cd-time">${pad(secs)}</span><span class="cd-label">giây</span></span>&nbsp;❄️</div>`;
     }
   }
   updateCountdown();
-  setInterval(updateCountdown,60000);
+  setInterval(updateCountdown,1000);
 
   /* ── Tuyết rơi ── */
   const canvas=document.getElementById('snow-canvas');
