@@ -3739,23 +3739,6 @@ document.addEventListener('touchend',ensureBgStarted,{once:false});
   updateCountdown();
   setInterval(updateCountdown,60000);
 
-  /* ── Đèn Giáng Sinh ── */
-  const colors=['red','green','gold','blue','pink','green','red','gold','pink','blue'];
-  const container=document.getElementById('xmas-lights');
-  const count=Math.floor(window.innerWidth/55)+2;
-  for(let i=0;i<count;i++){
-    const wrap=document.createElement('div');
-    wrap.className='bulb-wrap';
-    const str=document.createElement('div');
-    str.className='bulb-string';
-    const b=document.createElement('div');
-    b.className='bulb '+colors[i%colors.length];
-    b.style.animationDelay=(i*0.18)+'s';
-    wrap.appendChild(str);
-    wrap.appendChild(b);
-    container.appendChild(wrap);
-  }
-
   /* ── Tuyết rơi ── */
   const canvas=document.getElementById('snow-canvas');
   const ctx2=canvas.getContext('2d');
